@@ -1,0 +1,609 @@
+# Practice questions — Course 2: Road rules (translated)
+#
+# Same format as the Amharic file. Questions have no answers because the source has none.
+
+## 2.1
+
+? Which of these is a use of road lines?
+- Dividing a one-way road into lanes
+- Dividing a road into two single roads
+- Showing the pedestrian crossing
+- All of the above
+src: law 63 #1
+
+? Which of these is a use of road lines?
+- Showing where we may change direction and overtake
+- Showing where to turn and where to turn back (U-turn)
+- Showing the middle and the edge of the road
+- All of the above
+src: law 63 #2
+
+? On a road with a dashed centre line, drivers may not cross the line to change direction or to turn back (U-turn).
+- True
+- False
+src: law 63 #3
+
+? On a road marked with an unbroken painted line, any driver is allowed to turn right.
+- True
+- False
+src: law 63 #4
+
+? Any driver driving around a traffic island must keep to the right side of the island only.
+- True
+- False
+src: law 63 #5
+
+? When a road is divided into three single roads, no driver is allowed to drive in the middle single road except to overtake another vehicle.
+- True
+- False
+src: law 64 #6
+
+? On a road marked with a solid line, no driver is allowed to turn right.
+- True
+- False
+src: law 64 #7
+
+? A vehicle approaching the island should give priority to:
+- Vehicles going around the island
+- Vehicles approaching the island
+- Vehicles that have finished going around the island
+- Vehicles turning to the left
+src: law 64 #8
+
+? Lines drawn across the road are lines that divide the road into lanes.
+- True
+- False
+src: law 64 #9
+
+? Lines drawn across the road show the lane used for turning back (U-turn).
+- True
+- False
+src: law 64 #10
+
+? Which of these is NOT one of the marks painted on the road?
+- Stopping-place mark
+- Transfer (lead-through) mark
+- Give-way mark
+- Minimum speed limit
+src: law 64 #11
+
+? Pedestrian crossing lines are:
+- Lines drawn across the road
+- Lines drawn along the road
+- Lines drawn parallel to the road
+- All of the above
+src: law 65 #12
+
+? When dashed lines are replaced by a solid line, it shows that the road is becoming less clear.
+- True
+- False
+src: law 65 #13
+
+? When a stretch of asphalt is divided equally in two by an island made of lines, overtaking on the left is possible only without driving over the island.
+- True
+- False
+src: law 65 #14
+
+? On a road marked with an unbroken line, drivers may overtake without driving over the solid line, depending on the road and traffic conditions.
+- True
+- False
+src: law 65 #15
+
+? Among the lines drawn along the road, the line drawn on a winding road is a … line.
+- dashed
+- unbroken
+- red
+- black
+src: law 65 #16
+
+? When a two-way road is divided equally in two by a dashed white line, you may cross the line to overtake.
+- True
+- False
+src: law 65 #17
+
+? When a dashed line divides a road equally in two:
+- You may cross the line and turn back the way you came
+- It shows that the road is not clear
+- You may not cross the line and turn
+- It tells us there is traffic congestion on the road
+src: law 66 #18
+
+? The centre line that shows the road is clear is called:
+- A solid line
+- A dashed line
+- An island
+- All of the above
+src: law 66 #20
+
+? A road divider is drawn with a solid line on roads with little traffic congestion.
+- True
+- False
+src: law 66 #21
+
+? You may cross a solid line to turn back.
+- True
+- False
+src: law 66 #22
+
+? The road line that forbids turning back (U-turn), overtaking and turning is:
+- A dashed road line
+- A stopping-place mark line
+- A road divider made of an unbroken and a dashed line
+- A solid road line
+src: law 66 #23
+
+? Which road marking forbids the driver to cross over and turn back, to overtake and to turn?
+- A solid line
+- A dashed line
+- A solid and a dashed line
+- All of the above
+src: law 67 #24
+
+? When a road is marked with a dashed line and an unbroken line side by side, which of these is possible?
+- The driver on the dashed-line side may cross both lines to overtake and turn
+- The driver on the unbroken-line side may not cross the lines to overtake, turn back or turn
+- A and B are both correct
+- None is correct
+src: law 67 #25
+
+? On a one-way road divided into lanes by a dashed white line, which of these can we NOT do?
+- Speed up or slow down in our own lane
+- Cross the dashed line to turn, when we want to turn from our own lane
+- Turn back the way we came
+- All of the above
+src: law 67 #26
+
+? A line drawn so that pedestrians can cross the road over a short distance is called a line drawn across the road.
+- True
+- False
+src: law 67 #27
+
+
+## 2.2
+
+? A flashing yellow vehicle light lets drivers pass with care without stopping when traffic congestion is light.
+- True
+- False
+src: law 74 #1
+
+? When a yellow light alone comes on after a green vehicle light, its message is that drivers who were stopped should get ready to go.
+- True
+- False
+src: law 74 #2
+
+? How many colours does the pedestrian light have?
+- One
+- Two
+- Three
+- Four
+src: law 74 #3
+
+? If a vehicle is travelling in the middle of a junction with traffic lights and the yellow light comes on, it must stop and let other vehicles pass.
+- True
+- False
+src: law 74 #4
+
+? From top to bottom, what is the order of a pedestrian light?
+- Green, yellow and red
+- Yellow, green, red
+- Red, yellow and green
+- Red and green
+src: law 74 #5
+
+? A pedestrian figure must be shown on a vehicle light.
+- True
+- False
+src: law 74 #6
+
+? When a flashing yellow vehicle light is on, the driver must stop the vehicle, give priority to those crossing and pass with care.
+- True
+- False
+src: law 74 #7
+
+? When a yellow vehicle light follows a green one, the message it gives is:
+- If you were stopped, get ready to go
+- If you were stopped, start going
+- If you are in the junction, clear it quickly
+- If you are in the junction, go back
+src: law 75 #8
+
+? ----------- means the movement of people, ships and aircraft on land, at sea or in the air.
+- Road transport
+- Transport
+- Traffic
+- No answer
+src: law 75 #9
+
+? When the ----- light is on, drivers who were stopped may go.
+- Green
+- Red
+- Yellow
+- Red and yellow
+src: law 75 #10
+
+? When a yellow vehicle light is on, a driver who has reached the junction may pass.
+- True
+- False
+src: law 75 #11
+
+? When a yellow vehicle light is on, a driver who has reached the junction may pass.
+- True
+- False
+src: law 75 #12
+
+? When the ----- light is on, drivers who were stopped get ready to go.
+- Yellow
+- Green
+- Red
+- Red and yellow
+src: law 75 #13
+
+? When the …….. light flashes on and off repeatedly, you may pass with care, slowing down and looking left and right.
+- Green
+- Red
+- Yellow
+- No answer was given
+src: law 76 #14
+
+? When red and yellow come on together, the meaning is: if you have passed the stopping line, speed up and cross the road.
+- True
+- False
+src: law 76 #15
+
+? If a red traffic light with a person's figure is on, it means stop for vehicles.
+- True
+- False
+src: law 76 #16
+
+? When red and yellow vehicle lights come on together, drivers who were stopped may continue their journey.
+- True
+- False
+src: law 76 #17
+
+? The traffic light that says "If you have entered the junction, clear it quickly" is:
+- Red
+- Red and yellow
+- Green
+- Yellow
+src: law 76 #18
+
+? What is the order in which international traffic lights operate (light up)?
+- Red, green, yellow, red
+- Red, red and yellow, green, yellow
+- Green, red and yellow, red, yellow
+- Red, yellow, green, red
+src: law 76 #19
+
+? When the green traffic light is on but cannot be seen from a distance, you may cross the junction at high speed.
+- True
+- False
+src: law 77 #20
+
+? Which vehicle light orders vehicles coming towards the junction to stop without passing the pedestrian crossing line, and drivers who have already entered the junction to clear it quickly?
+- Yellow
+- Red
+- Green
+- Red and yellow
+src: law 77 #21
+
+? What kind of vehicle traffic light orders vehicles to stop?
+- Red
+- Yellow
+- Green
+- Red and yellow
+src: law 77 #22
+
+? What kind of vehicle traffic light makes vehicles get ready and wait alertly to continue their journey?
+- Red
+- Yellow
+- Green
+- Red and yellow lit together
+src: law 77 #23
+
+? What colour is the vehicle light that allows or orders vehicles to move or to continue their journey?
+- Red
+- Yellow
+- Green
+- Red and yellow
+src: law 77 #24
+
+
+## 2.3
+
+? You may drive below the permitted speed limit.
+- True
+- False
+src: law 84 #1
+
+? What is the speed limit per hour for a small car on a main road outside the town limits?
+- 80 km
+- 70 km
+- 100 km
+- 60 km
+src: law 84 #2
+
+? The hourly speed limit for a small cargo vehicle or small public-transport vehicle on a first-class road is:
+- 80 km
+- 75 km
+- 60 km
+- 70 km
+src: law 84 #3
+
+? Within the town limits, the speed limit per hour, in km, for vehicles weighing over 7500 kg on a town road is:
+- 65 km
+- 80 km
+- 30 km
+- 60 km
+src: law 84 #4
+
+? Within the town limits, the speed limit per hour, in km, for vehicles weighing 3500 – 7000 kg is:
+- 40 km
+- 30 km
+- 60 km
+- 80 km
+src: law 84 #5
+
+? Why is any driver not allowed to drive fast?
+- The condition of the road
+- The amount and condition of the traffic
+- Weather in which pedestrians cannot be seen
+- All of the above
+src: law 84 #6
+
+? The permitted speed limit per hour for medium-weight vehicles on a second-class highway is:
+- 80
+- 60
+- 50
+- 40
+src: law 85 #7
+
+? The permitted speed limit per hour for heavy vehicles, with their trailers, on a second-class highway is:
+- 100 km
+- 60 km
+- 50 km
+- 40 km
+src: law 85 #8
+
+? The permitted speed limit, in km per hour, for a small vehicle outside the town limits on a third-class highway is:
+- 60
+- 50
+- 100
+- 70
+src: law 85 #9
+
+? The maximum speed limit permitted for a heavy vehicle on a first-class highway:
+- 30 kg per hour
+- 80 kg per hour
+- 70 kg per hour
+- No answer was given
+src: law 85 #10
+
+? The maximum speed limit permitted for vehicles with a total weight under 3,500 kg on a second-class highway:
+- 70 km per hour
+- 60 km per hour
+- 40 km per hour
+- 50 km per hour
+src: law 85 #11
+
+? When our country's speed limits are set, what do they start from?
+- The condition of the road
+- The total weight of the vehicle
+- The number of seats in the vehicle
+- All of the above
+src: law 86 #12
+
+? Under our country's rules of the road, a vehicle may be overtaken only on the …… side.
+- right
+- left
+- middle
+- No answer was given
+src: law 100 #1
+
+? A broken-down vehicle may be left inside the town limits for up to three days.
+- True
+- False
+src: law 100 #2
+
+? A vehicle must stop no more than …… from the edge of the road.
+- 30 cm
+- 40 cm
+- 50 cm
+- All of the above
+src: law 100 #3
+
+? No driver may change lane within 30 metres of a junction or a railway crossing.
+- True
+- False
+src: law 100 #4
+
+? When a broken-down vehicle is towed by another vehicle, the distance between them may not be more than …… metres.
+- 3 metres
+- 5 metres
+- 2 metres
+- 4 metres
+src: law 100 #5
+
+? Any driver who cannot see far or across cannot turn left.
+- True
+- False
+src: law 100 #6
+
+? A vehicle may not stay broken down on the road in town for more than …… hours.
+- 5 hours
+- 6 hours
+- 10 hours
+- 4 hours
+src: law 101 #7
+
+? What sign must a vehicle show when driving in the dark with a load projecting beyond the vehicle's body?
+- White (yellow) light at the front, red light at the rear
+- Red at the front, white (yellow) light at the rear
+- Yellow at the front, blue light at the rear
+- Blue at the front, yellow light at the rear
+src: law 101 #8
+
+? What can be a reason to drive a vehicle slowly?
+- On a narrow bridge
+- On a winding road
+- When the driver's eyesight is reduced
+- At a junction and a pedestrian crossing
+src: law 101 #9
+
+? When a driver wants to stop a vehicle briefly or for a long time, how far from the edge of the road, parallel to it, must the vehicle be?
+- 60 metres
+- 40 cm
+- 30 cm
+- 50 cm
+src: law 101 #10
+
+? When reaching a railway crossing, a driver must not change gear within what distance, so as to look left and right and make sure there is no danger?
+- Not less than 10 metres
+- Not less than 6 metres
+- Not less than 20 metres
+- Not less than 15 metres
+src: law 102 #11
+
+? If a vehicle breaks down on the road, at what distance in front of and behind it must the driver place a triangular reflective warning sign?
+- 50 metres
+- 30 metres
+- 60 metres
+- 15 metres
+src: law 102 #12
+
+? Stopping a vehicle is not allowed in a place from which you cannot see in two directions over a distance of …… metres.
+- 40 metres
+- 15 metres
+- 50 metres
+- 6 metres
+src: law 102 #13
+
+? Stopping a vehicle opposite another vehicle, briefly or for a long time, is forbidden when the road is narrower than how much?
+- 15 metres
+- 12 metres
+- 20 metres
+- 30 metres
+src: law 102 #14
+
+? For which of these reasons is turning back (U-turn) to the left not allowed?
+- When unable to see far or across
+- On a bridge and in a tunnel
+- At a junction or a railway crossing
+- All of the above
+src: law 102 #15
+
+? When vehicles meet on an uphill or downhill slope, the vehicle going downhill:
+- Gets priority
+- Gives priority to the one going uphill
+- A and B are both correct
+- No answer was given
+src: law 103 #16
+
+? Vehicles that reach a junction at the same time from different directions must give priority to:
+- Vehicles on the right
+- Vehicles on the left
+- Vehicles nearest the junction
+- Vehicles in the middle
+src: law 103 #17
+
+? While carrying out their duties, emergency vehicles:
+- May stop a vehicle in a forbidden place
+- May turn in any direction they want
+- May travel in a forbidden direction
+- All of the above
+src: law 103 #18
+
+? No driver may change gear within 6 metres of a railway crossing.
+- True
+- False
+src: law 103 #19
+
+? When a driver parks a vehicle on a downhill road, the front wheels of the vehicle must be turned towards the nearest edge of the road.
+- True
+- False
+src: law 103 #20
+
+? A person repairing a broken-down vehicle on the road must not extend their body into the road around the vehicle.
+- True
+- False
+src: law 104 #21
+
+? When any driver reaches a railway crossing, they take the necessary care to drive slowly, so as to stop if needed, and to cross.
+- True
+- False
+src: law 104 #22
+
+? Drivers may stop a vehicle 20 metres from the rail near a railway crossing.
+- True
+- False
+src: law 104 #23
+
+? Outside the town limits, a vehicle may be stopped for a long time on any road.
+- True
+- False
+src: law 104 #24
+
+? Unless the road is wider than 12 metres, a vehicle may not be stopped briefly opposite another vehicle.
+- True
+- False
+src: law 104 #25
+
+? A vehicle must not be stopped in a place from which you cannot see 50 metres in two directions.
+- True
+- False
+src: law 104 #26
+
+? A driver who crosses a junction to turn left must get ready 15 metres before.
+- True
+- False
+src: law 105 #27
+
+? The distance within which no vehicle may follow closely behind emergency vehicles:
+- Less than 50 metres
+- Less than 40 metres
+- Less than 100 metres
+- Less than 80 metres
+src: law 105 #28
+
+? Any driver who cannot see across or far may turn left.
+- True
+- False
+src: law 105 #29
+
+? Any driver may change lane within 30 metres of a junction or a railway crossing.
+- True
+- False
+src: law 105 #30
+
+? The place where drivers are forbidden to turn left within 30 metres:
+- A junction or railway crossing
+- A hilly area or a tunnel
+- A school and a hospital
+- A church and a children's play area
+src: law 105 #31
+
+? On which road is any driver not allowed to turn left (to turn back)?
+- On a downhill slope
+- On a bridge
+- In a tunnel
+- All of the above
+src: law 105 #32
+
+? Unless the road is no wider than 12 metres, no driver may stop their vehicle, briefly or for a long time, opposite a bus stop.
+- True
+- False
+src: law 106 #33
+
+? Unless the road is no wider than 22 metres, no driver may stop their vehicle, briefly or for a long time, opposite a bus stop.
+- True
+- False
+src: law 106 #34
+
+? If any vehicle breaks down on the road, the driver must place a red board 30 metres in front of and behind the vehicle, clearly visible to other traffic.
+- True
+- False
+src: law 106 #35
+
+? A public-transport vehicle carrying passengers may be filled, or have fuel filled, with fuel.
+- True
+- False
+src: law 106 #36

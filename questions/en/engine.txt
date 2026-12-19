@@ -1,0 +1,624 @@
+# Practice questions — Course 4: The engine (translated)
+#
+# Same format as the Amharic file. Questions have no answers because the source has none.
+
+
+## 4.1
+
+? Which one of these is not counted among the items on the cylinder head?
+- Spark plug (candela)
+- Glow plug (candeletta)
+- Injection pump (pompetta)
+- Valve
+src: tech 33 #1
+
+? In which part of the engine is the piston found?
+- In the cylinder head
+- In the cylinder block
+- In the differential
+- No answer was given
+src: tech 33 #2
+
+? The basic parts of a vehicle are the ……
+- body
+- chassis
+- engine
+- All are correct
+src: tech 33 #3
+
+? Which of these is among the reasons for a vehicle's power dropping?
+- Worn piston rings
+- A widened cylinder
+- Too little air-fuel mixture
+- All are correct
+src: tech 33 #4
+
+? During compression the valves are ______.
+- all open
+- all closed
+- one open and one closed
+- No answer was given
+src: tech 33 #5
+
+? Which of these is useful for the engine to work properly?
+- Air
+- Fuel
+- Electric power
+- All
+src: tech 33 #6
+
+? The glow plug is a part of the petrol engine.
+- True
+- False
+src: tech 34 #7
+
+? The part to which most vehicle parts are fixed is called:
+- Body
+- Engine
+- Chassis
+- All are correct
+src: tech 34 #8
+
+? If fuel enters the oil pan (sottocoppa) past the cylinder, what is the problem?
+- Wear of the cylinder
+- Wear of the rings
+- Wear of the piston
+- A and B are correct
+src: tech 34 #9
+
+? The flywheel works together with the starter motor (motorino) to start the engine.
+- True
+- False
+src: tech 34 #10
+
+? The cylinder block is found at the top of the engine.
+- True
+- False
+src: tech 34 #11
+
+? On which part of the engine is the carburettor fitted?
+- Cylinder block
+- Oil pan (sottocoppa)
+- Cylinder head (testata)
+- Crankshaft
+src: tech 34 #12
+
+? How many kinds of engine valve are found on a vehicle?
+- 1
+- 2
+- 3
+- 4
+src: tech 34 #13
+
+? The mixture of petrol and air enters the cylinder through the ….
+- intake valve
+- exhaust valve
+- coil (bobina)
+- collo
+src: tech 34 #14
+
+? The burnt smoke leaves the cylinder through the …..
+- intake valve
+- exhaust valve
+- valve guide
+- valve seal
+src: tech 34 #15
+
+? On some vehicles the engine is at the rear.
+- True
+- False
+src: tech 35 #16
+
+? The engine being at the front of a vehicle sometimes serves as protection in a collision.
+- True
+- False
+src: tech 35 #17
+
+? White smoke from the engine shows that there is too much fuel in the cylinder.
+- True
+- False
+src: tech 35 #18
+
+? If engine oil gets into the combustion part, what kind of smoke comes out of the exhaust?
+- White
+- Black
+- Blue
+- Green
+src: tech 35 #19
+
+? In a diesel engine, during which stroke does clean air enter the cylinder?
+- The intake stroke
+- The compression stroke
+- The ignition stroke
+- The exhaust stroke
+src: tech 35 #20
+
+? Running an engine without an air filter makes carbon collect on top of the piston.
+- True
+- False
+src: tech 35 #21
+
+? The can-shaped part of the engine is called ----------- ?
+- Cylinder
+- Piston
+- Cylinder block
+- Oil pan (sottocoppa)
+src: tech 35 #22
+
+? The part through which the burnt smoke leaves the cylinder is called ______?
+- Intake valve
+- Vacuum valve
+- Choke valve
+- Exhaust valve
+src: tech 35 #23
+
+? The rings on top of the piston are called
+- compression ring and oil ring
+- compression ring and ignition ring
+- ignition ring and oil ring
+- No answer was given
+src: tech 36 #24
+
+? During the intake stroke of a diesel engine, what enters the cylinder?
+- A mixture of air and fuel
+- Fuel only
+- Clean air only
+- No answer was given
+src: tech 36 #25
+
+? Which is not included among the parts of a vehicle's exhaust?
+- Exhaust manifold
+- Exhaust pipe
+- Catalytic converter
+- No answer
+src: tech 36 #26
+
+? Which is the use of the catalytic converter among the vehicle's exhaust parts?
+- To change unburnt hydrocarbon that comes out mixed with the smoke into water and carbon dioxide
+- To draw clean, filtered air from outside and add it to the cylinder
+- To filter the smoke and let the clean air enter the cylinder mixed with fuel
+- All are correct
+src: tech 36 #27
+
+? Any movement of a vehicle first comes from ……
+- the crankshaft (collo)
+- the oil pan (sottocoppa)
+- the cylinder head (testata)
+- the propeller shaft
+src: tech 37 #28
+
+? A turbocharger makes extra air enter the cylinder.
+- True
+- False
+src: tech 37 #29
+
+? The turbocharger and the supercharger do the same job.
+- True
+- False
+src: tech 37 #30
+
+? Among the causes of turbocharger failure, the main one is switching off a vehicle that has been running by giving it a few quick bursts of fuel.
+- True
+- False
+src: tech 37 #31
+
+? Which part, turned by the power of the vehicle's burnt smoke, draws clean air from outside and delivers it to the cylinder?
+- Supercharger
+- Turbocharger
+- Intake manifold
+- No answer
+src: tech 37 #32
+
+
+## 4.2
+
+? What makes fuel pass from the fuel tank (serbatoio) to the carburettor in a running engine?
+- Air filter
+- Carburettor
+- Fuel pump
+- Serbatoio
+src: tech 56 #1
+
+? The part that stores the fuel an engine uses to produce power is called -----
+- Fuel tank (serbatoio)
+- Filter
+- Carburettor
+- Cooler
+src: tech 56 #2
+
+? In which part is the mixture of fuel and air balanced in a petrol engine?
+- In the coil (bobina)
+- In the carburettor
+- In the starter motor (motorino)
+- In the cooling part
+src: tech 56 #3
+
+? The part that muffles unwanted noise around the engine and back-fire coming through the carburettor?
+- Cherela
+- Depuratore (air filter)
+- Serbatoio
+- Carburettor
+src: tech 56 #4
+
+? The type of air filter we use on a carburettor?
+- Dry air filter
+- Wet air filter
+- A and B
+- The automatic choke
+src: tech 56 #5
+
+? The type of engine in which air is compressed inside the engine and, when the compressed air reaches a high temperature, fuel is sprayed on it as a mist and ignites
+- Turbine engine
+- Petrol engine
+- Diesel engine
+- Gas engine
+src: tech 57 #6
+
+? In a diesel engine, what is the part that sprays the diesel (fuel) into the cylinder as a mist called?
+- Injector pump
+- Fuel filter
+- Injector nozzle
+- Fuel line
+src: tech 57 #7
+
+? On a diesel engine, which part pushes the fuel, after it has been filtered by the first and second filters, on to the injection pump?
+- Injector nozzle
+- Primer pump
+- Feed pump
+- Injector pump
+src: tech 57 #8
+
+? On a diesel engine, what is used to warm the damp air entering the cylinder so that the engine starts easily?
+- Coil (bobina)
+- Spark plug (candela)
+- Glow plug
+- Nozzle
+src: tech 57 #9
+
+? Which must NOT be done to the fuel supply parts of petrol and diesel engines?
+- Knowing the fuel level from the fuel gauge
+- Using a stick / plastic tube to find the fuel level in the serbatoio (fuel tank)
+- Watching that the fuel in the serbatoio does not fall below half
+- Using the correct fuel for the type of engine in the serbatoio
+src: tech 57 #10
+
+? When starting a petrol vehicle's engine with the key, it starts easily by pulling the carburettor's choke valve, while a diesel engine starts easily by simply turning the key.
+- True
+- False
+src: tech 58 #11
+
+? Why can a diesel vehicle's engine not be started directly like a petrol vehicle's engine?
+- Because the key is difficult for starting
+- Because the engine must first be warmed to start
+- Because the locked steering does not unlock quickly
+- No answer was given
+src: tech 58 #12
+
+? Why is it necessary to let any vehicle engine run at idle for 15 minutes when starting it with the key, especially in the mornings?
+- So the started engine warms up
+- So the engine oil circulates through the systems in the engine
+- So the coolant water in the radiator reaches a moderate temperature
+- All are correct
+src: tech 58 #13
+
+? It is not right to switch off immediately an engine that has been running for a long time.
+- True
+- False
+src: tech 58 #16
+
+? The candeletta works with the carburettor to ignite the mixture of fuel and air inside the cylinder.
+- True
+- False
+src: tech 59 #17
+
+? Which part has a direct connection with the air entering the cylinder?
+- Air filter
+- Pompetta
+- Coil (bobina)
+- Spark plug (candela)
+src: tech 59 #18
+
+? The use of the fuel filter is to filter air that has mixed into the fuel.
+- True
+- False
+src: tech 59 #19
+
+? The choke valve must be pulled with the bonnet open.
+- True
+- False
+src: tech 59 #20
+
+? A cartridge, made of paper with many holes, is called an air filter of which kind?
+- Wet filter
+- Dry filter
+- Wet and dry filter
+- No answer was given
+src: tech 59 #21
+
+? What does a wet air filter use for filtering?
+- Water
+- Oil
+- Grease
+- All are correct
+src: tech 59 #22
+
+
+## 4.3
+
+? Which is the method used to cool the engine?
+- Water cooling
+- Lubricating oil
+- Air cooling
+- A and C
+src: tech 73 #1
+
+? Which cooling part makes water circulate in the engine?
+- Water pump
+- Radiator
+- Reserve tank (expansion tank)
+- Hose (line)
+src: tech 73 #2
+
+? The part that scoops air from outside around the engine and cools the radiator and the engine directly?
+- Radiator
+- Water pump
+- Ventilator (fan)
+- Air conditioner
+src: tech 73 #3
+
+? An aid that stops the vehicle's engine temperature from rising is an electrical part.
+- True
+- False
+src: tech 73 #4
+
+? Lack of water in the radiator can be a reason for the engine to overheat.
+- True
+- False
+src: tech 73 #5
+
+? A reason for the radiator water overheating is not enough water in the expansion tank.
+- True
+- False
+src: tech 73 #6
+
+? When the engine cools, some water from the radiator leaves as vapour towards the expansion tank.
+- True
+- False
+src: tech 73 #7
+
+? The air scooped by the ventilator is used to cool the warm air inside the cab.
+- True
+- False
+src: tech 74 #8
+
+? The valve on the radiator cap is called the air fins.
+- True
+- False
+src: tech 74 #9
+
+? Engines are divided into two by their cooling method: mechanical and electronic.
+- True
+- False
+src: tech 74 #10
+
+? An engine must have a certain temperature in order to do its work properly.
+- True
+- False
+src: tech 74 #11
+
+? The radiator cap has no job other than stopping the water from flowing out.
+- True
+- False
+src: tech 74 #12
+
+? It is not right to take the thermostat out of the engine.
+- True
+- False
+src: tech 74 #13
+
+? A ventilator fitted upside down on a vehicle causes no problem.
+- True
+- False
+src: tech 74 #14
+
+? It is right to have the thermostat taken out of the vehicle's cooling system.
+- True
+- False
+src: tech 74 #15
+
+? What percentage of heat is removed from the engine by the exhaust smoke?
+- 10%
+- 5%
+- 40%
+- 35%
+src: tech 74 #16
+
+? The use of the ventilator is to blow cool air from inside to outside.
+- True
+- False
+src: tech 75 #17
+
+? What is the use of the pressure valve on the radiator cap?
+- When the water in the radiator gets hotter than proper, to send some water to the expansion tank
+- When the engine cools, to draw extra water from the expansion tank and fill the radiator
+- A and B are correct
+- No answer was given
+src: tech 75 #18
+
+? Engines with fins are cooled ……
+- by water
+- by air
+- by oil
+- No answer was given
+src: tech 75 #19
+
+? The radiator cap has no benefit other than stopping the water from flowing out.
+- True
+- False
+src: tech 75 #20
+
+? One of these is not a cooling part.
+- Thermostat
+- Radiator
+- Water pump
+- No answer was given
+src: tech 75 #21
+
+? The flywheel is a main cooling part.
+- True
+- False
+src: tech 75 #22
+
+? When the engine is hot, you can easily open the caps to see the water and oil level.
+- True
+- False
+src: tech 75 #23
+
+? We should fill the radiator water every morning.
+- True
+- False
+src: tech 76 #23
+
+? The anti-rust chemical added to the radiator prevents rust forming in the radiator and disrupting the water flow.
+- True
+- False
+src: tech 76 #24
+
+? Thermostats are mostly used in cold areas to control the engine temperature.
+- True
+- False
+src: tech 76 #25
+
+? The thermostat controls the engine's temperature level by measuring the temperature of the water entering the engine.
+- True
+- False
+src: tech 76 #26
+
+? If the water in the radiator is dirty, it shows the inside of the engine is dirty, so the engine must be serviced.
+- True
+- False
+src: tech 76 #27
+
+? When filling radiator water, it should not be filled to the brim.
+- True
+- False
+src: tech 76 #28
+
+? If a vehicle's engine has no oil leak, there is no need to check the engine oil level regularly.
+- True
+- False
+src: tech 86 #1
+
+? The engine oil level is checked
+- with the oil pressure indicator
+- with the dipstick (livello)
+- with the oil filler cap
+- All are correct
+src: tech 86 #2
+
+? Oil leaks are tested by one part petrol and two parts oil.
+- True
+- False
+src: tech 86 #3
+
+? When drivers check the health of the vehicle, they must make sure that nothing is leaking, not only from above but also by bending down and looking underneath.
+- True
+- False
+src: tech 86 #4
+
+? You can check the engine oil with the vehicle parked on a downhill slope.
+- True
+- False
+src: tech 86 #5
+
+? When checking the engine oil, you can know the oil level as soon as you pull the dipstick out the first time.
+- True
+- False
+src: tech 86 #6
+
+? When checking the oil in the engine, the oil on the dipstick must show above the "MAX" mark.
+- True
+- False
+src: tech 86 #7
+
+? If engine oil is thick, it can move around the engine parts easily.
+- True
+- False
+src: tech 86 #8
+
+? If the engine oil is very dirty, the inside of the engine must be washed with flushing oil before changing it.
+- True
+- False
+src: tech 87 #9
+
+? Warming the engine up in the morning by giving it fuel quickly as soon as it starts makes the oil in the oil pan warm up quickly.
+- True
+- False
+src: tech 87 #10
+
+? Engine oil goes between the vehicle's engine parts and reduces noise.
+- True
+- False
+src: tech 87 #11
+
+? Which one of these is not a lubrication part?
+- Oil gallery
+- Oil pan (sottocoppa)
+- Pressure valve
+- Oil pressure gauge
+src: tech 87 #12
+
+? You can measure the engine oil level when the engine is hot.
+- True
+- False
+src: tech 87 #13
+
+? When the engine is running, you should tune and check the ignition parts.
+- True
+- False
+src: tech 87 #14
+
+? What happens when the engine oil is below the proper level?
+- The engine noise increases
+- The engine heats up
+- The internal engine parts are damaged
+- All are correct
+src: tech 87 #15
+
+? Which one of these is not a job of lubricating oil?
+- Reducing friction
+- Reducing noise
+- Putting out fire
+- Cleaning
+src: tech 88 #16
+
+? What happens when the engine oil is below the proper level?
+- The engine noise increases
+- The engine heats up
+- The internal engine parts are damaged
+- All are correct
+src: tech 88 #17
+
+? Engine oil is used to clean the inside parts of the engine.
+- True
+- False
+src: tech 88 #18
+
+? Engine oil goes between the vehicle's engine parts and reduces noise.
+- True
+- False
+src: tech 88 #19
+
+? What percentage of heat is removed in the engine by engine oil?
+- 10
+- 5
+- 15
+- 25
+src: tech 88 #20
+
+? Which is a job of engine oil?
+- Cooling
+- Cleaning
+- Lubricating
+- All are correct
+src: tech 88 #21

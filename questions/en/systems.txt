@@ -1,0 +1,739 @@
+# Practice questions — Course 5: Car systems (translated)
+#
+# Same format as the Amharic file. Questions have no answers because the source has none.
+
+
+## 5.1
+
+? The distributor's job is to pass the electric power that came from the bobina to the candela.
+- True
+- False
+src: tech 98 #1
+
+? What is the function of the puntina?
+- To connect and cut the electric power going from the battery to the bobina
+- To protect the puntina from burning
+- To pass the electric power from the bobina to the candela
+- All are correct
+src: tech 98 #2
+
+? The function of the condenser is to protect the puntina from burning.
+- True
+- False
+src: tech 98 #3
+
+? The distributor is an electrical part of a diesel engine.
+- True
+- False
+src: tech 98 #4
+
+? The condenser's job is to protect the puntina from burning because of the electric spark when it opens and closes.
+- True
+- False
+src: tech 98 #5
+
+? The key is what makes the puntina open and close.
+- True
+- False
+src: tech 98 #6
+
+? The part that distributes the electric power that came from the bobina to each cylinder is _______ .
+- puntina
+- bobina
+- rotor
+- shock absorber
+src: tech 99 #7
+
+? The condenser prevents friction between the flywheel and the teeth of the motorino.
+- True
+- False
+src: tech 99 #8
+
+? On most diesel engines, the bobina is used as the ignition.
+- True
+- False
+src: tech 99 #9
+
+? It is not necessary to apply the handbrake when starting a vehicle's engine.
+- True
+- False
+src: tech 110 #1
+
+? The starting key must not be held for more than 30 seconds to start the vehicle's engine.
+- True
+- False
+src: tech 110 #2
+
+? If any vehicle's engine cannot be started with the starting key, the vehicle can be started by pushing.
+- True
+- False
+src: tech 110 #3
+
+? One of these is not a part of the engine starting system:
+- Key
+- Motorino
+- Battery
+- No answer was given
+src: tech 110 #4
+
+? The liquid in a battery is a mixture of water and sulphuric acid.
+- True
+- False
+src: tech 110 #5
+
+? A drop in the battery water level reduces the amount of electricity obtained from the battery.
+- True
+- False
+src: tech 110 #6
+
+? When starting the engine we must hold the key on "start" for one minute.
+- True
+- False
+src: tech 110 #7
+
+? If a vehicle will not start with the key, it is better to start it by pushing.
+- True
+- False
+src: tech 111 #8
+
+? The battery is an electrical part that sprays fire into the cylinders.
+- True
+- False
+src: tech 111 #9
+
+? The engine is switched off when the starting key is put on "ACC".
+- True
+- False
+src: tech 111 #10
+
+? If we add any unfiltered water to a battery, it causes rust to form inside the battery.
+- True
+- False
+src: tech 111 #11
+
+? When adding battery water, the water level must be below the Max mark.
+- True
+- False
+src: tech 111 #12
+
+? Before the engine starts, all the electrical parts of the vehicle get their electricity from ________ .
+- the candela
+- the fuse
+- the piston
+- No answer
+src: tech 111 #13
+
+? The charge level of a sealed battery can be checked by opening its cap.
+- True
+- False
+src: tech 111 #14
+
+? To start the engine, what is the maximum number of seconds we should hold the engine key on start?
+- 10
+- 20
+- 30
+- 40
+src: tech 111 #15
+
+? Fitting the battery terminals the wrong way round causes no problem to the vehicle.
+- True
+- False
+src: tech 112 #16
+
+? The job of the charging system is to replace the electric power the battery gave to the motorino as soon as the engine has started.
+- True
+- False
+src: tech 118 #1
+
+? The device that shows how much electric power is in the battery is called ________ ?
+- Generator
+- Battery gauge
+- Regulator
+- Dynamo
+src: tech 118 #2
+
+? When the gauge with the battery symbol lights up while the engine is running
+- the battery is being charged well
+- it shows the battery is not being charged
+- A and B are correct
+- No answer was given
+src: tech 118 #3
+
+? One of these is not driven by the belt
+- Water pump
+- Generator
+- Steering oil
+- No answer was given
+src: tech 118 #4
+
+? After a vehicle's engine has started, the battery is refilled by means of the motorino.
+- True
+- False
+src: tech 118 #5
+
+? One of these is not a part of the battery charging system.
+- Bobina
+- Regulator
+- Dynamo
+- Charge light
+src: tech 118 #6
+
+? The regulator does its job by connecting and cutting the electric current, like a light switch.
+- True
+- False
+src: tech 119 #7
+
+? After the engine starts, the generator first fills the battery and then feeds electricity to the parts of the vehicle until the engine is switched off.
+- True
+- False
+src: tech 119 #8
+
+? Which is not included among the jobs a driver must do when checking the battery before starting the engine?
+- Making sure there is enough electric power in the battery
+- Making sure there is enough liquid in the battery
+- Making sure the battery is firmly fixed
+- Making sure there is mould on the terminals
+src: tech 119 #9
+
+? When a battery is fixed, first ……, then …… must be connected.
+- negative; positive
+- positive; negative
+- positive; positive
+- negative; negative
+src: tech 119 #10
+
+? When battery water is low, any clean water should be added in moderation.
+- True
+- False
+src: tech 119 #11
+
+? When the battery terminals get dirty, it is right to clean them with water and fix them back properly.
+- True
+- False
+src: tech 119 #12
+
+? The device used to start the vehicle's engine is called:
+- Generator
+- Bobina
+- Motorino
+- Puntina
+src: tech 119 #13
+
+? What does covering a battery with some other foreign thing cause?
+- The electric power falls
+- The battery overheats
+- The terminals grow mould
+- No answer was given
+src: tech 120 #13
+
+? The generator's main use is to change the small electric power received from the battery into high electric power.
+- True
+- False
+src: tech 120 #14
+
+? A loose belt on a vehicle can be a reason for the cooling part and the battery charging part not working.
+- True
+- False
+src: tech 120 #15
+
+? The part that controls and measures the electricity the generator produces is called …… .
+- Motorino
+- Regulator
+- Distributor
+- Bobina
+src: tech 120 #16
+
+? The fuses on a vehicle are the same in shape and in the amount of electricity they pass.
+- True
+- False
+src: tech 124 #1
+
+? The fuse controls too much or too little of the electric power going to electrical devices.
+- True
+- False
+src: tech 124 #2
+
+? A blown fuse can be a reason for the engine not starting.
+- True
+- False
+src: tech 124 #3
+
+? When a fuse blows, it is right to replace it with one of the same size.
+- True
+- False
+src: tech 124 #4
+
+? The use of the fuse is to sit between the electric lines and protect things from burning when the electric power rises.
+- True
+- False
+src: tech 124 #5
+
+? In which measure is the amount of electric power written on a fuse?
+- Metre
+- Volt
+- Ampere
+- Ohm
+src: tech 124 #6
+
+? The fuse controls the electric power the generator produces so that it does not become too much.
+- True
+- False
+src: tech 124 #7
+
+
+## 5.2
+
+? The differential's job is to change the rotation that came from the engine by 90% degrees and pass it to the semiasse.
+- True
+- False
+src: tech 149 #1
+
+? The part, a medium-thick piece of steel, that passes power to the wheel is called:
+- Semiasse
+- Propeller shaft
+- Camshaft
+- Valve guide
+src: tech 149 #2
+
+? On a curve the differential shares the rotation that came from the engine equally between both wheels.
+- True
+- False
+src: tech 149 #3
+
+? When we park a vehicle uphill, we must put the gear in neutral.
+- True
+- False
+src: tech 149 #4
+
+? When we park a vehicle downhill, we must put the gear in first.
+- True
+- False
+src: tech 149 #5
+
+? The ridotta is a type of gear used for speed.
+- True
+- False
+src: tech 149 #6
+
+? In vehicles with automatic gears, you can touch the gear while the vehicle is moving.
+- True
+- False
+src: tech 149 #7
+
+? If a vehicle will not start with the key, it is better to start it by pushing.
+- True
+- False
+src: tech 149 #8
+
+? The 1st and 2nd gears give the vehicle speed.
+- True
+- False
+src: tech 149 #9
+
+? Reverse gear has more power than fourth.
+- True
+- False
+src: tech 149 #10
+
+? An automatic gear has its own gear lock.
+- True
+- False
+src: tech 149 #11
+
+? The clutch pedal is the pedal on the driver's right-hand side.
+- True
+- False
+src: tech 149 #12
+
+? You can change gear even without pressing the clutch pedal while the vehicle is at speed.
+- True
+- False
+src: tech 150 #13
+
+? The differential is a control part of the vehicle.
+- True
+- False
+src: tech 150 #14
+
+? The wheel is a power transmission part.
+- True
+- False
+src: tech 150 #15
+
+? To control the speed of a vehicle travelling fast, the clutch pedal is pressed first.
+- True
+- False
+src: tech 150 #16
+
+? The cambio is a power transmission part found between the engine and the clutch.
+- True
+- False
+src: tech 150 #17
+
+? The function of the cambio is to make the vehicle turn in the direction wanted.
+- True
+- False
+src: tech 150 #18
+
+? The differential is the part used to increase and reduce the vehicle's speed.
+- True
+- False
+src: tech 150 #19
+
+? When the vehicle travels on a straight road, both rear wheels turn at the same speed.
+- True
+- False
+src: tech 150 #20
+
+? Which of these is different in the service it gives?
+- Differential
+- Candeletta
+- Propeller shaft
+- Semiasse
+src: tech 151 #21
+
+? The vehicle part that lets power pass from the engine to the cambio, or cuts it, is called _____ .
+- Ridotta
+- Flywheel
+- Blanchieri
+- No answer was given
+src: tech 151 #22
+
+? On a four-speed vehicle, in which gear does the cambio run at full speed without reduction, with the power passed to it straight from the engine?
+- 1st
+- 2nd
+- 3rd
+- 4th
+src: tech 151 #23
+
+? The part that changes the rotation it receives from the transmission by 90 degrees and passes it to the wheel is called _ .
+- Engine
+- Cambio
+- Differential
+- Axle
+src: tech 151 #24
+
+? The vehicle part that makes the wheels turn at different rates on a curve is called ______ .
+- Engine
+- Cambio
+- Differential
+- Axle
+src: tech 151 #25
+
+? It is right to check regularly that the differential oil and the cambio oil have not run low.
+- True
+- False
+src: tech 151 #26
+
+? The clutch is used to let the engine's power pass to the cambio, or to cut it.
+- True
+- False
+src: tech 152 #27
+
+? The vehicle part that receives power from the cambio and passes it to the differential is called:
+- Differential
+- Clutch
+- Semiasse
+- Propeller shaft
+src: tech 152 #28
+
+? The cambio oil can be used for the engine.
+- True
+- False
+src: tech 152 #29
+
+? The semiasse's job is to change the rotation that came from the propeller shaft by 900 and pass it to the wheel.
+- True
+- False
+src: tech 152 #30
+
+? The ridotta is found mostly on small family cars.
+- True
+- False
+src: tech 152 #31
+
+? The part that makes up for the shortening and lengthening in height on the propeller shaft caused by the bumpy road is called:
+- Universal joint
+- Slip joint
+- Wheel support
+- No answer
+src: tech 152 #32
+
+? The differential connects the wheel and the engine directly.
+- True
+- False
+src: tech 152 #33
+
+? If the vehicle moves when the clutch pedal is released very high up, what is it a sign of?
+- Worn clutch lining
+- New clutch lining
+- Worn cambio teeth
+- No answer was given
+src: tech 153 #34
+
+? In which gear does the vehicle's wheel run fastest?
+- 1st
+- 2nd
+- 3rd
+- 4th
+src: tech 153 #35
+
+? When the clutch lining is worn out, the vehicle does not move even if you take your foot completely off the clutch pedal.
+- True
+- False
+src: tech 153 #36
+
+? In vehicles with an automatic gear, which gear do we use when we want to go backwards?
+- P
+- R
+- N
+- D
+src: tech 153 #37
+
+? On an automatic gear, which is the gear type used to go forward?
+- P
+- R
+- N
+- D
+src: tech 153 #38
+
+? In vehicles with an automatic gear, you can go forward with the gear lever on "P".
+- True
+- False
+src: tech 153 #39
+
+? In which gear does the wheel get the highest power?
+- 1st
+- 2nd
+- 3rd
+- 4th
+src: tech 153 #40
+
+? The power transmission part used when a vehicle needs extra power, to get out of mud or to climb a steep slope:
+- Ridotta
+- Reverse gear
+- Clutch (frizione)
+- 1st
+src: tech 153 #41
+
+
+## 5.3
+
+? The device with which a driver controls the vehicle's direction is called the brake.
+- True
+- False
+src: tech 168 #1
+
+? A loose belt on the oil-assisted steering can be a reason for reduced steering efficiency.
+- True
+- False
+src: tech 168 #2
+
+? The oil used for the steering and the oil we use for the engine are the same in every vehicle.
+- True
+- False
+src: tech 168 #3
+
+? A drop in tyre air pressure can be a reason for the steering getting heavy.
+- True
+- False
+src: tech 168 #4
+
+? A vehicle's steering can work assisted by air.
+- True
+- False
+src: tech 168 #5
+
+? To fill the steering oil, the vehicle's engine must be running.
+- True
+- False
+src: tech 168 #6
+
+? To check whether the steering oil is low, look at the dipstick on the cap and fill it if it is below "MIN".
+- True
+- False
+src: tech 168 #7
+
+? The device we use to steer and control the vehicle in the direction wanted is the steering.
+- True
+- False
+src: tech 168 #8
+
+? The part of the vehicle that is commanded by the steering is the rear wheel.
+- True
+- False
+src: tech 168 #9
+
+? We divide the steering found on vehicles into mechanical and hydraulic.
+- True
+- False
+src: tech 168 #10
+
+? The vehicle's speed can be controlled by the steering.
+- True
+- False
+src: tech 168 #11
+
+? To get the force that makes the front wheels easy to turn, we use oil-operated steering.
+- True
+- False
+src: tech 169 #12
+
+? Unless a dangerous situation arises, turning the steering suddenly causes damage to the vehicle's control devices.
+- True
+- False
+src: tech 169 #13
+
+? The steering on a vehicle is found in two kinds.
+- True
+- False
+src: tech 169 #14
+
+? The steering part that multiplies the small force received from the steering-wheel shaft and changes it into a straight wheel rotation is called:
+- Steering wheel
+- Steering shaft
+- Steering gearbox
+- Testina
+src: tech 169 #15
+
+? The part that protects the steering parts from being damaged by the wheel's movement is called:
+- Steering gearbox
+- Ball joint
+- Steering shaft
+- Steering wheel
+src: tech 169 #16
+
+? The steering part that receives the driver's hand movement and passes it to the steering shaft is called:
+- Steering wheel
+- Steering pump
+- Ball joint
+- Steering gearbox
+src: tech 169 #17
+
+? Mechanical steering is harder to use and stiffer than oil-operated steering.
+- True
+- False
+src: tech 169 #18
+
+? If the brake pedal feels like a sponge when pressed, it shows that air has got into the line.
+- True
+- False
+src: tech 181 #1
+
+? When the brake lining wears, the brake pedal goes lower.
+- True
+- False
+src: tech 181 #2
+
+? The effectiveness of the handbrake can be checked on level ground.
+- True
+- False
+src: tech 181 #3
+
+? On small cars, the engine brake can be used to control the vehicle's speed.
+- True
+- False
+src: tech 181 #4
+
+? A vehicle that is speeding up can be stopped using the handbrake.
+- True
+- False
+src: tech 181 #5
+
+? The engine brake can be used when the engine is off.
+- True
+- False
+src: tech 181 #6
+
+? Mechanical steering is harder to use and stiffer than oil-operated steering.
+- True
+- False
+src: tech 181 #7
+
+? Oil-operated brakes are better in braking performance than air-operated ones.
+- True
+- False
+src: tech 181 #8
+
+? When changing brake linings, it is recommended to change all of those on all the wheels at once.
+- True
+- False
+src: tech 181 #9
+
+? On a large vehicle, not having enough air in the storage tank is a reason for reduced braking performance.
+- True
+- False
+src: tech 181 #10
+
+? If a vehicle moves downhill with the handbrake on and the gear in neutral, the handbrake is weak.
+- True
+- False
+src: tech 181 #11
+
+? The engine brake controls the engine speed by reducing the amount of fire sprayed into the cylinder.
+- True
+- False
+src: tech 181 #12
+
+? The engine brake can be used on a slope.
+- True
+- False
+src: tech 182 #13
+
+? If air gets into an oil-operated brake line, the brake pedal ----------------
+- gets stiff
+- becomes like a sponge
+- makes no difference
+- All are correct
+src: tech 182 #14
+
+? We can stop suddenly using the engine brake when the vehicle is at high speed.
+- True
+- False
+src: tech 182 #15
+
+? In which ways are foot brakes on a vehicle found?
+- Electrical
+- By air
+- By oil
+- B and C are correct
+src: tech 182 #16
+
+? When the vehicle is moving and we want to control its speed, what do we press first?
+- The foot brake
+- The handbrake
+- The foot brake and the clutch
+- The accelerator
+src: tech 182 #17
+
+? The brake pedal should always be pressed
+- with the left foot
+- with the right foot
+- with the heel of the left foot
+- No answer
+src: tech 182 #18
+
+? When do we use a vehicle's handbrake?
+- When stopping at a light
+- When we stop the vehicle and get out
+- When driving in reverse
+- A and B are correct
+src: tech 182 #19
+
+
+## 5.4
+
+? Drivers must watch for and regularly check that the wheel bolts have not loosened.
+- True
+- False
+src: tech 199 #1
+
+? The front tires should have a higher air pressure than the rear ones.
+- True
+- False
+src: tech 199 #2
+
+? Fitting tires of different sizes on a vehicle causes no problem to the vehicle.
+- True
+- False
+src: tech 199 #3

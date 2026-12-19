@@ -158,6 +158,7 @@ def built_lessons(lang): return [l for l in all_lessons() if is_built(lang, l[0]
 # ── Inline + block markup ────────────────────────────────────────────────────
 def inline(s):
     s = esc(s)
+    s = re.sub(r'\{\{check: (.+?)\}\}', lambda m: f' <span class="check">{m.group(1)}</span>' if DRAFT else '', s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
     s = re.sub(r'\[(.+?)\]\((.+?)\)', r'<a href="\2">\1</a>', s)
     return s
@@ -183,7 +184,7 @@ def render_blocks(text, ctx):
     """Markdown subset for lessons:
        ## 1. Title | English helper     section heading (number becomes a badge)
        ### ሀ. Title | English helper    sub-heading (letter becomes a circle)
-       paragraphs, - lists, 1. lists, ::signs <category>
+       paragraphs, - lists, 1. lists, ::signs <category>, ::fig <path> | caption
        ::: groups / ::: facts / ::: remember  blocks (rows: 'title | detail')"""
     t = T[ctx['lang']]
     out, toc, used = [], [], set()
@@ -208,6 +209,14 @@ def render_blocks(text, ctx):
                 out.append('<ol class="groups">' + ''.join(
                     f'<li><b>{k + 1}</b><strong>{inline(r[0])}</strong>{"<span>" + inline(r[1]) + "</span>" if len(r) > 1 and r[1] else ""}</li>'
                     for k, r in enumerate(rows)) + '</ol>')
+            elif kind == 'table':
+                head, rest = rows[0], rows[1:]
+                out.append('<div class="tbl"><table><thead><tr>' + ''.join(f'<th>{inline(c)}</th>' for c in head) + '</tr></thead><tbody>' +
+                           ''.join('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r) + '</tr>' for r in rest) + '</tbody></table></div>')
+            elif kind == 'policesigns':
+                out.append('<ul class="police">' + ''.join(
+                    f'<li><img src="{ctx["up"]}assets/img/markings/police-{esc(r[0])}.webp" alt="{esc(r[0])}" loading="lazy">'
+                    f'<span><b>{esc(r[0])}</b>{inline(r[1])}</span></li>' for r in rows) + '</ul>')
             elif kind == 'facts':
                 out.append('<div class="facts">' + ''.join(
                     f'<div class="fact"><span>{inline(r[0])}</span><b>{inline(r[1] if len(r) > 1 else "")}</b></div>' for r in rows) + '</div>')
@@ -215,9 +224,14 @@ def render_blocks(text, ctx):
                 items = ''.join(f'<li>{inline(" | ".join(r))}</li>' for r in rows)
                 out.append(f'<aside class="remember"><p class="kicker">{t["remember"]}</p><ul>{items}</ul></aside>')
             continue
+        m = re.match(r'::fig ([\w/-]+) \| ([^|]+)', ln)
+        if m:
+            out.append(f'<figure class="fig"><img src="{ctx["up"]}assets/img/{m.group(1)}.webp" alt="{esc(m.group(2).strip())}" loading="lazy">'
+                       f'<figcaption>{inline(m.group(2).strip())}</figcaption></figure>')
+            i += 1; continue
         m = re.match(r'::signs (\w+)', ln)
         if m: out.append(render_signs(m.group(1), ctx)); i += 1; continue
-        m = re.match(r'(#{2,3}) (.+)', ln)
+        m = re.match(r'(#{2,4}) (.+)', ln)
         if m:
             level = len(m.group(1))
             main, _, helper_txt = m.group(2).partition(' | ')
@@ -230,6 +244,9 @@ def render_blocks(text, ctx):
                 toc.append((hid, label))
                 badge = f'<span class="badge">{esc(mark)}</span>' if mark else ''
                 out.append(f'<h2 class="sec" id="{hid}">{badge}<span>{inline(label)}{h}</span></h2>')
+            elif level == 4:
+                num = f'<span class="num">{esc(mark)}</span>' if mark else ''
+                out.append(f'<h4 class="sub2" id="{hid}">{num}<span>{inline(label)}{h}</span></h4>')
             else:
                 letter = f'<span class="letter">{esc(mark)}</span>' if mark else ''
                 out.append(f'<h3 class="sub" id="{hid}">{letter}<span>{inline(label)}{h}</span></h3>')
@@ -239,7 +256,7 @@ def render_blocks(text, ctx):
         if re.match(r'\d+\. ', ln):
             out.append('<ol class="plain">' + ''.join(f'<li>{inline(x)}</li>' for x in take(r'\d+\. ')) + '</ol>'); continue
         para = []
-        while i < len(lines) and lines[i].strip() and not re.match(r'(#{2,3} |- |\d+\. |::)', lines[i]):
+        while i < len(lines) and lines[i].strip() and not re.match(r'(#{2,4} |- |\d+\. |::)', lines[i]):
             para.append(lines[i].strip()); i += 1
         cls = ' class="lede"' if not out else ''
         out.append(f'<p{cls}>{inline(" ".join(para))}</p>')
