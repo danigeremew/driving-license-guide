@@ -379,3 +379,32 @@ a.lesson-main:hover { background: #fafbfa; }
   .lno { min-width: 44px; height: 44px; font-size: 15px; }
   .lesson-quiz { padding: 10px 14px; }
 }
+
+/* ── Home v4: courses first ───────────────────────────────────────────── */
+body:not(.reader-layout) .lang-switch { position: absolute; }
+.home-hero { padding-top: 44px; padding-bottom: 84px; }
+.home-hero h1 { margin-top: 0; }
+.how { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; margin-top: 16px; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.92); }
+.how li { display: flex; align-items: center; gap: 7px; }
+.how li + li::before { content: "→"; color: var(--amber); margin: 0 6px 0 2px; font-weight: 800; }
+.how b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--amber); color: var(--asphalt); font-size: 12px; }
+.home-hero + .home .course-cards { margin-top: -48px; position: relative; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 860px) {
+  .home-hero { padding: 56px 18px 64px; }
+  .home-hero h1 { font-size: 1.7rem; line-height: 1.2; margin-bottom: 6px; }
+  .home-hero h1 .en { font-size: .5em; margin-top: 4px; }
+  .home-hero p { font-size: .95rem; line-height: 1.5; }
+  .home-hero .road { height: 30px; }
+  .home-hero .road::after { height: 3px; margin-top: -1.5px; background: repeating-linear-gradient(90deg, var(--amber) 0 30px, transparent 30px 52px); }
+  .how { font-size: 12.5px; margin-top: 12px; }
+  .how li + li::before { margin: 0 3px 0 0; }
+  .how b { width: 19px; height: 19px; font-size: 11px; }
+  .home-hero + .home .course-cards { margin-top: -34px; gap: 10px; }
+  .course-card { padding: 12px 12px 12px 12px; gap: 12px; }
+  .ctext .sec { font-size: 11px; }
+  .ctext strong { font-size: 1.05rem; margin: 0 0 2px; }
+  .ctext .blurb { font-size: .86rem; line-height: 1.4; }
+  .ctext .meta { margin-top: 7px; }
+  .course-hero { padding-top: 56px; }
+}

@@ -100,9 +100,7 @@ T = {
         cover_tip='ገጾቹን ወደ ታች ያንሸራትቱ፣ ወይም ከማውጫው ወደሚፈልጉት ርዕስ ይሂዱ።',
         q_note='መልሶች የተካተቱት በምንጩ ውስጥ ያሉት ብቻ ናቸው። ተጨማሪ ጥያቄዎችና መልሶች በቅርቡ ይጨመራሉ።',
         hero='ለመንጃ ፈቃድ ፈተና የሚያስፈልጉ ትምህርቶች በ5 ኮርሶች፣ በአጫጭር ትምህርቶችና በልምምድ ጥያቄዎች።',
-        steps=[('ኮርስ ይምረጡ', 'እያንዳንዱ ኮርስ 3 ወይም 4 አጫጭር ትምህርቶች አሉት።'),
-               ('ትምህርቱን ያንብቡ', 'እያንዳንዱ ትምህርት 10 ደቂቃ ያህል ይወስዳል።'),
-               ('ይለማመዱ', 'ከእያንዳንዱ ትምህርት በኋላ ጥያቄዎቹን ይሞክሩ።')],
+        steps=['ኮርስ ይምረጡ', 'ትምህርቱን ያንብቡ', 'ጥያቄዎቹን ይሞክሩ'],
         courses_label='ኮርሶች', course_hero='ትምህርቶቹን በቅደም ተከተል ያንብቡ፣ ከዚያም ጥያቄዎቹን ይሞክሩ።',
         footer='ህጎችና ቅጣቶች ሊለወጡ ስለሚችሉ ወቅታዊ መረጃ ያረጋግጡ።',
     ),
@@ -122,9 +120,7 @@ T = {
         cover_tip='Scroll down through the pages, or jump to a topic from the menu.',
         q_note='Answers are included only where the original notes give them. More questions and answers will be added.',
         hero='Everything you need for the driving license exam, in 5 courses of short lessons with practice questions.',
-        steps=[('Pick a course', 'Each course has 3 or 4 short lessons.'),
-               ('Read a lesson', 'Each lesson takes about 10 minutes.'),
-               ('Practice', 'Try the questions after each lesson.')],
+        steps=['Pick a course', 'Read a lesson', 'Try the questions'],
         courses_label='Courses', course_hero='Read the lessons in order, then try the questions.',
         footer='Laws and fines can change. Check for current information.',
     ),
@@ -607,14 +603,13 @@ def build_home(lang):
   <span class="ctext"><span class="sec">{t["course"]} {cno}</span><strong>{esc(tr(lang, cam, cen))}{helper(lang, cen)}</strong>
   <span class="blurb">{esc(tr(lang, *cblurb))}</span><span class="meta">{chips}</span>
   <span class="course-progress" data-course="{ck}" data-total="{n_built}"><i></i></span></span></a></li>''')
-    steps = '<ol class="steps">' + ''.join(f'<li><b>{n + 1}</b><strong>{a}</strong><span>{b}</span></li>'
-                                          for n, (a, b) in enumerate(t['steps'])) + '</ol>'
+    steps = '<ol class="how">' + ''.join(f'<li><b>{n + 1}</b>{a}</li>' for n, a in enumerate(t['steps'])) + '</ol>'
     body = f'''{head_html(lang, t["site"], up)}
 <body>
 {lang_switch(lang, rel, up)}
-<header class="hero"><div class="hero-in"><h1>{t["site"]}{helper(lang, T["en"]["site"])}</h1><p>{t["hero"]}</p></div><div class="road"></div></header>
-<main class="home">{steps}
-<h2 class="list-title">{t["courses_label"]}</h2>
+<header class="hero home-hero"><div class="hero-in"><h1>{t["site"]}{helper(lang, T["en"]["site"])}</h1><p>{t["hero"]}</p>{steps}</div><div class="road"></div></header>
+<main class="home">
+<h2 class="list-title sr">{t["courses_label"]}</h2>
 <ol class="course-cards">{"".join(cards)}</ol>
 <p class="home-foot">{t["footer"]}</p>
 </main>
