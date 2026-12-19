@@ -1,0 +1,156 @@
+# Road signs data (English). Same numbers and images as content/am/law/signs.txt.
+# Format: number | image file (static/img/signs/) | description [| ? note to verify]
+# Translated from the Amharic notes.
+[warning]
+1 | warning-01.webp | Narrow bridge ahead. Proceed with caution.
+2 | warning-02.webp | Road workers ahead. Slow down and proceed with caution.
+3 | warning-03.webp | Four-way crossroads ahead. Stop and proceed with caution.
+4 | warning-04.webp | Junction ahead with roads straight on and to the left. Drive with caution.
+5 | warning-05.webp | Junction ahead with roads straight on and to the right. Drive with caution.
+6 | warning-06.webp | T-junction ahead: the road turns left and right but does not continue straight on. Proceed with caution.
+7 | warning-07.webp | Uneven or damaged road ahead. Slow down and drive with caution.
+8 | warning-08.webp | The road bends to the left. Keep to your right-hand lane and proceed with care.
+9 | warning-09.webp | The road bends to the right. Keep to your right-hand lane and proceed with care.
+10 | warning-10.webp | Double bend ahead, first to the left and then to the right. Proceed with caution.
+11 | warning-11.webp | Double bend ahead, first to the right and then to the left. Drive with caution.
+12 | warning-12.webp | The road narrows on the left. Proceed with caution.
+13 | warning-13.webp | The road narrows on the right. Proceed with caution.
+14 | warning-14.webp | Railway level crossing with barriers ahead. Proceed with caution.
+15 | warning-15.webp | Railway level crossing without barriers ahead. Stop, make sure no train is coming, then proceed with care.
+16 | warning-16.webp | Steep descent ahead. Engage a low gear and proceed with caution.
+17 | warning-17.webp | Countdown posts warning of a railway level crossing a short distance ahead: A. three stripes at 250 m, B. two stripes at 170 m, C. one stripe at 100 m. Drive with caution.
+18 | warning-18.webp | Railway level crossing on the road ahead. Proceed with caution.
+19 | warning-19.webp | Level crossing where two railway tracks cross the road. Proceed with caution.
+20 | warning-20.webp | Area where many pedestrians cross the road. Proceed with caution.
+21 | warning-21.webp | Area with many students (school zone). Proceed with caution.
+22 | warning-22.webp | Temporary two-way traffic on a road that is normally one-way. Proceed with caution.
+23 | warning-23.webp | Danger or hazard on the road ahead. Drive with care.
+24 | warning-24.webp | Traffic lights ahead.
+25 | warning-25.webp | Dangerous bend to the left (when the sign is reversed: dangerous bend to the right).
+26 | warning-26.webp | Strong crosswind.
+27 | warning-27.webp | Roundabout ahead.
+28 | warning-28.webp | Two lanes merge into one lane.
+29 | warning-29.webp | The road narrows on both the right and the left.
+30 | warning-30.webp | Loose stones may be thrown up from the road. Slow down and proceed with caution.
+31 | warning-31.webp | Traffic congestion ahead. Slow down and proceed with caution.
+32 | warning-32.webp | Domestic animals ahead (crossing the road). Slow down and proceed with caution.
+33 | warning-33.webp | People with disabilities ahead. Slow down and proceed with caution.
+34 | warning-34.webp | Farm machinery ahead (crossing the road). Slow down and proceed with caution.
+35 | warning-35.webp | Dangerous winding road ahead. Slow down and proceed with caution.
+36 | warning-36.webp | Fire station ahead (fire engines crossing). Slow down and proceed with caution.
+37 | warning-37.webp | Trucks ahead (crossing the road). Slow down and proceed with caution.
+38 | warning-38.webp | Children's play area ahead. Drive with caution.
+39 | warning-39.webp | Start of a divided road. Slow down and proceed with caution.
+40 | warning-40.webp | End of the divided road. Slow down and proceed with caution.
+41 | warning-41.webp | Stop sign ahead. Slow down and proceed with caution.
+42 | warning-42.webp | Give way sign ahead. Slow down and proceed with caution.
+43 | warning-43.webp | Side road joining at an angle ahead. Slow down and proceed with caution.
+44 | warning-44.webp | Y-junction ahead. Slow down and proceed with caution.
+45 | warning-45.webp | Flagman directing traffic ahead. Slow down and proceed with caution.
+46 | warning-46.webp | Road surveyors ahead. Slow down and proceed with caution.
+47 | warning-47.webp | Railway level crossing on the right. Slow down and proceed with caution.
+48 | warning-48.webp | Railway level crossing next to a side road junction. Slow down and proceed with caution.
+49 | warning-49.webp | Railway level crossing next to a T-junction. Slow down and proceed with caution.
+50 | warning-50.webp | End of the asphalt road. Slow down and proceed with caution.
+51 | warning-51.webp | Landslide area ahead. Slow down and proceed with caution.
+52 | warning-52.webp | Movable (lifting) bridge ahead. Slow down and proceed with caution.
+53 | warning-53.webp | Road leading to a riverbank ahead. Slow down and proceed with caution.
+54 | warning-54.webp | Dangerous road edge. Slow down and proceed with caution.
+55 | warning-55.webp | Low-flying aircraft. Proceed with caution.
+56 | warning-56.webp | Tunnel ahead. Proceed with caution.
+57 | warning-57.webp | Two-way traffic. Proceed with caution.
+58 | warning-58.webp | Two-way traffic. Proceed with caution.
+59 | warning-59.webp | Wild animals crossing ahead. Proceed with caution.
+60 | warning-60.webp | Slippery road ahead. Slow down and proceed with caution.
+
+[prohibitory]
+1 | prohibitory-01.webp | Road closed to all vehicles, including hand-pushed ones.
+2 | prohibitory-02.webp | No entry: driving through in the direction of the sign is prohibited.
+3 | prohibitory-03.webp | No right turn in the direction shown by the arrow.
+4 | prohibitory-04.webp | No left turn in the direction shown by the arrow.
+5 | prohibitory-05.webp | No overtaking of motor vehicles with more than two wheels, from the sign until you pass another sign marked "End".
+6 | prohibitory-06.webp | End of the no-overtaking restriction.
+7 | prohibitory-07.webp | Motor vehicles with more than two wheels may not go this way.
+8 | prohibitory-08.webp | Road closed to motorcycles.
+9 | prohibitory-09.webp | Road closed to motor vehicles of any kind.
+10 | prohibitory-10.webp | No goods vehicles whose total weight exceeds the weight in kilograms shown on the sign.
+11 | prohibitory-11.webp | No vehicles of any kind whose total weight exceeds the weight shown on the sign.
+12 | prohibitory-12.webp | No U-turn to the left, as shown by the arrow.
+13 | prohibitory-13.webp | No U-turn to the right, as shown by the arrow.
+14 | prohibitory-14.webp | No cycling on this road.
+15 | prohibitory-15.webp | No animals, and no animal-drawn vehicles, may pass this way.
+16 | prohibitory-16.webp | No human-powered vehicles (hand carts) may pass this way.
+17 | prohibitory-17.webp | No pedestrians on this road.
+18 | prohibitory-18.webp | No vehicles whose axle load exceeds the weight in kilograms shown on the sign.
+19 | prohibitory-19.webp | No vehicles wider than the width in meters shown on the sign.
+20 | prohibitory-20.webp | No vehicles taller than the height in meters shown on the sign.
+21 | prohibitory-21.webp | Town limit: obey the rules set for driving in town.
+22 | prohibitory-22.webp | End of the town limit and its speed limit.
+23 | prohibitory-23.webp | No horns or warning sounds of any kind.
+24 | prohibitory-24.webp | From this sign until you pass A/ the junction or crossroads, or B/ a sign of the same type marked "End", parking your vehicle is prohibited.
+25 | prohibitory-25.webp | From this sign until you pass A/ the next junction or crossroads, or B/ another sign of the same type marked "End", stopping for a long time is prohibited. However, the driver may stop briefly, without leaving the vehicle, only to let passengers on or to load and unload goods.
+26 | prohibitory-26.webp | On this road you must not drive on without giving way to oncoming traffic.
+27 | prohibitory-27.webp | Stop! Customs office (inspection point). Every driver must stop here and may not pass without being inspected by customs officers.
+28 | prohibitory-28.webp | End of the parking restriction.
+29 | prohibitory-29.webp | From this sign until the next crossroads, or a sign of the same type with the word "End", stopping for any length of time, short or long, is prohibited.
+30 | prohibitory-30.webp | Do not drive closer to the vehicle ahead than the minimum distance shown on the sign.
+31 | prohibitory-31.webp | No vehicles carrying explosive loads.
+32 | prohibitory-32.webp | No goods vehicles.
+33 | prohibitory-33.webp | No towing of broken-down vehicles on this road.
+34 | prohibitory-34.webp | No vehicles longer than the length in meters shown on the sign.
+35 | prohibitory-35.webp | No goods vehicles.
+36 | prohibitory-36.webp | No motorcycles.
+37 | prohibitory-37.webp | Do not drive faster than the speed per hour shown.
+38 | prohibitory-38.webp | End of the speed limit shown.
+39 | prohibitory-39.webp | No smoking.
+40 | prohibitory-40.webp | No animal-drawn vehicles.
+
+[mandatory]
+1 | mandatory-01.webp | Road for bicycles only.
+2 | mandatory-02.webp | Minimum speed on this road.
+3 | mandatory-03.webp | End of the minimum speed.
+4 | mandatory-04.webp | Road for goods vehicles.
+5 | mandatory-05.webp | Road permitted for vehicles carrying explosive loads.
+6 | mandatory-06.webp | Keep to the right of the island.
+7 | mandatory-07.webp | Keep to the left of the island.
+8 | mandatory-08.webp | Turn right only, as the arrow shows.
+9 | mandatory-09.webp | Pass on the right only, as the arrow shows.
+10 | mandatory-10.webp | Use only the road on the left, as the arrow shows.
+11 | mandatory-11.webp | Drive only on the road to the left, in the direction of the arrow.
+12 | mandatory-12.webp | Drive only on the road to the right, in the direction of the arrow.
+13 | mandatory-13.webp | At this sign, give way to vehicles already in the roundabout or island.
+14 | mandatory-14.webp | Pass to the left or the right of the sign only, as the arrows show.
+15 | mandatory-15.webp | Parking area for vehicles: park only inside the area on the side the arrow points to.
+
+[priority]
+1 | priority-01.webp | Stop! Every vehicle approaching this sign must stop before entering the crossroads.
+2 | priority-02.webp | Priority road.
+3 | priority-03.webp | End of the priority road.
+4 | priority-04.webp | Give way to oncoming traffic.
+5 | priority-05.webp | Give way to pedestrians at the pedestrian crossing and proceed with caution.
+6 | priority-06.webp | Maximum speed limits that apply to individual lanes.
+7 | priority-07.webp | Minimum speed limits that apply to individual lanes.
+8 | priority-08.webp | Requires driving above the minimum speed set for a lane.
+
+[informative]
+1 | informative-01.webp | Breakdown repair service
+2 | informative-02.webp | Telephone
+3 | informative-03.webp | Fuel station
+4 | informative-04.webp | Start of a walking route
+5 | informative-05.webp | Hotel or motel
+6 | informative-06.webp | Tourist lodge (village)
+7 | informative-07.webp |  | ? The source slide (law 36) has no description for this sign. The image looks like a distance/direction board.
+8 | informative-08.webp | Youth hostel
+9 | informative-09.webp | Walking area / youth hostel | ? The Amharic description repeats "youth hostel" from sign 8. Check that the images and descriptions match (law 36).
+10 | informative-10.webp | Area with caravans or camping tents
+11 | informative-11.webp | Recreation area or café/bar
+12 | informative-12.webp | Restaurant
+13 | informative-13.webp | Parking area
+14 | informative-14.webp | Emergency medical service
+
+[direction]
+1 | direction-01.webp | The road straight ahead is a dead end
+2 | direction-02.webp | The road to the right is a dead end
+3 | direction-03.webp | The road to the left is a dead end
+4 | direction-04.webp | Route direction sign
+5 | direction-05.webp | Route direction sign
