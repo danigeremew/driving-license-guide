@@ -1,0 +1,13 @@
+# Progress / planning notes (kept locally, not published)
+plan/
+AGENTS.md
+CLAUDE.md
+agents.md
+
+# Local scratch and tooling
+__pycache__/
+*.pyc
+.DS_Store
+.cloudflare/
+.cf/
+node_modules/

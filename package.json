@@ -1,0 +1,12 @@
+{
+  "name": "driving-license-guide",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 build.py",
+    "deploy": "python3 build.py && npx cf deploy ./site"
+  },
+  "devDependencies": {
+    "cf": "^1.2.0"
+  }
+}
