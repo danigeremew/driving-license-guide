@@ -4,15 +4,16 @@
     python3 build.py            → site/  (publish build: review notes hidden)
     python3 build.py --draft    → site/  (shows "needs checking" notes)
 
-Inputs:  content/<lang>/**.md, content/<lang>/law/signs.txt, questions/<lang>/*.txt, static/
-Output:  site/      Amharic (default language)
-         site/en/   English
-         site/assets/  shared CSS, JS, fonts, images
-Lesson and practice pages are laid out as A4 sheets by assets/reader.js
-(without JavaScript they fall back to one long sheet).
+Structure: 5 courses → 3–4 short lessons each → one quiz per lesson + one test per course.
+
+Inputs:  content/<lang>/<course>/<lesson id>-<slug>.md   lesson text
+         content/<lang>/signs/signs.txt                  road-sign data
+         questions/<lang>/<course>.txt                   practice questions (## <lesson id>, ## test)
+         static/                                         CSS, JS, fonts, images
+Output:  site/ (Amharic at the root, English under /en/). Deploy this folder.
 Only the Python standard library is used.
 """
-import html, re, shutil, sys
+import html, math, re, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -23,118 +24,140 @@ LANGS = ['am', 'en']           # first = default language, served at the site ro
 PREFIX = {'am': '', 'en': 'en/'}
 
 # ── Structure ────────────────────────────────────────────────────────────────
-# (part key, Amharic title, English title, [(section id, slug, Amharic, English)])
-PARTS = [
-    ('law', 'የማሽከርከር ህግ', 'Traffic law', [
-        ('1.1', 'signs', 'የመንገድ ዳር ምልክቶች', 'Road signs'),
-        ('1.2', 'markings', 'የመንገድ ላይ መስመሮችና ቅቦች', 'Road markings'),
-        ('1.3', 'traffic-lights', 'የትራፊክ መብራት', 'Traffic lights'),
-        ('1.4', 'police-signals', 'የትራፊክ ፖሊስ የእጅ ምልክቶች', 'Police hand signals'),
-        ('1.5', 'speed-limits', 'የፍጥነት ወሰን ገደብ', 'Speed limits'),
-        ('1.6', 'road-conduct', 'የመንገድ ስነ-ስርዓት', 'Rules of the road'),
-        ('1.7', 'fines', 'የጥፋት ዝርዝርና የገንዘብ ቅጣት', 'Offences and fines'),
+# course: key, number, Amharic, English, (blurb am, blurb en), lessons
+# lesson: id, slug, Amharic, English, (blurb am, blurb en)
+COURSES = [
+    ('signs', 1, 'የመንገድ ዳር ምልክቶች', 'Road signs',
+     ('የሚያስጠነቅቁ፣ የሚቆጣጠሩና መረጃ ሰጪ ምልክቶች በምስል።', 'All the road signs, with pictures.'), [
+        ('1.1', 'warning', 'የምልክት ዓይነቶችና የሚያስጠነቅቁ ምልክቶች', 'Sign groups and warning signs',
+         ('ሶስቱ የምልክት ዓይነቶችና 60 የሚያስጠነቅቁ ምልክቶች።', 'The three sign groups and 60 warning signs.')),
+        ('1.2', 'prohibitory', 'የሚከለክሉ ምልክቶች', 'Prohibitory signs',
+         ('ክብ፣ መደባቸው ነጭ የሆኑ 40 የሚከለክሉ ምልክቶች።', 'The 40 round, white signs that forbid something.')),
+        ('1.3', 'mandatory-priority', 'የሚያስገድዱና ቅድሚያ የሚሰጡ ምልክቶች', 'Mandatory and priority signs',
+         ('ሰማያዊ የሚያስገድዱ ምልክቶችና ቅድሚያ የሚሰጡ ምልክቶች።', 'Blue signs you must obey, and priority signs.')),
+        ('1.4', 'information', 'መረጃ ሰጪና አቅጣጫ አመልካች ምልክቶች', 'Information and direction signs',
+         ('አገልግሎት የት እንደሚገኝና መንገዱ የት እንደሚወስድ።', 'Where to find services, and where roads lead.')),
     ]),
-    ('behavior', 'የማሽከርከር ስነ-ባህሪ', 'Driving behavior', [
-        ('2.1', 'basics', 'መሰረታዊ ሃሳቦች', 'Basic concepts'),
-        ('2.2', 'factors', 'የማሽከርከር ስነ-ባህሪ ጉዳዮች', 'Behavior factors'),
-        ('2.3', 'ethics', 'ሙያዊ ስነ-ምግባር', 'Professional ethics'),
-        ('2.4', 'alcohol', 'አልኮልና ማሽከርከር', 'Alcohol and driving'),
-        ('2.5', 'aggressive', 'ሞገደኝነት', 'Aggressive driving'),
-        ('2.6', 'motivation', 'የባህሪ ዘርፎችና ተነሳሽነት', 'Behavior types and motivation'),
-        ('2.7', 'defensive', 'በመከላከል ላይ የተመሰረተ አነዳድ', 'Defensive driving'),
+    ('rules', 2, 'የመንገድ ህጎች', 'Road rules',
+     ('የመንገድ መስመሮች፣ መብራቶች፣ ፍጥነትና ቅጣቶች።', 'Road markings, lights, police signals, speed limits and fines.'), [
+        ('2.1', 'markings', 'የመንገድ ላይ መስመሮችና ቅቦች', 'Road markings',
+         ('በመንገድ ላይ የሚሰመሩ መስመሮችና ቅቦች።', 'Lines and markings painted on the road.')),
+        ('2.2', 'lights-signals', 'የትራፊክ መብራትና የፖሊስ የእጅ ምልክቶች', 'Traffic lights and police signals',
+         ('የትራፊክ መብራቶችና የትራፊክ ፖሊስ የእጅ ምልክቶች።', "Traffic lights and the police officer's hand signals.")),
+        ('2.3', 'speed-rules', 'የፍጥነት ወሰንና የመንገድ ስነ-ስርዓት', 'Speed limits and rules of the road',
+         ('የተፈቀደ ፍጥነት፣ መቆም፣ መታጠፍና መጎተት።', 'Speed limits, stopping, turning, towing and more.')),
+        ('2.4', 'fines', 'የጥፋት ዝርዝርና የገንዘብ ቅጣት', 'Offences and fines',
+         ('የጥፋቶች ዝርዝርና የገንዘብ ቅጣቶች።', 'The list of offences and their fines.')),
     ]),
-    ('technical', 'ቴክኒክ', 'Vehicle technical', [
-        ('3.1', 'engine', 'ሞተር', 'Engine'),
-        ('3.2', 'engine-systems', 'የሞተር ሀይል አጋዥ ክፍሎች', 'Fuel, cooling, lubrication'),
-        ('3.3', 'electrical', 'የኤሌክትሪክ ክፍሎች', 'Electrical system'),
-        ('3.4', 'transmission', 'የሀይል አስተላላፊ ክፍሎች', 'Power transmission'),
-        ('3.5', 'chassis', 'ሻንሲ', 'Chassis'),
-        ('3.6', 'body', 'የተሽከርካሪ አካል', 'Body'),
+    ('safety', 3, 'የማሽከርከር ስነ-ባህሪ', 'Safe driving',
+     ('የአሽከርካሪ ባህሪ፣ ስነ-ምግባር፣ አልኮልና ጠንቃቃ አነዳድ።', 'Driver behavior, ethics, alcohol and defensive driving.'), [
+        ('3.1', 'basics', 'የማሽከርከር ስነ-ባህሪ መሰረታዊ ሃሳቦች', 'Driver behavior basics',
+         ('ባህሪ፣ ዝግጁነት፣ መነቃቃትና መረጃ የመሰብሰብ ሂደት።', 'Behavior, readiness, motivation and taking in information.')),
+        ('3.2', 'ethics', 'ሙያዊ ስነ-ምግባርና መልካም ልምዶች', 'Ethics and good habits',
+         ('ሙያዊ ስነ-ምግባር፣ ኃላፊነት፣ ደህንነትና ብቃት።', 'Professional ethics, responsibility, safety and skill.')),
+        ('3.3', 'alcohol', 'አልኮልና ማሽከርከር', 'Alcohol and driving',
+         ('አልኮል በአሽከርካሪ ላይ የሚያደርሰው ተጽዕኖና ህጉ።', 'How alcohol affects drivers, and the law.')),
+        ('3.4', 'aggressive-defensive', 'ሞገደኝነትና በመከላከል ላይ የተመሰረተ አነዳድ', 'Aggressive and defensive driving',
+         ('ሞገደኛ አሽከርካሪዎች፣ ጠንቃቃ አነዳድና የአደጋ መንስኤዎች።', 'Aggressive drivers, defensive driving and accident causes.')),
+    ]),
+    ('engine', 4, 'ሞተር', 'The engine',
+     ('ሞተር እንዴት እንደሚሰራ፣ ነዳጅ፣ ማቀዝቀዣና ዘይት።', 'How the engine works: fuel, cooling and oil.'), [
+        ('4.1', 'engine', 'የሞተር ክፍሎችና አሰራር', 'Engine parts and how it works',
+         ('የሞተር ዋና ዋና ክፍሎች፣ ዓይነቶችና ጥንቃቄ።', 'Main engine parts, engine types and care.')),
+        ('4.2', 'fuel', 'የነዳጅ አስተላላፊ ክፍሎች', 'Fuel system',
+         ('የቤንዚንና የናፍጣ ነዳጅ አስተላላፊ ክፍሎች።', 'How petrol and diesel reach the engine.')),
+        ('4.3', 'cooling-oil', 'የማቀዝቀዣና የማለስለሻ ክፍሎች', 'Cooling and oil',
+         ('ራዲያተር፣ የውሃ ፓምፕ፣ የሞተር ዘይትና ጥንቃቄው።', 'Radiator, water pump, engine oil and their care.')),
+    ]),
+    ('systems', 5, 'የተሽከርካሪ ክፍሎች', 'Car systems',
+     ('ኤሌክትሪክ፣ ክለችና ጊር ቦክስ፣ መሪ፣ ፍሬንና ጎማ።', 'Electrical, clutch and gearbox, steering, brakes and tires.'), [
+        ('5.1', 'electrical', 'የኤሌክትሪክ ክፍሎች', 'Electrical system',
+         ('አቀጣጣይ፣ ማስነሻ፣ ባትሪ መሙያና መብራት።', 'Ignition, starting, charging and lights.')),
+        ('5.2', 'transmission', 'የሀይል አስተላላፊ ክፍሎች', 'Clutch, gearbox and drive',
+         ('ክለች፣ ጊር ቦክስ፣ ደፍረንሻልና አክስል።', 'Clutch, gearbox, differential and axles.')),
+        ('5.3', 'steering-brakes', 'መሪና ፍሬን', 'Steering and brakes',
+         ('መሪ፣ የእግርና የእጅ ፍሬን፣ ፍሬና ሞተር።', 'Steering, foot and hand brakes, engine brake.')),
+        ('5.4', 'suspension-body', 'ተሸካሚ ክፍሎች፣ ጎማና አካል', 'Suspension, tires and body',
+         ('እስፕሪንጎች፣ ጎማዎችና የተሽከርካሪ አካል።', 'Springs, tires and the vehicle body.')),
     ]),
 ]
-PART_NO = {'law': '1', 'behavior': '2', 'technical': '3'}
-
-# One line per lesson for the home page cards: (Amharic, English)
-BLURBS = {
-    '1.1': ('የሚያስጠነቅቁ፣ የሚቆጣጠሩ እና መረጃ ሰጪ የመንገድ ዳር ምልክቶች በምስል።', 'Warning, regulatory and informative signs, with pictures.'),
-    '1.2': ('በመንገድ ላይ የሚሰመሩ መስመሮችና ቅቦች።', 'Lines and markings painted on the road.'),
-    '1.3': ('የትራፊክ መብራቶችና ትርጉማቸው።', 'Traffic lights and what each one means.'),
-    '1.4': ('የትራፊክ ፖሊስ የእጅ ምልክቶች።', "The traffic police officer's hand signals."),
-    '1.5': ('በከተማ ውስጥና ከከተማ ውጪ የተፈቀደ ፍጥነት።', 'Speed limits in and outside towns, by vehicle type.'),
-    '1.6': ('መቆም፣ መታጠፍ፣ መጎተትና ሌሎች የመንገድ ህጎች።', 'Stopping, turning, towing and other rules of the road.'),
-    '1.7': ('የጥፋቶች ዝርዝርና የገንዘብ ቅጣቶች።', 'The list of offences and their fines.'),
-    '2.1': ('ባህሪ፣ ስነ-ባህሪና የማሽከርከር ስነ-ባህሪ።', 'Behavior, psychology and driving behavior.'),
-    '2.2': ('ዝግጁነት፣ መነቃቃትና መረጃ የመሰብሰብ ሂደት።', 'Readiness, motivation and how drivers take in information.'),
-    '2.3': ('የአሽከርካሪ ሙያዊ ስነ-ምግባርና የማሽከርከር መርሆች።', 'Professional ethics and driving principles.'),
-    '2.4': ('አልኮል በአሽከርካሪ ላይ የሚያደርሰው ተጽዕኖና ህጉ።', 'How alcohol affects drivers, and the law.'),
-    '2.5': ('ሞገደኛ አሽከርካሪዎችና ሲያጋጥሙን ምን ማድረግ እንዳለብን።', 'Aggressive drivers and how to deal with them.'),
-    '2.6': ('የባህሪ ዘርፎች፣ ኃላፊነት፣ ደህንነትና ብቃት።', 'Types of behavior: responsibility, safety and competence.'),
-    '2.7': ('በመከላከል ላይ የተመሰረተ አነዳድና የአደጋ መንስኤዎች።', 'Defensive driving and the causes of accidents.'),
-    '3.1': ('የሞተር ክፍሎች፣ ዓይነቶችና ጥንቃቄ።', 'Engine parts, engine types and engine care.'),
-    '3.2': ('የነዳጅ፣ የማቀዝቀዣና የማለስለሻ ክፍሎች።', 'Fuel, cooling and lubrication systems.'),
-    '3.3': ('አቀጣጣይ፣ ማስነሻ፣ ባትሪ መሙያና መብራት።', 'Ignition, starting, charging and lighting.'),
-    '3.4': ('ክለች፣ ጊር ቦክስ፣ ደፍረንሻልና አክስል።', 'Clutch, gearbox, differential and axles.'),
-    '3.5': ('መሪ፣ ፍሬን፣ እስፕሪንግና ጎማ።', 'Steering, brakes, springs and tires.'),
-    '3.6': ('የተሽከርካሪ አካልና ጥንቃቄው።', 'The vehicle body and its care.'),
-}
 
 # ── Interface text ───────────────────────────────────────────────────────────
 T = {
     'am': dict(
-        site='የመንጃ ፈቃድ መማሪያ', lang_name='አማርኛ', lang_short='አማ',
-        part='ክፍል', lesson='ትምህርት', questions='ጥያቄዎች', practice='የልምምድ ጥያቄዎች', soon='በቅርቡ',
-        prev='ቀዳሚ', next='ቀጣይ', back='← ትምህርቱን ያንብቡ', remember='ያስታውሱ', answer='መልስ',
-        count='{n} ጥያቄዎች', signs_count='{n} ምልክቶች', contents='ማውጫ', check='ማረጋገጥ ያስፈልጋል', sign='ምልክት',
-        source='ምንጭ', true='እውነት', letters='ሀለሐመ', draft='ረቂቅ', menu='ማውጫ',
-        all_lessons='← ሁሉም ትምህርቶች', in_lesson='በዚህ ትምህርት', in_part='በዚህ ክፍል', page='ገጽ', of='ከ',
-        st_signs='ምልክቶች', st_parts='ርዕሶች', st_q='የልምምድ ጥያቄዎች',
+        site='የመንጃ ፈቃድ መማሪያ', lang_name='አማርኛ',
+        course='ኮርስ', lesson='ትምህርት', soon='በቅርቡ', prev='ቀዳሚ', next='ቀጣይ',
+        remember='ያስታውሱ', answer='መልስ', check='ማረጋገጥ ያስፈልጋል', sign='ምልክት', source='ምንጭ',
+        true='እውነት', letters='ሀለሐመ', menu='ማውጫ', page='ገጽ', of='ከ',
+        lessons_n='{n} ትምህርቶች', minutes='{n} ደቂቃ', q_n='{n} ጥያቄዎች', signs_n='{n} ምልክቶች',
+        done='ተጠናቋል',
+        all_courses='← ሁሉም ኮርሶች', in_lesson='በዚህ ትምህርት', in_course='በዚህ ኮርስ',
+        st_signs='ምልክቶች', st_q='ጥያቄዎች', st_min='ደቂቃ',
+        quiz='የልምምድ ጥያቄዎች', lesson_quiz='የትምህርቱ ጥያቄዎች', read_lesson='← ትምህርቱን ያንብቡ',
+        course_test='ሙሉውን ኮርስ ይፈትኑ', course_test_line='የዚህ ኮርስ ሁሉም ጥያቄዎች በአንድ ገጽ',
+        try_q='ራስዎን ይፈትኑ', try_q_line='የዚህን ትምህርት {n} ጥያቄዎች ይሞክሩ',
+        next_lesson='ቀጣይ ትምህርት', back_course='ወደ ኮርሱ ይመለሱ',
         cover_tip='ገጾቹን ወደ ታች ያንሸራትቱ፣ ወይም ከማውጫው ወደሚፈልጉት ርዕስ ይሂዱ።',
-        try_q='ራስዎን ይፈትኑ', try_q_line='የዚህን ትምህርት {n} ጥያቄዎች ይሞክሩ', next_lesson='ቀጣይ ትምህርት',
-        hero='ለመንጃ ፈቃድ ፈተና የሚያስፈልጉ የማሽከርከር ህግ፣ የማሽከርከር ስነ-ባህሪ እና የተሽከርካሪ ቴክኒክ ትምህርቶች፣ በምስልና በልምምድ ጥያቄዎች።',
-        steps=[('ትምህርቱን ያንብቡ', 'እያንዳንዱ ትምህርት እንደ መማሪያ መጽሐፍ ገጽ በገጽ ተዘጋጅቷል።'),
-               ('ዋና ዋና ነጥቦችን ያስታውሱ', 'እያንዳንዱ ትምህርት በአጭር የማስታወሻ ዝርዝር ይጠናቀቃል።'),
-               ('ይለማመዱ', 'በልምምድ ጥያቄዎች ራስዎን ይፈትኑ።')],
-        q_hero='እያንዳንዱን ትምህርት ካነበቡ በኋላ ራስዎን ይፈትኑ።',
         q_note='መልሶች የተካተቱት በምንጩ ውስጥ ያሉት ብቻ ናቸው። ተጨማሪ ጥያቄዎችና መልሶች በቅርቡ ይጨመራሉ።',
+        hero='ለመንጃ ፈቃድ ፈተና የሚያስፈልጉ ትምህርቶች በ5 ኮርሶች፣ በአጫጭር ትምህርቶችና በልምምድ ጥያቄዎች።',
+        steps=[('ኮርስ ይምረጡ', 'እያንዳንዱ ኮርስ 3 ወይም 4 አጫጭር ትምህርቶች አሉት።'),
+               ('ትምህርቱን ያንብቡ', 'እያንዳንዱ ትምህርት 10 ደቂቃ ያህል ይወስዳል።'),
+               ('ይለማመዱ', 'ከእያንዳንዱ ትምህርት በኋላ ጥያቄዎቹን ይሞክሩ።')],
+        courses_label='ኮርሶች', course_hero='ትምህርቶቹን በቅደም ተከተል ያንብቡ፣ ከዚያም ጥያቄዎቹን ይሞክሩ።',
         footer='ህጎችና ቅጣቶች ሊለወጡ ስለሚችሉ ወቅታዊ መረጃ ያረጋግጡ።',
     ),
     'en': dict(
-        site='Driving License Study Guide', lang_name='English', lang_short='EN',
-        part='Part', lesson='Lesson', questions='Questions', practice='Practice questions', soon='Coming soon',
-        prev='Previous', next='Next', back='← Read the lesson', remember='Remember', answer='Answer',
-        count='{n} questions', signs_count='{n} signs', contents='Contents', check='Needs checking', sign='Sign',
-        source='Source', true='True', letters='ABCD', draft='Draft', menu='Menu',
-        all_lessons='← All lessons', in_lesson='In this lesson', in_part='In this part', page='Page', of='of',
-        st_signs='signs', st_parts='topics', st_q='practice questions',
+        site='Driving License Study Guide', lang_name='English',
+        course='Course', lesson='Lesson', soon='Coming soon', prev='Previous', next='Next',
+        remember='Remember', answer='Answer', check='Needs checking', sign='Sign', source='Source',
+        true='True', letters='ABCD', menu='Menu', page='Page', of='of',
+        lessons_n='{n} lessons', minutes='{n} min', q_n='{n} questions', signs_n='{n} signs',
+        done='Done',
+        all_courses='← All courses', in_lesson='In this lesson', in_course='In this course',
+        st_signs='signs', st_q='questions', st_min='min',
+        quiz='Practice questions', lesson_quiz='Lesson questions', read_lesson='← Read the lesson',
+        course_test='Test the whole course', course_test_line='All the questions of this course on one page',
+        try_q='Test yourself', try_q_line='Try the {n} questions for this lesson',
+        next_lesson='Next lesson', back_course='Back to the course',
         cover_tip='Scroll down through the pages, or jump to a topic from the menu.',
-        try_q='Test yourself', try_q_line='Try the {n} questions for this lesson', next_lesson='Next lesson',
-        hero='Traffic law, driving behavior and vehicle technical lessons for the driving license exam, with pictures and practice questions.',
-        steps=[('Read the lesson', 'Each lesson is laid out page by page, like a printed workbook.'),
-               ('Remember the key points', 'Every lesson ends with a short list to remember.'),
-               ('Practice', 'Test yourself with the practice questions.')],
-        q_hero='Test yourself after reading each lesson.',
         q_note='Answers are included only where the original notes give them. More questions and answers will be added.',
+        hero='Everything you need for the driving license exam, in 5 courses of short lessons with practice questions.',
+        steps=[('Pick a course', 'Each course has 3 or 4 short lessons.'),
+               ('Read a lesson', 'Each lesson takes about 10 minutes.'),
+               ('Practice', 'Try the questions after each lesson.')],
+        courses_label='Courses', course_hero='Read the lessons in order, then try the questions.',
         footer='Laws and fines can change. Check for current information.',
     ),
 }
 
+# Simple line icons for the courses (stroke = currentColor)
+ICONS = {
+    'signs': '<path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>',
+    'rules': '<rect x="8" y="2.5" width="8" height="19" rx="2.5"/><circle cx="12" cy="7" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="17" r="1.6"/>',
+    'safety': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M3.8 15.5l6-2.3M20.2 15.5l-6-2.3"/>',
+    'engine': '<path d="M4 10h3l2-3h6v3h3v8h-3l-2 2H9l-2-2H4z"/><path d="M1.5 12v4M22.5 11v6"/>',
+    'systems': '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+}
+def icon(key): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[key]}</svg>'
+
 def esc(s): return html.escape(s, quote=True)
-def title_of(lang, am, en): return am if lang == 'am' else en
-def helper_span(lang, en): return f' <span class="en" lang="en">{esc(en)}</span>' if lang == 'am' else ''
+def tr(lang, am, en): return am if lang == 'am' else en
+def helper(lang, en): return f' <span class="en" lang="en">{esc(en)}</span>' if lang == 'am' else ''
 
-def section_file(lang, part, sid, slug): return ROOT / 'content' / lang / part / f'{sid}-{slug}.md'
-def section_rel(part, sid, slug): return f'{part}/{sid}-{slug}.html'
-def qid(sid): return 'q-' + sid.replace('.', '-')
+# ── Paths and lookups ────────────────────────────────────────────────────────
+def course_of(key): return next(c for c in COURSES if c[0] == key)
+def lesson_file(lang, ck, lid, slug): return ROOT / 'content' / lang / ck / f'{lid}-{slug}.md'
+def lesson_rel(ck, lid, slug): return f'{ck}/{lid}-{slug}.html'
+def quiz_rel(ck, lid, slug): return f'{ck}/{lid}-{slug}-quiz.html'
+def course_rel(ck): return f'{ck}/index.html'
+def test_rel(ck): return f'{ck}/test.html'
 
-def all_sections():
-    for part, _, _, secs in PARTS:
-        for sid, slug, am, en in secs:
-            yield part, sid, slug, am, en
+def all_lessons():
+    for ck, cno, cam, cen, _, lessons in COURSES:
+        for l in lessons: yield (ck,) + l
 
-def built_sections(lang):
-    return [s for s in all_sections() if section_file(lang, s[0], s[1], s[2]).exists()]
-
-def part_of(key): return next(p for p in PARTS if p[0] == key)
+def is_built(lang, ck, lid, slug): return lesson_file(lang, ck, lid, slug).exists()
+def built_lessons(lang): return [l for l in all_lessons() if is_built(lang, l[0], l[1], l[2])]
 
 # ── Inline + block markup ────────────────────────────────────────────────────
 def inline(s):
@@ -150,8 +173,15 @@ def slugify(text, used):
     used.add(slug); return slug
 
 def split_rows(lines):
-    return [[c.strip() for c in l[2:].split(' | ')] if l.startswith('- ') else [c.strip() for c in l.split(' | ')]
-            for l in lines if l.strip()]
+    return [[c.strip() for c in (l[2:] if l.startswith('- ') else l).split(' | ')] for l in lines if l.strip()]
+
+def read_md(path):
+    raw = path.read_text()
+    if raw.startswith('---'):
+        head, body = raw[3:].split('\n---', 1)
+        meta = {k.strip(): v.strip() for k, v in (l.split(':', 1) for l in head.strip().splitlines() if ':' in l)}
+        return meta, body
+    return {}, raw
 
 def render_blocks(text, ctx):
     """Markdown subset for lessons:
@@ -159,10 +189,10 @@ def render_blocks(text, ctx):
        ### ሀ. Title | English helper    sub-heading (letter becomes a circle)
        paragraphs, - lists, 1. lists, ::signs <category>
        ::: groups / ::: facts / ::: remember  blocks (rows: 'title | detail')"""
-    lang, t = ctx['lang'], T[ctx['lang']]
+    t = T[ctx['lang']]
     out, toc, used = [], [], set()
     lines = text.split('\n')
-    i, first_para = 0, True
+    i = 0
     def take(prefix_re):
         nonlocal i
         items = []
@@ -194,19 +224,19 @@ def render_blocks(text, ctx):
         m = re.match(r'(#{2,3}) (.+)', ln)
         if m:
             level = len(m.group(1))
-            main, _, helper = m.group(2).partition(' | ')
-            main, helper = main.strip(), helper.strip()
+            main, _, helper_txt = m.group(2).partition(' | ')
+            main, helper_txt = main.strip(), helper_txt.strip()
             mm = re.match(r'^([0-9]+|[ሀለሐመA-D])\.\s+(.*)$', main)
             mark, label = (mm.group(1), mm.group(2)) if mm else ('', main)
-            hid = slugify(helper or label, used)
-            helper_html = f' <span class="en" lang="en">{esc(helper)}</span>' if helper else ''
+            hid = slugify(helper_txt or label, used)
+            h = f' <span class="en" lang="en">{esc(helper_txt)}</span>' if helper_txt else ''
             if level == 2:
                 toc.append((hid, label))
                 badge = f'<span class="badge">{esc(mark)}</span>' if mark else ''
-                out.append(f'<h2 class="sec" id="{hid}">{badge}<span>{inline(label)}{helper_html}</span></h2>')
+                out.append(f'<h2 class="sec" id="{hid}">{badge}<span>{inline(label)}{h}</span></h2>')
             else:
                 letter = f'<span class="letter">{esc(mark)}</span>' if mark else ''
-                out.append(f'<h3 class="sub" id="{hid}">{letter}<span>{inline(label)}{helper_html}</span></h3>')
+                out.append(f'<h3 class="sub" id="{hid}">{letter}<span>{inline(label)}{h}</span></h3>')
             i += 1; continue
         if re.match(r'- ', ln):
             out.append('<ul class="dots">' + ''.join(f'<li>{inline(x)}</li>' for x in take(r'- ')) + '</ul>'); continue
@@ -215,8 +245,7 @@ def render_blocks(text, ctx):
         para = []
         while i < len(lines) and lines[i].strip() and not re.match(r'(#{2,3} |- |\d+\. |::)', lines[i]):
             para.append(lines[i].strip()); i += 1
-        cls = ' class="lede"' if first_para and not out else ''
-        first_para = False
+        cls = ' class="lede"' if not out else ''
         out.append(f'<p{cls}>{inline(" ".join(para))}</p>')
     return '\n'.join(out), toc
 
@@ -229,7 +258,7 @@ _signs = {}
 def load_signs(lang):
     if lang not in _signs:
         data, cat = {}, None
-        f = ROOT / 'content' / lang / 'law' / 'signs.txt'
+        f = ROOT / 'content' / lang / 'signs' / 'signs.txt'
         for ln in (f.read_text().splitlines() if f.exists() else []):
             if not ln.strip() or ln.startswith('#'): continue
             m = re.match(r'\[(\w+)\]', ln)
@@ -251,23 +280,32 @@ def render_signs(cat, ctx):
                      f'<p>{text}</p>{check_note(note, lang)}</li>')
     return f'<ul class="signs">{"".join(items)}</ul>'
 
+def count_signs(lang, body): return sum(len(load_signs(lang).get(c, [])) for c in re.findall(r'::signs (\w+)', body))
+
 # ── Questions ────────────────────────────────────────────────────────────────
-def load_questions(lang, part):
-    f = ROOT / 'questions' / lang / f'{part}.txt'
+_qcache = {}
+def load_questions(lang, ck):
+    """→ {lesson id or 'test': [question, ...]}"""
+    if (lang, ck) in _qcache: return _qcache[(lang, ck)]
+    f = ROOT / 'questions' / lang / f'{ck}.txt'
     secs, cur, q = {}, None, None
-    if not f.exists(): return secs
     def flush():
         nonlocal q
-        if q: secs[cur].append(q); q = None
-    for ln in f.read_text().splitlines() + ['']:
+        if q and cur is not None: secs.setdefault(cur, []).append(q)
+        q = None
+    for ln in (f.read_text().splitlines() if f.exists() else []) + ['']:
         if ln.startswith('#') and not ln.startswith('## '): continue
-        if ln.startswith('## '): flush(); cur = ln[3:].strip(); secs[cur] = []; continue
+        if ln.startswith('## '): flush(); cur = ln[3:].strip(); secs.setdefault(cur, []); continue
         if ln.startswith('? '): flush(); q = {'q': ln[2:].strip(), 'opts': [], 'ans': None}; continue
         if q is None: continue
         if ln.startswith('- '): q['opts'].append(ln[2:].strip())
         elif ln.startswith('= '): q['ans'] = ln[2:].strip()
         elif not ln.strip(): flush()
+    _qcache[(lang, ck)] = secs
     return secs
+
+def lesson_questions(lang, ck, lid): return load_questions(lang, ck).get(lid, [])
+def course_q_total(lang, ck): return sum(len(v) for v in load_questions(lang, ck).values())
 
 def render_question(n, q, lang):
     t, opts = T[lang], q['opts']
@@ -284,8 +322,21 @@ def render_question(n, q, lang):
         ans = f'<details><summary>{t["answer"]}</summary><p>{q["ans"]}. {inline(txt)}</p></details>'
     return f'<li class="q"><span class="qn">{n}</span><div><p class="stem">{inline(q["q"])}</p>{body}</div>{ans}</li>'
 
+def questions_list(lang, qs): return '<ol class="questions">' + ''.join(render_question(n + 1, q, lang) for n, q in enumerate(qs)) + '</ol>'
+
+# ── Reading time ─────────────────────────────────────────────────────────────
+def lesson_minutes(ck, lid, slug):
+    """From the English text when available, so both languages show the same number."""
+    for lang in ['en', 'am']:
+        f = lesson_file(lang, ck, lid, slug)
+        if f.exists():
+            _, body = read_md(f)
+            words = len(re.sub(r'[#:*|\-]', ' ', body).split())
+            return max(4, math.ceil(words / 130 + count_signs(lang, body) * 6 / 60))
+    return None
+
 # ── Shared pieces ────────────────────────────────────────────────────────────
-PAGES = {l: set() for l in LANGS}   # which pages exist per language (for the switcher)
+PAGES = {l: set() for l in LANGS}
 
 def head_html(lang, title, up):
     return f'''<!doctype html>
@@ -314,40 +365,45 @@ def depth_up(lang, rel): return '../' * (PREFIX[lang] + rel).count('/')
 def write(lang, rel, content):
     p = OUT / (PREFIX[lang] + rel); p.parent.mkdir(parents=True, exist_ok=True); p.write_text(content)
 
-def reader(lang, up, current_kicker, current_title, toc, part, active_sid=None, practice=None, turn=('', ''), mode='lesson'):
-    """Left sidebar used on lesson and practice pages."""
+def neighbours(lang, ck, lid):
+    """Previous / next built lesson across all courses."""
+    seq = built_lessons(lang)
+    i = next(k for k, l in enumerate(seq) if l[0] == ck and l[1] == lid)
+    return (seq[i - 1] if i else None), (seq[i + 1] if i + 1 < len(seq) else None)
+
+def reader(lang, up, ck, kicker, title, toc, active=None, practice=None, turn=('', '')):
+    """Left sidebar on lesson, quiz and test pages."""
     t = T[lang]
     home = up + PREFIX[lang]
+    _, cno, cam, cen, _, lessons = course_of(ck)
     toc_html = ''.join(
         f'<li><a href="#{h}" data-target="{h}"><span class="n">{k + 1}</span><span>{inline(lbl)}</span><span class="pg"></span></a></li>'
         for k, (h, lbl) in enumerate(toc))
-    key, pam, pen, secs = part_of(part)
-    built = {s[1] for s in built_sections(lang)}
     rows = []
-    for sid, slug, sam, sen in secs:
-        name = esc(title_of(lang, sam, sen))
-        if mode == 'practice':
-            qs = load_questions(lang, part).get(sid)
-            if qs: rows.append(f'<li><a href="#{qid(sid)}" data-target="{qid(sid)}"><span class="n">{sid}</span><span>{name}</span><span class="pg"></span></a></li>')
-            continue
-        if sid in built:
-            on = ' class="on"' if sid == active_sid else ''
-            rows.append(f'<li><a{on} href="{home}{section_rel(part, sid, slug)}"><span class="n">{sid}</span><span>{name}</span></a></li>')
+    for lid, slug, lam, len_, _ in lessons:
+        name = esc(tr(lang, lam, len_))
+        if is_built(lang, ck, lid, slug):
+            on = ' on' if lid == active else ''
+            rows.append(f'<li><a class="lesson-link{on}" data-lesson="{ck}/{lid}" href="{home}{lesson_rel(ck, lid, slug)}">'
+                        f'<span class="n">{lid}</span><span>{name}</span><span class="tick" aria-hidden="true">✓</span></a></li>')
         else:
-            rows.append(f'<li><span class="soon"><span class="n">{sid}</span><span>{name}</span><em>{t["soon"]}</em></span></li>')
-    part_title = f'{t["part"]} {PART_NO[part]} · {esc(title_of(lang, pam, pen))}'
+            rows.append(f'<li><span class="soon"><span class="n">{lid}</span><span>{name}</span><em>{t["soon"]}</em></span></li>')
+    if course_q_total(lang, ck):
+        on = ' class="on"' if active == 'test' else ''
+        rows.append(f'<li><a{on} href="{home}{test_rel(ck)}"><span class="n">★</span><span>{t["course_test"]}</span></a></li>')
     toc_block = f'<p class="r-label">{t["in_lesson"]}</p><ol class="r-list r-toc">{toc_html}</ol>' if toc_html else ''
-    part_block = f'<p class="r-label">{part_title}</p><ol class="r-list{" r-toc" if mode == "practice" else ""}">{"".join(rows)}</ol>'
     practice_html = f'<a class="r-practice" href="{practice[0]}"><span>{practice[1]}</span><span>→</span></a>' if practice else ''
+    course_block = (f'<p class="r-label"><a href="{home}{course_rel(ck)}">{t["course"]} {cno} · {esc(tr(lang, cam, cen))}</a></p>'
+                    f'<ol class="r-list">{"".join(rows)}</ol>')
     prev, nxt = turn
     turn_html = f'<div class="r-turn">{prev or "<span></span>"}{nxt}</div>' if (prev or nxt) else ''
     return f'''<aside class="reader" aria-label="{t["menu"]}">
   <div class="r-head">
     <a class="r-brand" href="{home}index.html"><i></i><span>{t["site"]}</span></a>
-    <div class="r-current"><p class="kicker">{current_kicker}</p><strong>{current_title}</strong></div>
+    <div class="r-current"><p class="kicker">{kicker}</p><strong>{title}</strong></div>
   </div>
-  <nav class="r-scroll">{toc_block}{practice_html}{part_block}
-    <p class="r-label"><a href="{home}index.html" style="color:inherit;text-decoration:none">{t["all_lessons"]}</a></p>
+  <nav class="r-scroll">{toc_block}{practice_html}{course_block}
+    <p class="r-label"><a href="{home}index.html">{t["all_courses"]}</a></p>
   </nav>
   <div class="r-foot">
     <div class="r-progress"><i></i></div>
@@ -358,22 +414,45 @@ def reader(lang, up, current_kicker, current_title, toc, part, active_sid=None, 
 <button class="reader-toggle" type="button" aria-label="{t["menu"]}">☰ {t["menu"]}</button>
 <div class="scrim"></div>'''
 
-def turn_links(lang, prev, nxt):
+def turn_links(lang, prev, nxt, up):
     t = T[lang]
-    def a(s, cls, label):
-        if not s: return ''
-        return f'<a class="{cls}" href="../{section_rel(s[0], s[1], s[2])}"><small>{label}</small>{s[1]} {esc(title_of(lang, s[3], s[4]))}</a>'
+    home = up + PREFIX[lang]
+    def a(l, cls, label):
+        if not l: return ''
+        ck, lid, slug, lam, len_, _ = l
+        return f'<a class="{cls}" href="{home}{lesson_rel(ck, lid, slug)}"><small>{label}</small>{lid} {esc(tr(lang, lam, len_))}</a>'
     return a(prev, 'prev', '← ' + t['prev']), a(nxt, 'next', t['next'] + ' →')
 
-def doc_page(lang, rel, title, sidebar, cover, flow, head, foot):
+def cover_sheet(lang, kicker, bigno, title, en_title, inside_label, inside, stats, tip):
+    t = T[lang]
+    inside_html = ''.join(f'<li><a href="#{h}" data-target="{h}" class="ins"><span>{inline(lbl)}</span><span class="pg"></span></a></li>'
+                          for h, lbl in inside)
+    inside_block = f'<h2>{inside_label}</h2><ol class="inside">{inside_html}</ol>' if inside else ''
+    return f'''<section class="page cover fixed" id="page-1">
+  <div class="band">
+    <p class="kicker">{kicker}</p>
+    <div class="bigno">{bigno}</div>
+    <h1>{esc(title)}{helper(lang, en_title) if en_title else ""}</h1>
+    <div class="road"></div>
+  </div>
+  <div class="lower">
+    {inside_block}
+    <div class="stats">{"".join(stats)}</div>
+    <p class="tip">{tip}</p>
+  </div>
+  <footer class="pg-foot"><span>{t["site"]}</span><span class="no">1</span></footer>
+</section>'''
+
+def stat(n, label, cls=''): return f'<div class="stat {cls}"><b>{n}</b><span>{label}</span></div>'
+
+def doc_page(lang, rel, ck, title, sidebar, cover, flow, head, foot, lesson_key=''):
     up = depth_up(lang, rel)
     t = T[lang]
-    draft = ' (draft)' if DRAFT else ''
     return f'''{head_html(lang, f"{title} · {t['site']}", up)}
-<body class="reader-layout">
+<body class="reader-layout c-{ck}">
 {lang_switch(lang, rel, up)}
 {sidebar}
-<main class="doc" data-head="{esc(head)}" data-foot="{esc(foot)}" data-site="{esc(t['site'])}">
+<main class="doc" data-head="{esc(head)}" data-foot="{esc(foot)}" data-site="{esc(t['site'])}" data-lesson="{lesson_key}">
 {cover}
 <div class="flow">
 {flow}
@@ -384,170 +463,175 @@ def doc_page(lang, rel, title, sidebar, cover, flow, head, foot):
 </html>
 '''
 
-# ── Lesson pages ─────────────────────────────────────────────────────────────
-def build_section(lang, part, sid, slug, am, en, prev, nxt):
+def cta(href, small, strong, cls=''):
+    return f'<a class="next-up {cls}" href="{href}"><span><small>{small}</small><strong>{strong}</strong></span><i>→</i></a>'
+
+# ── Lesson page ──────────────────────────────────────────────────────────────
+def build_lesson(lang, ck, lid, slug, lam, len_, blurb):
     t = T[lang]
-    raw = section_file(lang, part, sid, slug).read_text()
-    meta, body = {}, raw
-    if raw.startswith('---'):
-        head, body = raw[3:].split('\n---', 1)
-        meta = {k.strip(): v.strip() for k, v in (l.split(':', 1) for l in head.strip().splitlines())}
-    rel = section_rel(part, sid, slug)
-    up = depth_up(lang, rel)
-    content, toc = render_blocks(body, {'up': up, 'lang': lang})
-    key, pam, pen, _ = part_of(part)
-    title = title_of(lang, am, en)
-    qs = load_questions(lang, part).get(sid, [])
-    nsigns = sum(len(load_signs(lang).get(c, [])) for c in re.findall(r'::signs (\w+)', body))
-
-    # cover sheet
-    stats = []
-    if nsigns: stats.append(f'<div class="stat"><b>{nsigns}</b><span>{t["st_signs"]}</span></div>')
-    if toc: stats.append(f'<div class="stat"><b>{len(toc)}</b><span>{t["st_parts"]}</span></div>')
-    if qs: stats.append(f'<div class="stat amber"><b>{len(qs)}</b><span>{t["st_q"]}</span></div>')
-    inside = ''.join(f'<li><a href="#{h}" data-target="{h}" style="color:inherit;text-decoration:none;display:contents">'
-                     f'<span>{inline(lbl)}</span><span class="pg"></span></a></li>' for h, lbl in toc)
-    helper = helper_span(lang, en)
-    cover = f'''<section class="page cover fixed" id="page-1">
-  <div class="band">
-    <p class="kicker">{t["part"]} {PART_NO[part]} · {esc(title_of(lang, pam, pen))}</p>
-    <div class="bigno">{sid}</div>
-    <h1>{esc(title)}{helper}</h1>
-    <div class="road"></div>
-  </div>
-  <div class="lower">
-    <h2>{t["in_lesson"]}</h2>
-    <ol class="inside">{inside}</ol>
-    <div class="stats">{"".join(stats)}</div>
-    <p class="tip">{t["cover_tip"]}</p>
-  </div>
-  <footer class="pg-foot"><span>{t["site"]}</span><span class="no">1</span></footer>
-</section>'''
-
-    # closing call to action
-    if qs:
-        cta = (f'<a class="next-up" href="../questions/{part}.html#{qid(sid)}"><span><small>{t["try_q"]}</small>'
-               f'<strong>{t["try_q_line"].format(n=len(qs))}</strong></span><i>→</i></a>')
-    elif nxt:
-        cta = (f'<a class="next-up" href="../{section_rel(nxt[0], nxt[1], nxt[2])}"><span><small>{t["next_lesson"]}</small>'
-               f'<strong>{nxt[1]} {esc(title_of(lang, nxt[3], nxt[4]))}</strong></span><i>→</i></a>')
-    else: cta = ''
-    src = f'<p class="source">{t["source"]}: {esc(meta["source"])}</p>' if DRAFT and meta.get('source') else ''
-
-    practice = (f'../questions/{part}.html#{qid(sid)}', f'{t["practice"]} ({len(qs)})') if qs else None
-    side = reader(lang, up, f'{t["lesson"]} {sid}', esc(title), toc, part, active_sid=sid,
-                  practice=practice, turn=turn_links(lang, prev, nxt))
-    html_out = doc_page(lang, rel, f'{sid} {title}', side, cover, content + cta + src,
-                        head=f'{sid} · {title}', foot=title_of(lang, pam, pen))
-    write(lang, rel, html_out)
-
-# ── Practice pages ───────────────────────────────────────────────────────────
-def build_questions(lang):
-    t = T[lang]
-    built = {s[1] for s in built_sections(lang)}
-    for k, am, en, secs in PARTS:
-        data = load_questions(lang, k)
-        if not sum(len(v) for v in data.values()): continue
-        rel = f'questions/{k}.html'
-        up = depth_up(lang, rel)
-        groups, total = [], 0
-        for sid, slug, sam, sen in secs:
-            qs = data.get(sid)
-            if not qs: continue
-            total += len(qs)
-            items = ''.join(render_question(n + 1, q, lang) for n, q in enumerate(qs))
-            back = f'<p class="back"><a href="../{section_rel(k, sid, slug)}">{t["back"]}</a></p>' if sid in built else ''
-            groups.append(f'<h2 class="sec" id="{qid(sid)}"><span class="badge" style="width:auto;padding:0 2.5mm">{sid}</span>'
-                          f'<span>{esc(title_of(lang, sam, sen))}{helper_span(lang, sen)}</span></h2>{back}'
-                          f'<ol class="questions">{items}</ol>')
-        part_name = title_of(lang, am, en)
-        cover = f'''<section class="page cover fixed" id="page-1">
-  <div class="band">
-    <p class="kicker">{t["part"]} {PART_NO[k]} · {esc(part_name)}</p>
-    <div class="bigno">?</div>
-    <h1>{t["practice"]}{helper_span(lang, "Practice questions")}</h1>
-    <div class="road"></div>
-  </div>
-  <div class="lower">
-    <h2>{t["in_part"]}</h2>
-    <ol class="inside">{"".join(f'<li><a href="#{qid(s)}" data-target="{qid(s)}" style="color:inherit;text-decoration:none;display:contents"><span>{esc(title_of(lang, sa, se))}</span><span class="pg"></span></a></li>' for s, _, sa, se in secs if data.get(s))}</ol>
-    <div class="stats"><div class="stat amber"><b>{total}</b><span>{t["st_q"]}</span></div></div>
-    <p class="tip">{t["q_note"]}</p>
-  </div>
-  <footer class="pg-foot"><span>{t["site"]}</span><span class="no">1</span></footer>
-</section>'''
-        side = reader(lang, up, f'{t["part"]} {PART_NO[k]}', t['practice'], [], k, mode='practice')
-        write(lang, rel, doc_page(lang, rel, f'{t["practice"]} · {part_name}', side, cover, ''.join(groups),
-                                  head=t['practice'], foot=f'{t["part"]} {PART_NO[k]} · {part_name}'))
-    build_home(lang, practice=True)
-
-# ── Home pages ───────────────────────────────────────────────────────────────
-def build_home(lang, practice=False):
-    t = T[lang]
-    rel = 'questions/index.html' if practice else 'index.html'
+    meta, body = read_md(lesson_file(lang, ck, lid, slug))
+    rel = lesson_rel(ck, lid, slug)
     up = depth_up(lang, rel)
     home = up + PREFIX[lang]
-    built = {s[1] for s in built_sections(lang)}
-    parts_html = []
-    for k, am, en, secs in PARTS:
-        qdata = load_questions(lang, k)
-        cards = []
-        if practice:
-            total = sum(len(v) for v in qdata.values())
-            name = esc(title_of(lang, am, en))
-            if total:
-                cards.append(f'<li><a class="card" href="{k}.html"><span class="sec">{t["part"]} {PART_NO[k]}</span>'
-                             f'<strong>{name}</strong><span class="meta"><span class="chip amber">{t["count"].format(n=total)}</span></span></a></li>')
-            else:
-                cards.append(f'<li><div class="card soon"><span class="badge">{t["soon"]}</span><span class="sec">{t["part"]} {PART_NO[k]}</span>'
-                             f'<strong>{name}</strong></div></li>')
+    _, cno, cam, cen, _, _ = course_of(ck)
+    content, toc = render_blocks(body, {'up': up, 'lang': lang})
+    title = tr(lang, lam, len_)
+    qs = lesson_questions(lang, ck, lid)
+    nsigns = count_signs(lang, body)
+    stats = [stat(lesson_minutes(ck, lid, slug), t['st_min'])]
+    if nsigns: stats.append(stat(nsigns, t['st_signs']))
+    if qs: stats.append(stat(len(qs), t['st_q'], 'amber'))
+    cover = cover_sheet(lang, f'{t["course"]} {cno} · {esc(tr(lang, cam, cen))}', lid, title, len_,
+                        t['in_lesson'], toc, stats, t['cover_tip'])
+    prev, nxt = neighbours(lang, ck, lid)
+    if qs: end = cta(f'{home}{quiz_rel(ck, lid, slug)}', t['try_q'], t['try_q_line'].format(n=len(qs)))
+    elif nxt: end = cta(f'{home}{lesson_rel(nxt[0], nxt[1], nxt[2])}', t['next_lesson'], f'{nxt[1]} {esc(tr(lang, nxt[3], nxt[4]))}')
+    else: end = ''
+    src = f'<p class="source">{t["source"]}: {esc(meta["source"])}</p>' if DRAFT and meta.get('source') else ''
+    practice = (f'{home}{quiz_rel(ck, lid, slug)}', f'{t["lesson_quiz"]} ({len(qs)})') if qs else None
+    side = reader(lang, up, ck, f'{t["lesson"]} {lid}', esc(title), toc, active=lid, practice=practice,
+                  turn=turn_links(lang, prev, nxt, up))
+    write(lang, rel, doc_page(lang, rel, ck, f'{lid} {title}', side, cover, content + end + src,
+                              head=f'{lid} · {title}', foot=f'{t["course"]} {cno} · {tr(lang, cam, cen)}', lesson_key=f'{ck}/{lid}'))
+
+# ── Lesson quiz page ─────────────────────────────────────────────────────────
+def build_quiz(lang, ck, lid, slug, lam, len_, blurb):
+    t = T[lang]
+    qs = lesson_questions(lang, ck, lid)
+    if not qs: return
+    rel = quiz_rel(ck, lid, slug)
+    up = depth_up(lang, rel)
+    home = up + PREFIX[lang]
+    _, cno, cam, cen, _, _ = course_of(ck)
+    title = tr(lang, lam, len_)
+    cover = cover_sheet(lang, f'{t["quiz"]} · {t["lesson"]} {lid}', '?', title, len_, '', [],
+                        [stat(len(qs), t['st_q'], 'amber')], t['q_note'])
+    prev, nxt = neighbours(lang, ck, lid)
+    if nxt and nxt[0] == ck: end = cta(f'{home}{lesson_rel(nxt[0], nxt[1], nxt[2])}', t['next_lesson'], f'{nxt[1]} {esc(tr(lang, nxt[3], nxt[4]))}')
+    elif course_q_total(lang, ck): end = cta(f'{home}{test_rel(ck)}', t['course_test'], t['course_test_line'])
+    else: end = cta(f'{home}{course_rel(ck)}', t['course'], t['back_course'])
+    flow = (f'<p class="back"><a href="{home}{lesson_rel(ck, lid, slug)}">{t["read_lesson"]}</a></p>'
+            + questions_list(lang, qs) + end)
+    side = reader(lang, up, ck, f'{t["quiz"]} · {lid}', esc(title), [], active=lid,
+                  practice=(f'{home}{lesson_rel(ck, lid, slug)}', t['read_lesson']))
+    write(lang, rel, doc_page(lang, rel, ck, f'{t["quiz"]} · {lid} {title}', side, cover, flow,
+                              head=f'{t["quiz"]} · {lid}', foot=f'{t["course"]} {cno} · {tr(lang, cam, cen)}'))
+
+# ── Course test page ─────────────────────────────────────────────────────────
+def build_test(lang, ck):
+    t = T[lang]
+    data = load_questions(lang, ck)
+    total = course_q_total(lang, ck)
+    if not total: return
+    rel = test_rel(ck)
+    up = depth_up(lang, rel)
+    _, cno, cam, cen, _, lessons = course_of(ck)
+    cname = tr(lang, cam, cen)
+    groups, toc, used = [], [], set()
+    for lid, slug, lam, len_, _ in lessons + [('test', '', t['course_test'], T['en']['course_test'], None)]:
+        qs = data.get(lid)
+        if not qs: continue
+        hid = slugify(f'q-{lid}', used)
+        name = tr(lang, lam, len_)
+        toc.append((hid, name))
+        badge = f'<span class="badge wide">{lid}</span>' if lid != 'test' else '<span class="badge">★</span>'
+        groups.append(f'<h2 class="sec" id="{hid}">{badge}<span>{esc(name)}</span></h2>{questions_list(lang, qs)}')
+    cover = cover_sheet(lang, f'{t["course"]} {cno} · {esc(cname)}', '★', t['course_test'], 'Test the whole course',
+                        t['in_course'], toc, [stat(total, t['st_q'], 'amber')], t['q_note'])
+    side = reader(lang, up, ck, f'{t["course"]} {cno}', t['course_test'], toc, active='test')
+    write(lang, rel, doc_page(lang, rel, ck, f'{t["course_test"]} · {cname}', side, cover, ''.join(groups),
+                              head=t['course_test'], foot=f'{t["course"]} {cno} · {cname}'))
+
+# ── Course page (lesson picker) ──────────────────────────────────────────────
+def build_course(lang, ck):
+    t = T[lang]
+    rel = course_rel(ck)
+    up = depth_up(lang, rel)
+    home = up + PREFIX[lang]
+    _, cno, cam, cen, cblurb, lessons = course_of(ck)
+    cards = []
+    for lid, slug, lam, len_, blurb in lessons:
+        name = esc(tr(lang, lam, len_))
+        b = esc(tr(lang, *blurb))
+        if is_built(lang, ck, lid, slug):
+            nq = len(lesson_questions(lang, ck, lid))
+            chips = f'<span class="chip">{t["minutes"].format(n=lesson_minutes(ck, lid, slug))}</span>' + \
+                    (f'<span class="chip amber">{t["q_n"].format(n=nq)}</span>' if nq else '') + \
+                    f'<span class="chip done-chip">✓ {t["done"]}</span>'
+            quiz = f'<a class="lesson-quiz" href="{lid}-{slug}-quiz.html">{t["lesson_quiz"]} →</a>' if nq else ''
+            cards.append(f'<li class="lesson-row" data-lesson="{ck}/{lid}"><a class="lesson-main" href="{lid}-{slug}.html">'
+                         f'<span class="lno">{lid}</span><span class="ltext"><strong>{name}</strong><span class="blurb">{b}</span>'
+                         f'<span class="meta">{chips}</span></span></a>{quiz}</li>')
         else:
-            for sid, slug, sam, sen in secs:
-                blurb = esc(BLURBS.get(sid, ('', ''))[0 if lang == 'am' else 1])
-                name = esc(title_of(lang, sam, sen))
-                if sid in built:
-                    raw = section_file(lang, k, sid, slug).read_text()
-                    n_signs = sum(len(load_signs(lang).get(c, [])) for c in re.findall(r'::signs (\w+)', raw))
-                    n_q = len(qdata.get(sid, []))
-                    chips = (f'<span class="chip">{t["signs_count"].format(n=n_signs)}</span>' if n_signs else '') + \
-                            (f'<span class="chip amber">{t["count"].format(n=n_q)}</span>' if n_q else '')
-                    cards.append(f'<li><a class="card" href="{section_rel(k, sid, slug)}"><span class="sec">{t["lesson"]} {sid}</span>'
-                                 f'<strong>{name}</strong><span class="blurb">{blurb}</span><span class="meta">{chips}</span></a></li>')
-                else:
-                    cards.append(f'<li><div class="card soon"><span class="badge">{t["soon"]}</span><span class="sec">{t["lesson"]} {sid}</span>'
-                                 f'<strong>{name}</strong><span class="blurb">{blurb}</span></div></li>')
-        if practice:
-            parts_html.append(''.join(cards)); continue
-        parts_html.append(f'<section id="part-{k}"><div class="part-head"><span class="no">{t["part"]} {PART_NO[k]}</span>'
-                          f'<h2>{esc(title_of(lang, am, en))}{helper_span(lang, en)}</h2></div><ul class="cards">{"".join(cards)}</ul></section>')
-    if practice:
-        hero_title, hero_text = t['practice'] + helper_span(lang, 'Practice questions'), t['q_hero']
-        main = f'<ul class="cards" style="margin-top:8px">{"".join(parts_html)}</ul><p class="home-foot">{t["q_note"]}</p>'
-        steps = ''
-        back = f'<p class="kicker"><a href="{home}index.html" style="color:inherit;text-decoration:none">{t["all_lessons"]}</a></p>'
-    else:
-        hero_title, hero_text = t['site'] + helper_span(lang, T['en']['site']), t['hero']
-        def step(n, a, b):
-            inner = f'<b>{n + 1}</b><strong>{a}</strong><span>{b}</span>'
-            if n == 2: return f'<li class="go"><a href="questions/index.html">{inner}</a></li>'
-            return f'<li>{inner}</li>'
-        steps = '<ol class="steps">' + ''.join(step(n, a, b) for n, (a, b) in enumerate(t['steps'])) + '</ol>'
-        main = ''.join(parts_html) + f'<p class="home-foot">{t["footer"]}</p>'
-        back = f'<p class="kicker">{t["contents"]}</p>'
-    body = f'''{head_html(lang, t["practice"] + " · " + t["site"] if practice else t["site"], up)}
+            cards.append(f'<li class="lesson-row soon"><div class="lesson-main"><span class="lno">{lid}</span><span class="ltext">'
+                         f'<strong>{name}</strong><span class="blurb">{b}</span><span class="meta"><span class="chip grey">{t["soon"]}</span></span></span></div></li>')
+    total = course_q_total(lang, ck)
+    test = cta('test.html', t['course_test'], f'{t["q_n"].format(n=total)} · {t["course_test_line"]}', 'test-card') if total else ''
+    n_built = sum(1 for l in lessons if is_built(lang, ck, l[0], l[1]))
+    body = f'''{head_html(lang, f"{tr(lang, cam, cen)} · {t['site']}", up)}
+<body class="c-{ck}">
+{lang_switch(lang, rel, up)}
+<header class="hero course-hero"><div class="hero-in">
+  <p class="kicker back-link"><a href="{home}index.html">{t["all_courses"]}</a></p>
+  <div class="course-title"><span class="cicon big">{icon(ck)}</span><div>
+    <p class="kicker">{t["course"]} {cno} · {t["lessons_n"].format(n=len(lessons))}</p>
+    <h1>{esc(tr(lang, cam, cen))}{helper(lang, cen)}</h1></div></div>
+  <p>{esc(tr(lang, *cblurb))} {t["course_hero"]}</p>
+  <div class="course-progress" data-course="{ck}" data-total="{n_built}"><i></i></div>
+</div><div class="road"></div></header>
+<main class="home">
+<ol class="lessons">{"".join(cards)}</ol>
+{test}
+<p class="home-foot">{t["footer"]}</p>
+</main>
+<script src="{up}assets/reader.js" defer></script>
+</body>
+</html>
+'''
+    write(lang, rel, body)
+
+# ── Home page (course picker) ────────────────────────────────────────────────
+def build_home(lang):
+    t = T[lang]
+    rel = 'index.html'
+    up = depth_up(lang, rel)
+    cards = []
+    for ck, cno, cam, cen, cblurb, lessons in COURSES:
+        n_built = sum(1 for l in lessons if is_built(lang, ck, l[0], l[1]))
+        nq = course_q_total(lang, ck)
+        chips = f'<span class="chip">{t["lessons_n"].format(n=len(lessons))}</span>'
+        if nq: chips += f'<span class="chip amber">{t["q_n"].format(n=nq)}</span>'
+        if not n_built: chips += f'<span class="chip grey">{t["soon"]}</span>'
+        cards.append(f'''<li><a class="course-card c-{ck}" href="{course_rel(ck)}">
+  <span class="cicon">{icon(ck)}</span>
+  <span class="ctext"><span class="sec">{t["course"]} {cno}</span><strong>{esc(tr(lang, cam, cen))}{helper(lang, cen)}</strong>
+  <span class="blurb">{esc(tr(lang, *cblurb))}</span><span class="meta">{chips}</span>
+  <span class="course-progress" data-course="{ck}" data-total="{n_built}"><i></i></span></span></a></li>''')
+    steps = '<ol class="steps">' + ''.join(f'<li><b>{n + 1}</b><strong>{a}</strong><span>{b}</span></li>'
+                                          for n, (a, b) in enumerate(t['steps'])) + '</ol>'
+    body = f'''{head_html(lang, t["site"], up)}
 <body>
 {lang_switch(lang, rel, up)}
-<header class="hero"><div class="hero-in">{back}<h1>{hero_title}</h1><p>{hero_text}</p></div><div class="road"></div></header>
-<main class="home">{steps if steps else '<div style="height:28px"></div>'}{main}</main>
+<header class="hero"><div class="hero-in"><h1>{t["site"]}{helper(lang, T["en"]["site"])}</h1><p>{t["hero"]}</p></div><div class="road"></div></header>
+<main class="home">{steps}
+<h2 class="list-title">{t["courses_label"]}</h2>
+<ol class="course-cards">{"".join(cards)}</ol>
+<p class="home-foot">{t["footer"]}</p>
+</main>
+<script src="{up}assets/reader.js" defer></script>
 </body>
 </html>
 '''
     write(lang, rel, body)
 
 def plan_pages(lang):
-    pages = {'index.html', 'questions/index.html'}
-    pages |= {section_rel(s[0], s[1], s[2]) for s in built_sections(lang)}
-    pages |= {f'questions/{k}.html' for k, *_ in PARTS if load_questions(lang, k)}
+    pages = {'index.html'}
+    for ck, *_ in COURSES:
+        pages.add(course_rel(ck))
+        if course_q_total(lang, ck): pages.add(test_rel(ck))
+    for ck, lid, slug, *_ in built_lessons(lang):
+        pages.add(lesson_rel(ck, lid, slug))
+        if lesson_questions(lang, ck, lid): pages.add(quiz_rel(ck, lid, slug))
     return pages
 
 def main():
@@ -555,10 +639,11 @@ def main():
     shutil.copytree(ROOT / 'static', OUT / 'assets')
     for lang in LANGS: PAGES[lang] = plan_pages(lang)
     for lang in LANGS:
-        secs = built_sections(lang)
-        for i, s in enumerate(secs):
-            build_section(lang, *s, secs[i - 1] if i else None, secs[i + 1] if i + 1 < len(secs) else None)
-        build_home(lang); build_questions(lang)
+        build_home(lang)
+        for ck, *_ in COURSES:
+            build_course(lang, ck); build_test(lang, ck)
+        for l in built_lessons(lang):
+            build_lesson(lang, *l); build_quiz(lang, *l)
     n = sum(1 for _ in OUT.rglob('*.html'))
     print(f'built {n} pages ({", ".join(LANGS)}) → {OUT}{"  (draft)" if DRAFT else ""}')
 

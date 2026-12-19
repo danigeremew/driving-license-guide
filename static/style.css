@@ -304,3 +304,78 @@ html:lang(am) .fact span { letter-spacing: .02em; font-size: 8.5pt; }
   .doc { padding: 0; gap: 0; }
   .page { box-shadow: none; break-after: page; }
 }
+
+/* ── Courses (v3) ─────────────────────────────────────────────────────── */
+/* One color per course; everything inside picks it up through --brand */
+.c-signs   { --brand: #b4432f; --brand-dark: #87301f; --brand-tint: #fbeeeb; }
+.c-rules   { --brand: #0d6a54; --brand-dark: #08493a; --brand-tint: #e9f4f0; }
+.c-safety  { --brand: #2a62a3; --brand-dark: #1b467a; --brand-tint: #eaf1f9; }
+.c-engine  { --brand: #a05d0c; --brand-dark: #6f3f05; --brand-tint: #fbf1e3; }
+.c-systems { --brand: #4d5194; --brand-dark: #35386c; --brand-tint: #efeff9; }
+
+.list-title { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 8px 0 12px; }
+html:lang(am) .list-title { letter-spacing: .03em; font-size: 14px; }
+.course-cards { list-style: none; display: grid; gap: 12px; }
+.course-card { position: relative; display: flex; gap: 18px; align-items: flex-start; background: var(--paper); border: 1px solid var(--rule); border-left: 6px solid var(--brand); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s; }
+.course-card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(20,40,30,.12); }
+.course-card::after { content: "→"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 20px; font-weight: 700; color: var(--brand); }
+.cicon { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: var(--brand-tint); color: var(--brand); }
+.cicon svg { width: 30px; height: 30px; }
+.cicon.big { width: 64px; height: 64px; background: rgba(255,255,255,.16); color: #fff; }
+.cicon.big svg { width: 36px; height: 36px; }
+.ctext { flex: 1; min-width: 0; padding-right: 28px; }
+.ctext .sec { font-size: 12px; font-weight: 700; color: var(--brand); letter-spacing: .06em; }
+.ctext strong { display: block; font-size: 1.25rem; line-height: 1.3; margin: 2px 0 4px; }
+.ctext strong .en { margin-left: 6px; font-size: .62em; }
+.ctext .blurb { display: block; color: var(--muted); font-size: .93rem; line-height: 1.5; }
+.ctext .meta, .ltext .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip.grey { background: #eef0ee; color: var(--muted); }
+.course-progress { display: block; height: 5px; border-radius: 3px; background: #eef1ef; margin-top: 12px; overflow: hidden; }
+.course-progress i { display: block; height: 100%; width: 0; background: var(--brand); border-radius: 3px; transition: width .3s; }
+.course-progress:not(.started) { display: none; }
+
+/* Course page */
+.course-hero { background: var(--brand); padding-top: 40px; }
+.course-hero .back-link a, .r-label a { color: inherit; text-decoration: none; }
+.course-hero .back-link { margin-bottom: 18px; }
+.course-title { display: flex; align-items: center; gap: 16px; }
+.course-title h1 { margin: 2px 0 0; font-size: clamp(1.8rem, 5vw, 2.8rem); }
+.course-hero p { margin-top: 12px; }
+.course-hero .course-progress { background: rgba(255,255,255,.22); max-width: 26rem; margin-top: 16px; }
+.course-hero .course-progress i { background: var(--amber); }
+.lessons { list-style: none; display: grid; gap: 12px; margin: -40px 0 24px; position: relative; counter-reset: l; }
+.lesson-row { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; box-shadow: 0 6px 20px rgba(20,40,30,.08); overflow: hidden; }
+.lesson-main { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; text-decoration: none; color: inherit; }
+a.lesson-main:hover { background: #fafbfa; }
+.lno { flex: none; display: grid; place-items: center; min-width: 52px; height: 52px; padding: 0 6px; border-radius: 12px; background: var(--brand); color: #fff; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ltext { flex: 1; min-width: 0; }
+.ltext strong { display: block; font-size: 1.12rem; line-height: 1.35; }
+.ltext .blurb { display: block; color: var(--muted); font-size: .92rem; line-height: 1.5; margin-top: 2px; }
+.lesson-quiz { display: block; padding: 10px 20px; border-top: 1px solid var(--rule); background: var(--amber-tint); color: #6b4c00; font-weight: 700; font-size: .92rem; text-decoration: none; }
+.lesson-quiz:hover { background: #ffefb8; }
+.done-chip { display: none; background: var(--brand); color: #fff; }
+.lesson-row.done .done-chip { display: inline-block; }
+.lesson-row.done .lno { background: var(--brand-tint); color: var(--brand); }
+.lesson-row.soon { background: transparent; box-shadow: none; border-style: dashed; border-color: #c5ccc8; }
+.lesson-row.soon .lno { background: #e3e7e4; color: var(--muted); }
+.lesson-row.soon strong { color: var(--ink-2); }
+.test-card { margin-bottom: 8px; }
+
+/* Sidebar ✓ for finished lessons */
+.r-list .tick { margin-left: auto; color: var(--brand); font-weight: 800; visibility: hidden; }
+.r-list a.done .tick { visibility: visible; }
+.r-label a:hover { color: var(--ink); }
+.badge.wide { width: auto !important; padding: 0 2.5mm; }
+.cover .inside a.ins { display: contents; color: inherit; text-decoration: none; }
+
+@media (max-width: 860px) {
+  .course-card { gap: 14px; padding: 14px 14px 14px 14px; border-left-width: 5px; }
+  .cicon { width: 46px; height: 46px; border-radius: 12px; }
+  .cicon svg { width: 25px; height: 25px; }
+  .ctext { padding-right: 18px; }
+  .course-card::after { right: 12px; }
+  .ctext strong { font-size: 1.12rem; }
+  .lesson-main { padding: 14px; gap: 12px; }
+  .lno { min-width: 44px; height: 44px; font-size: 15px; }
+  .lesson-quiz { padding: 10px 14px; }
+}

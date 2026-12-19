@@ -1,0 +1,244 @@
+# Practice questions (English) — Course 1: Road signs
+# Keep the same order as questions/am/signs.txt so both versions match.
+#
+# Format:
+#   ## <lesson id>        questions for one lesson (e.g. ## 1.1)
+#   ## test               extra questions that appear only in "Test the whole course"
+#   ? question text
+#   - option             (2 options = true/false, up to 4 options)
+#   = <letter>           optional: correct option letter. Only add when the answer is known.
+#   src: ...             where it came from (use 'src: added' for new questions)
+# Leave a blank line between questions.
+
+## 1.1
+
+? Road signs are divided into five main groups.
+- True
+- False
+src: law 41 #1
+
+? Warning road signs are round with a red border.
+- True
+- False
+src: law 41 #2
+
+? Road signs are national, not international.
+- True
+- False
+src: law 41 #4
+
+? A sign telling you that, on a road where traffic is normally allowed in one direction only, traffic is temporarily allowed in both directions, is a:
+- Mandatory road sign
+- Give way road sign
+- Warning road sign
+- Informative road sign
+src: law 41 #6
+
+? Which road signs tell you that the tracks of two railways cross the road?
+- Mandatory
+- Direction
+- Warning
+- Give way
+src: law 42 #8
+
+? Which road sign tells you that you will meet a double bend, first to the right and then to the left?
+- Informative
+- Direction
+- Warning
+- Prohibitory
+src: law 42 #11
+
+? Road signs may be put up by anyone.
+- True
+- False
+src: law 44 #18
+
+? A road sign that tells you in advance about the road conditions ahead is called:
+- Informative
+- Warning
+- Regulatory
+- All
+src: law 45 #25
+
+? Which statement about warning road signs is wrong?
+- They are triangular
+- Their background is white
+- They give their message in black, as a picture, arrow, number or symbol
+- Sometimes we find them round or rectangular
+src: law 46 #33
+
+## 1.2
+
+? Before trying to make a U-turn, a driver must check whether there is a "No U-turn" sign.
+- True
+- False
+src: law 41 #3
+
+? Road signs that are mostly round, with a red border and a white background, are warning signs.
+- True
+- False
+src: law 42 #7
+
+? The road sign that gives instructions on speed and other rules within a town limit belongs to the prohibitory signs.
+- True
+- False
+src: law 43 #13
+
+? Which of the international road sign groups has 3 subgroups?
+- Warning
+- Regulatory
+- Informative
+- No answer given
+src: law 44 #24
+
+? Which is a subgroup of regulatory road signs?
+- Warning
+- Prohibitory
+- Direction
+- Informative
+src: law 45 #30
+
+? What are road signs called that are round with a red border and a white background, and give their message with a picture, arrow or text in black?
+- Prohibitory road signs
+- Priority road signs
+- Mandatory road signs
+- Informative road signs
+src: law 46 #32
+
+? Which road sign shows that a road is closed to all vehicles, including hand-pushed ones?
+- Mandatory
+- Priority
+- Prohibitory
+- Warning
+src: law 47 #35
+
+## 1.3
+
+? Mandatory and prohibitory road signs generally have the same background.
+- True
+- False
+src: law 42 #9
+
+? Give way road signs:
+- come in different shapes
+- belong to the regulatory signs group
+- require us to give way while driving
+- All of the above
+src: law 42 #12
+
+? Road signs with a blue background whose message is made with a white arrow are:
+- Direction
+- Informative
+- Mandatory
+- No answer given
+src: law 44 #19
+
+? Signs usually found on traffic islands at junctions and at dangerous places are called:
+- Mandatory
+- Compulsory
+- Prohibitory
+- "A" and "B" are correct
+src: law 44 #21
+
+? What are road signs called that differ in shape but give the same message?
+- Regulatory
+- Mandatory
+- Prohibitory
+- Priority
+src: law 44 #22
+
+? What are road signs called that are found at crossroads and junctions, have a blue background, and give their message with an arrow, picture or text in white?
+- Prohibitory road signs
+- Priority road signs
+- Mandatory road signs
+- Informative road signs
+src: law 46 #31
+
+## 1.4
+
+? Signs that are rectangular and point to service facilities belong to which group of road signs?
+- Prohibitory road signs
+- Priority road signs
+- Mandatory road signs
+- Informative road signs
+src: law 41 #5
+
+? Informative road signs are also called "mandatory" signs.
+- True
+- False
+src: law 42 #10
+
+? Road signs that show whether roads continue or not belong to …….
+- Warning
+- Direction
+- Priority
+- Regulatory
+src: law 43 #14
+
+? Informative road signs:
+- are mandatory signs
+- are prohibitory signs
+- are priority signs
+- No answer given
+src: law 43 #15
+
+? The sign we use to show the location and direction of a service facility belongs to ……
+- warning signs
+- priority signs
+- informative signs
+- mandatory signs
+src: law 43 #16
+
+? Informative road signs:
+- show us where roads lead
+- show places where stopping and overtaking are prohibited
+- show the distance to service facilities
+- "A" and "C" are correct
+src: law 44 #20
+
+? A road sign that shows whether roads continue or not is called:
+- Informative
+- Regulatory
+- Service sign
+- There is no answer
+src: law 44 #23
+
+? If a road sign shows that a road goes to Jimma, which group does this sign belong to?
+- Priority
+- Warning
+- Informative
+- Mandatory
+src: law 47 #34
+
+## test
+
+? With an "Automobile" category license, you may drive a vehicle whose carrying capacity, including the driver, is no more than …. people.
+- 12
+- 8
+- 15
+- 24
+src: law 43 #17
+
+? A minor offence committed by a driver stays on record for 1 year.
+- True
+- False
+src: law 45 #26
+
+? A serious offence committed by a driver stays on record for 5 years.
+- True
+- False
+src: law 45 #27
+
+? Our country's new driver's licenses are classified into how many main types?
+- 5
+- 6
+- 12
+- 7
+src: law 45 #28
+
+? Which transport rule has no international content?
+- Road signs
+- Road center lines
+- Speed limits
+- Traffic lights
+src: law 45 #29

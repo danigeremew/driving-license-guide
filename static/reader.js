@@ -1,3 +1,32 @@
+/* Finished lessons: remembered in this browser only (localStorage), no account needed. */
+var Progress = (function () {
+  'use strict';
+  var KEY = 'menja.done';
+  function read() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  function save(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+  function show() {
+    var done = read();
+    document.querySelectorAll('[data-lesson]').forEach(function (el) {
+      var id = el.getAttribute('data-lesson');
+      if (id && el.tagName !== 'MAIN') el.classList.toggle('done', done.indexOf(id) !== -1);
+    });
+    document.querySelectorAll('.course-progress').forEach(function (bar) {
+      var c = bar.getAttribute('data-course'), total = +bar.getAttribute('data-total') || 0;
+      var n = done.filter(function (id) { return id.indexOf(c + '/') === 0; }).length;
+      bar.classList.toggle('started', n > 0 && total > 0);
+      var i = bar.querySelector('i');
+      if (i && total) i.style.width = Math.min(100, n / total * 100) + '%';
+    });
+  }
+  function mark(id) {
+    if (!id) return;
+    var done = read();
+    if (done.indexOf(id) === -1) { done.push(id); save(done); show(); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+  return { mark: mark };
+})();
+
 /* Flows lesson content into A4 pages and drives the reader sidebar.
    Without JavaScript the content stays readable as one long sheet (.flow). */
 (function () {
@@ -112,6 +141,7 @@
     if (!all.length) return;
     var mid = window.innerHeight * 0.35, cur = 0;
     all.forEach(function (p, i) { if (p.getBoundingClientRect().top < mid) cur = i; });
+    if (all.length > 1 && cur === all.length - 1) Progress.mark(doc.getAttribute('data-lesson'));
     var now = document.querySelector('.r-now');
     if (now) now.textContent = cur + 1;
     var bar = document.querySelector('.r-progress i');
