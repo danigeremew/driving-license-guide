@@ -289,10 +289,11 @@ PAGES = {l: set() for l in LANGS}   # which pages exist per language (for the sw
 
 def head_html(lang, title, up):
     return f'''<!doctype html>
-<html lang="{lang}">
+<html lang="{lang}" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
 <title>{esc(title)}</title>
 <link rel="preload" href="{up}assets/fonts/NotoSansEthiopic-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}assets/style.css">
