@@ -429,3 +429,14 @@ h4.sub2 .en { margin-left: 1.5mm; }
 .tbl td { padding: 2mm 2.5mm; border-bottom: 1px solid var(--rule); }
 .tbl tbody tr:nth-child(even) td { background: var(--brand-tint); }
 .tbl td:not(:first-child), .tbl th:not(:first-child) { text-align: center; }
+
+/* ── No icons, no colored strips (left edge of course cards, top edge of the numbered boxes in lessons) ── */
+.cicon { display: none; }
+.course-card, .course-card:hover { border-left: 1px solid var(--rule); padding-left: 22px; }
+.groups li, .groups li:nth-child(2), .groups li:nth-child(3) { border-top: .6pt solid var(--rule); }
+.groups b, .groups li:nth-child(2) b, .groups li:nth-child(3) b { color: var(--muted); }
+.remember .kicker::before { content: none; }
+@media (max-width: 860px) {
+  .groups li { border-top-width: 1px; }
+  .course-card { border-left-width: 1px; padding-left: 16px; }
+}
