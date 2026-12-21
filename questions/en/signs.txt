@@ -219,16 +219,6 @@ src: law 47 #34
 - 24
 src: law 43 #17
 
-? A minor offence committed by a driver stays on record for 1 year.
-- True
-- False
-src: law 45 #26
-
-? A serious offence committed by a driver stays on record for 5 years.
-- True
-- False
-src: law 45 #27
-
 ? Our country's new driver's licenses are classified into how many main types?
 - 5
 - 6

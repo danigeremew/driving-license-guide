@@ -47,7 +47,7 @@ COURSES = [
         ('2.3', 'speed-rules', 'የፍጥነት ወሰንና የመንገድ ስነ-ስርዓት', 'Speed limits and rules of the road',
          ('የተፈቀደ ፍጥነት፣ መቆም፣ መታጠፍና መጎተት።', 'Speed limits, stopping, turning, towing and more.')),
         ('2.4', 'fines', 'የጥፋት ዝርዝርና የገንዘብ ቅጣት', 'Offences and fines',
-         ('የጥፋቶች ዝርዝርና የገንዘብ ቅጣቶች።', 'The list of offences and their fines.')),
+         ('የጉዳት ዓይነቶችና የቅጣት ሰንጠረዥ ማጣቀሻ።', 'Injury definitions and where to check penalties.')),
     ]),
     ('safety', 3, 'የማሽከርከር ስነ-ባህሪ', 'Safe driving',
      ('የአሽከርካሪ ባህሪ፣ ስነ-ምግባር፣ አልኮልና ጠንቃቃ አነዳድ።', 'Driver behavior, ethics, alcohol and defensive driving.'), [
