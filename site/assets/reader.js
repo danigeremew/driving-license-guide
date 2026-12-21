@@ -12,7 +12,7 @@ var Progress = (function () {
     });
     document.querySelectorAll('.course-progress').forEach(function (bar) {
       var c = bar.getAttribute('data-course'), total = +bar.getAttribute('data-total') || 0;
-      var n = done.filter(function (id) { return id.indexOf(c + '/') === 0; }).length;
+      var n = done.filter(function (id) { return id === c + '/all'; }).length;
       bar.classList.toggle('started', n > 0 && total > 0);
       var i = bar.querySelector('i');
       if (i && total) i.style.width = Math.min(100, n / total * 100) + '%';
@@ -80,6 +80,8 @@ var Progress = (function () {
     });
     var body = newPage();
     blocks.forEach(function (block) {
+      // every topic starts on a fresh page
+      if (block.classList && block.classList.contains('topic') && body.children.length) body = newPage();
       body.appendChild(block);
       if (fits(body)) return;
       body.removeChild(block);

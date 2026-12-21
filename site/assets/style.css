@@ -164,6 +164,8 @@ p { margin-bottom: 3mm; }
 h2.sec { display: flex; align-items: center; gap: 3.5mm; font-size: 16pt; line-height: 1.25; font-weight: 800; margin: 7mm 0 4mm; padding-bottom: 3mm; border-bottom: .6pt solid var(--rule); }
 h2.sec .badge { flex: none; display: grid; place-items: center; width: 10mm; height: 10mm; border-radius: 2.5mm; background: var(--brand); color: #fff; font-size: 13pt; }
 h2.sec .en, h3.sub .en { margin-left: 1.5mm; }
+h2.sec.topic { margin-top: 0; font-size: 20pt; border-bottom: 1.6pt solid var(--brand); }
+.r-list .r-practice { margin-top: 0; }
 h3.sub { display: flex; align-items: center; gap: 2.5mm; font-size: 12.5pt; font-weight: 800; color: var(--brand-dark); margin: 6mm 0 3mm; }
 h3.sub .letter { display: grid; place-items: center; width: 7mm; height: 7mm; border-radius: 50%; background: var(--amber); color: var(--asphalt); font-size: 10pt; flex: none; }
 ul.dots, ol.plain { padding-left: 5mm; margin-bottom: 3mm; }

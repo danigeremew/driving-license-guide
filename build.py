@@ -4,7 +4,8 @@
     python3 build.py            → site/  (publish build: review notes hidden)
     python3 build.py --draft    → site/  (shows "needs checking" notes)
 
-Structure: 5 courses → 3–4 short lessons each → one quiz per lesson + one test per course.
+Structure: 5 courses → one page per course holding all its topics, plus one practice page per course.
+Old per-lesson URLs redirect to the matching part of those pages.
 
 Inputs:  content/<lang>/<course>/<lesson id>-<slug>.md   lesson text
          content/<lang>/signs/signs.txt                  road-sign data
@@ -95,12 +96,12 @@ T = {
         st_signs='ምልክቶች', st_q='ጥያቄዎች', st_min='ደቂቃ',
         quiz='የልምምድ ጥያቄዎች', lesson_quiz='የትምህርቱ ጥያቄዎች', read_lesson='← ትምህርቱን ያንብቡ',
         course_test='ሙሉውን ኮርስ ይፈትኑ', course_test_line='የዚህ ኮርስ ሁሉም ጥያቄዎች በአንድ ገጽ',
-        try_q='ራስዎን ይፈትኑ', try_q_line='የዚህን ትምህርት {n} ጥያቄዎች ይሞክሩ',
+        try_q='ራስዎን ይፈትኑ', try_q_line='የዚህን ኮርስ {n} ጥያቄዎች ይሞክሩ', read_course='← ኮርሱን ያንብቡ', next_course='ቀጣይ ኮርስ', courses='ኮርሶች',
         next_lesson='ቀጣይ ትምህርት', back_course='ወደ ኮርሱ ይመለሱ',
         cover_tip='ገጾቹን ወደ ታች ያንሸራትቱ፣ ወይም ከማውጫው ወደሚፈልጉት ርዕስ ይሂዱ።',
         q_note='መልሶች የተካተቱት በምንጩ ውስጥ ያሉት ብቻ ናቸው። ተጨማሪ ጥያቄዎችና መልሶች በቅርቡ ይጨመራሉ።',
         hero='ለመንጃ ፈቃድ ፈተና የሚያስፈልጉ ትምህርቶች በ5 ኮርሶች፣ በአጫጭር ትምህርቶችና በልምምድ ጥያቄዎች።',
-        steps=['ኮርስ ይምረጡ', 'ትምህርቱን ያንብቡ', 'ጥያቄዎቹን ይሞክሩ'],
+        steps=['ኮርስ ይምረጡ', 'ኮርሱን ያንብቡ', 'ጥያቄዎቹን ይሞክሩ'],
         courses_label='ኮርሶች', course_hero='ትምህርቶቹን በቅደም ተከተል ያንብቡ፣ ከዚያም ጥያቄዎቹን ይሞክሩ።',
         footer='ህጎችና ቅጣቶች ሊለወጡ ስለሚችሉ ወቅታዊ መረጃ ያረጋግጡ።',
     ),
@@ -115,12 +116,12 @@ T = {
         st_signs='signs', st_q='questions', st_min='min',
         quiz='Practice questions', lesson_quiz='Lesson questions', read_lesson='← Read the lesson',
         course_test='Test the whole course', course_test_line='All the questions of this course on one page',
-        try_q='Test yourself', try_q_line='Try the {n} questions for this lesson',
+        try_q='Test yourself', try_q_line='Try the {n} questions for this course', read_course='← Read the course', next_course='Next course', courses='Courses',
         next_lesson='Next lesson', back_course='Back to the course',
         cover_tip='Scroll down through the pages, or jump to a topic from the menu.',
         q_note='Answers are included only where the original notes give them. More questions and answers will be added.',
         hero='Everything you need for the driving license exam, in 5 courses of short lessons with practice questions.',
-        steps=['Pick a course', 'Read a lesson', 'Try the questions'],
+        steps=['Pick a course', 'Read it', 'Try the questions'],
         courses_label='Courses', course_hero='Read the lessons in order, then try the questions.',
         footer='Laws and fines can change. Check for current information.',
     ),
@@ -180,14 +181,15 @@ def read_md(path):
         return meta, body
     return {}, raw
 
-def render_blocks(text, ctx):
+def render_blocks(text, ctx, used=None):
     """Markdown subset for lessons:
        ## 1. Title | English helper     section heading (number becomes a badge)
        ### ሀ. Title | English helper    sub-heading (letter becomes a circle)
        paragraphs, - lists, 1. lists, ::signs <category>, ::fig <path> | caption
        ::: groups / ::: facts / ::: remember  blocks (rows: 'title | detail')"""
     t = T[ctx['lang']]
-    out, toc, used = [], [], set()
+    out, toc = [], []
+    used = set() if used is None else used
     lines = text.split('\n')
     i = 0
     def take(prefix_re):
@@ -378,63 +380,40 @@ def depth_up(lang, rel): return '../' * (PREFIX[lang] + rel).count('/')
 def write(lang, rel, content):
     p = OUT / (PREFIX[lang] + rel); p.parent.mkdir(parents=True, exist_ok=True); p.write_text(content)
 
-def neighbours(lang, ck, lid):
-    """Previous / next built lesson across all courses."""
-    seq = built_lessons(lang)
-    i = next(k for k, l in enumerate(seq) if l[0] == ck and l[1] == lid)
-    return (seq[i - 1] if i else None), (seq[i + 1] if i + 1 < len(seq) else None)
-
-def reader(lang, up, ck, kicker, title, toc, active=None, practice=None, turn=('', '')):
-    """Left sidebar on lesson, quiz and test pages."""
+def reader(lang, up, ck, kicker, title, toc, practice=None):
+    """Left sidebar on course and practice pages. toc rows: (anchor, number, label)."""
     t = T[lang]
     home = up + PREFIX[lang]
-    _, cno, cam, cen, _, lessons = course_of(ck)
     toc_html = ''.join(
-        f'<li><a href="#{h}" data-target="{h}"><span class="n">{k + 1}</span><span>{inline(lbl)}</span><span class="pg"></span></a></li>'
-        for k, (h, lbl) in enumerate(toc))
-    rows = []
-    for lid, slug, lam, len_, _ in lessons:
-        name = esc(tr(lang, lam, len_))
-        if is_built(lang, ck, lid, slug):
-            on = ' on' if lid == active else ''
-            rows.append(f'<li><a class="lesson-link{on}" data-lesson="{ck}/{lid}" href="{home}{lesson_rel(ck, lid, slug)}">'
-                        f'<span class="n">{lid}</span><span>{name}</span><span class="tick" aria-hidden="true">✓</span></a></li>')
-        else:
-            rows.append(f'<li><span class="soon"><span class="n">{lid}</span><span>{name}</span><em>{t["soon"]}</em></span></li>')
-    if course_q_total(lang, ck):
-        on = ' class="on"' if active == 'test' else ''
-        rows.append(f'<li><a{on} href="{home}{test_rel(ck)}"><span class="n">★</span><span>{t["course_test"]}</span></a></li>')
-    toc_block = f'<p class="r-label">{t["in_lesson"]}</p><ol class="r-list r-toc">{toc_html}</ol>' if toc_html else ''
+        f'<li><a href="#{h}" data-target="{h}"><span class="n">{n}</span><span>{inline(lbl)}</span><span class="pg"></span></a></li>'
+        for h, n, lbl in toc)
+    rows = ''.join(
+        f'<li><a{" class=\'on\'" if key == ck else ""} href="{home}{course_rel(key)}"><span class="n">{no}</span><span>{esc(tr(lang, am, en))}</span></a></li>'
+        for key, no, am, en, _, _ in COURSES)
     practice_html = f'<a class="r-practice" href="{practice[0]}"><span>{practice[1]}</span><span>→</span></a>' if practice else ''
-    course_block = (f'<p class="r-label"><a href="{home}{course_rel(ck)}">{t["course"]} {cno} · {esc(tr(lang, cam, cen))}</a></p>'
-                    f'<ol class="r-list">{"".join(rows)}</ol>')
-    prev, nxt = turn
-    turn_html = f'<div class="r-turn">{prev or "<span></span>"}{nxt}</div>' if (prev or nxt) else ''
+    keys = [c[0] for c in COURSES]
+    i = keys.index(ck)
+    def turn(k, cls, label):
+        if not 0 <= k < len(COURSES): return '<span></span>'
+        key, no, am, en, _, _ = COURSES[k]
+        return f'<a class="{cls}" href="{home}{course_rel(key)}"><small>{label}</small>{no} {esc(tr(lang, am, en))}</a>'
     return f'''<aside class="reader" aria-label="{t["menu"]}">
   <div class="r-head">
     <a class="r-brand" href="{home}index.html"><i></i><span>{t["site"]}</span></a>
     <div class="r-current"><p class="kicker">{kicker}</p><strong>{title}</strong></div>
   </div>
-  <nav class="r-scroll">{toc_block}{practice_html}{course_block}
+  <nav class="r-scroll"><p class="r-label">{t["in_course"]}</p><ol class="r-list r-toc">{toc_html}</ol>{practice_html}
+    <p class="r-label">{t["courses"]}</p><ol class="r-list">{rows}</ol>
     <p class="r-label"><a href="{home}index.html">{t["all_courses"]}</a></p>
   </nav>
   <div class="r-foot">
     <div class="r-progress"><i></i></div>
     <div class="r-page">{t["page"]} <b class="r-now">1</b> {t["of"]} <span class="r-total">1</span></div>
-    {turn_html}
+    <div class="r-turn">{turn(i - 1, "prev", "← " + t["prev"])}{turn(i + 1, "next", t["next"] + " →")}</div>
   </div>
 </aside>
 <button class="reader-toggle" type="button" aria-label="{t["menu"]}">☰ {t["menu"]}</button>
 <div class="scrim"></div>'''
-
-def turn_links(lang, prev, nxt, up):
-    t = T[lang]
-    home = up + PREFIX[lang]
-    def a(l, cls, label):
-        if not l: return ''
-        ck, lid, slug, lam, len_, _ = l
-        return f'<a class="{cls}" href="{home}{lesson_rel(ck, lid, slug)}"><small>{label}</small>{lid} {esc(tr(lang, lam, len_))}</a>'
-    return a(prev, 'prev', '← ' + t['prev']), a(nxt, 'next', t['next'] + ' →')
 
 def cover_sheet(lang, kicker, bigno, title, en_title, inside_label, inside, stats, tip):
     t = T[lang]
@@ -479,58 +458,41 @@ def doc_page(lang, rel, ck, title, sidebar, cover, flow, head, foot, lesson_key=
 def cta(href, small, strong, cls=''):
     return f'<a class="next-up {cls}" href="{href}"><span><small>{small}</small><strong>{strong}</strong></span><i>→</i></a>'
 
-# ── Lesson page ──────────────────────────────────────────────────────────────
-def build_lesson(lang, ck, lid, slug, lam, len_, blurb):
+# ── Course page: every topic in one document ─────────────────────────────────
+def anchor(lid): return 'l-' + lid.replace('.', '-')
+
+def build_course(lang, ck):
     t = T[lang]
-    meta, body = read_md(lesson_file(lang, ck, lid, slug))
-    rel = lesson_rel(ck, lid, slug)
+    rel = course_rel(ck)
     up = depth_up(lang, rel)
-    home = up + PREFIX[lang]
-    _, cno, cam, cen, _, _ = course_of(ck)
-    content, toc = render_blocks(body, {'up': up, 'lang': lang})
-    title = tr(lang, lam, len_)
-    qs = lesson_questions(lang, ck, lid)
-    nsigns = count_signs(lang, body)
-    stats = [stat(lesson_minutes(ck, lid, slug), t['st_min'])]
+    _, cno, cam, cen, _, lessons = course_of(ck)
+    cname = tr(lang, cam, cen)
+    parts, toc, used, minutes, nsigns, sources = [], [], set(), 0, 0, []
+    for lid, slug, lam, len_, _ in lessons:
+        if not is_built(lang, ck, lid, slug): continue
+        meta, body = read_md(lesson_file(lang, ck, lid, slug))
+        content, _ = render_blocks(body, {'up': up, 'lang': lang}, used)
+        name = tr(lang, lam, len_)
+        toc.append((anchor(lid), lid, name))
+        parts.append(f'<h2 class="sec topic" id="{anchor(lid)}"><span class="badge wide">{lid}</span>'
+                     f'<span>{esc(name)}{helper(lang, len_)}</span></h2>\n{content}')
+        minutes += lesson_minutes(ck, lid, slug)
+        nsigns += count_signs(lang, body)
+        if meta.get('source'): sources.append(f'{lid}: {meta["source"]}')
+    total = course_q_total(lang, ck)
+    stats = [stat(minutes, t['st_min'])]
     if nsigns: stats.append(stat(nsigns, t['st_signs']))
-    if qs: stats.append(stat(len(qs), t['st_q'], 'amber'))
-    cover = cover_sheet(lang, f'{t["course"]} {cno} · {esc(tr(lang, cam, cen))}', lid, title, len_,
-                        t['in_lesson'], toc, stats, t['cover_tip'])
-    prev, nxt = neighbours(lang, ck, lid)
-    if qs: end = cta(f'{home}{quiz_rel(ck, lid, slug)}', t['try_q'], t['try_q_line'].format(n=len(qs)))
-    elif nxt: end = cta(f'{home}{lesson_rel(nxt[0], nxt[1], nxt[2])}', t['next_lesson'], f'{nxt[1]} {esc(tr(lang, nxt[3], nxt[4]))}')
-    else: end = ''
-    src = f'<p class="source">{t["source"]}: {esc(meta["source"])}</p>' if DRAFT and meta.get('source') else ''
-    practice = (f'{home}{quiz_rel(ck, lid, slug)}', f'{t["lesson_quiz"]} ({len(qs)})') if qs else None
-    side = reader(lang, up, ck, f'{t["lesson"]} {lid}', esc(title), toc, active=lid, practice=practice,
-                  turn=turn_links(lang, prev, nxt, up))
-    write(lang, rel, doc_page(lang, rel, ck, f'{lid} {title}', side, cover, content + end + src,
-                              head=f'{lid} · {title}', foot=f'{t["course"]} {cno} · {tr(lang, cam, cen)}', lesson_key=f'{ck}/{lid}'))
+    if total: stats.append(stat(total, t['st_q'], 'amber'))
+    cover = cover_sheet(lang, f'{t["course"]} {cno}', cno, cname, cen, t['in_course'],
+                        [(h, lbl) for h, _, lbl in toc], stats, t['cover_tip'])
+    end = cta('test.html', t['try_q'], t['try_q_line'].format(n=total)) if total else ''
+    src = f'<p class="source">{t["source"]}: {esc(" · ".join(sources))}</p>' if DRAFT else ''
+    side = reader(lang, up, ck, f'{t["course"]} {cno}', esc(cname), toc,
+                  practice=('test.html', f'{t["quiz"]} ({total})') if total else None)
+    write(lang, rel, doc_page(lang, rel, ck, cname, side, cover, ''.join(parts) + end + src,
+                              head=cname, foot=f'{t["course"]} {cno} · {cname}', lesson_key=f'{ck}/all'))
 
-# ── Lesson quiz page ─────────────────────────────────────────────────────────
-def build_quiz(lang, ck, lid, slug, lam, len_, blurb):
-    t = T[lang]
-    qs = lesson_questions(lang, ck, lid)
-    if not qs: return
-    rel = quiz_rel(ck, lid, slug)
-    up = depth_up(lang, rel)
-    home = up + PREFIX[lang]
-    _, cno, cam, cen, _, _ = course_of(ck)
-    title = tr(lang, lam, len_)
-    cover = cover_sheet(lang, f'{t["quiz"]} · {t["lesson"]} {lid}', '?', title, len_, '', [],
-                        [stat(len(qs), t['st_q'], 'amber')], t['q_note'])
-    prev, nxt = neighbours(lang, ck, lid)
-    if nxt and nxt[0] == ck: end = cta(f'{home}{lesson_rel(nxt[0], nxt[1], nxt[2])}', t['next_lesson'], f'{nxt[1]} {esc(tr(lang, nxt[3], nxt[4]))}')
-    elif course_q_total(lang, ck): end = cta(f'{home}{test_rel(ck)}', t['course_test'], t['course_test_line'])
-    else: end = cta(f'{home}{course_rel(ck)}', t['course'], t['back_course'])
-    flow = (f'<p class="back"><a href="{home}{lesson_rel(ck, lid, slug)}">{t["read_lesson"]}</a></p>'
-            + questions_list(lang, qs) + end)
-    side = reader(lang, up, ck, f'{t["quiz"]} · {lid}', esc(title), [], active=lid,
-                  practice=(f'{home}{lesson_rel(ck, lid, slug)}', t['read_lesson']))
-    write(lang, rel, doc_page(lang, rel, ck, f'{t["quiz"]} · {lid} {title}', side, cover, flow,
-                              head=f'{t["quiz"]} · {lid}', foot=f'{t["course"]} {cno} · {tr(lang, cam, cen)}'))
-
-# ── Course test page ─────────────────────────────────────────────────────────
+# ── Practice page: all the course's questions, grouped by topic ──────────────
 def build_test(lang, ck):
     t = T[lang]
     data = load_questions(lang, ck)
@@ -538,70 +500,40 @@ def build_test(lang, ck):
     if not total: return
     rel = test_rel(ck)
     up = depth_up(lang, rel)
+    home = up + PREFIX[lang]
+    keys = [c[0] for c in COURSES]
     _, cno, cam, cen, _, lessons = course_of(ck)
     cname = tr(lang, cam, cen)
     groups, toc, used = [], [], set()
-    for lid, slug, lam, len_, _ in lessons + [('test', '', t['course_test'], T['en']['course_test'], None)]:
+    for lid, slug, lam, len_, _ in lessons + [('test', '', 'ተጨማሪ ጥያቄዎች', 'More questions', None)]:
         qs = data.get(lid)
         if not qs: continue
         hid = slugify(f'q-{lid}', used)
         name = tr(lang, lam, len_)
-        toc.append((hid, name))
+        num = lid if lid != 'test' else '★'
+        toc.append((hid, num, name))
         badge = f'<span class="badge wide">{lid}</span>' if lid != 'test' else '<span class="badge">★</span>'
         groups.append(f'<h2 class="sec" id="{hid}">{badge}<span>{esc(name)}</span></h2>{questions_list(lang, qs)}')
-    cover = cover_sheet(lang, f'{t["course"]} {cno} · {esc(cname)}', '★', t['course_test'], 'Test the whole course',
-                        t['in_course'], toc, [stat(total, t['st_q'], 'amber')], t['q_note'])
-    side = reader(lang, up, ck, f'{t["course"]} {cno}', t['course_test'], toc, active='test')
-    write(lang, rel, doc_page(lang, rel, ck, f'{t["course_test"]} · {cname}', side, cover, ''.join(groups),
-                              head=t['course_test'], foot=f'{t["course"]} {cno} · {cname}'))
+    i = keys.index(ck)
+    end = ''
+    if i + 1 < len(COURSES):
+        key, no, am, en, _, _ = COURSES[i + 1]
+        end = cta(f'{home}{course_rel(key)}', t['next_course'], f'{no} {esc(tr(lang, am, en))}')
+    cover = cover_sheet(lang, f'{t["course"]} {cno} · {esc(cname)}', '?', t['quiz'], '',
+                        t['in_course'], [(h, lbl) for h, _, lbl in toc], [stat(total, t['st_q'], 'amber')], t['q_note'])
+    side = reader(lang, up, ck, f'{t["course"]} {cno}', t['quiz'], toc, practice=('index.html', t['read_course']))
+    back = f'<p class="back"><a href="index.html">{t["read_course"]}</a></p>'
+    write(lang, rel, doc_page(lang, rel, ck, f'{t["quiz"]} · {cname}', side, cover, back + ''.join(groups) + end,
+                              head=t['quiz'], foot=f'{t["course"]} {cno} · {cname}'))
 
-# ── Course page (lesson picker) ──────────────────────────────────────────────
-def build_course(lang, ck):
-    t = T[lang]
-    rel = course_rel(ck)
-    up = depth_up(lang, rel)
-    home = up + PREFIX[lang]
-    _, cno, cam, cen, cblurb, lessons = course_of(ck)
-    cards = []
-    for lid, slug, lam, len_, blurb in lessons:
-        name = esc(tr(lang, lam, len_))
-        b = esc(tr(lang, *blurb))
-        if is_built(lang, ck, lid, slug):
-            nq = len(lesson_questions(lang, ck, lid))
-            chips = f'<span class="chip">{t["minutes"].format(n=lesson_minutes(ck, lid, slug))}</span>' + \
-                    (f'<span class="chip amber">{t["q_n"].format(n=nq)}</span>' if nq else '') + \
-                    f'<span class="chip done-chip">✓ {t["done"]}</span>'
-            quiz = f'<a class="lesson-quiz" href="{lid}-{slug}-quiz.html">{t["lesson_quiz"]} →</a>' if nq else ''
-            cards.append(f'<li class="lesson-row" data-lesson="{ck}/{lid}"><a class="lesson-main" href="{lid}-{slug}.html">'
-                         f'<span class="lno">{lid}</span><span class="ltext"><strong>{name}</strong><span class="blurb">{b}</span>'
-                         f'<span class="meta">{chips}</span></span></a>{quiz}</li>')
-        else:
-            cards.append(f'<li class="lesson-row soon"><div class="lesson-main"><span class="lno">{lid}</span><span class="ltext">'
-                         f'<strong>{name}</strong><span class="blurb">{b}</span><span class="meta"><span class="chip grey">{t["soon"]}</span></span></span></div></li>')
-    total = course_q_total(lang, ck)
-    test = cta('test.html', t['course_test'], f'{t["q_n"].format(n=total)} · {t["course_test_line"]}', 'test-card') if total else ''
-    n_built = sum(1 for l in lessons if is_built(lang, ck, l[0], l[1]))
-    body = f'''{head_html(lang, f"{tr(lang, cam, cen)} · {t['site']}", up)}
-<body class="c-{ck}">
-{lang_switch(lang, rel, up)}
-<header class="hero course-hero"><div class="hero-in">
-  <p class="kicker back-link"><a href="{home}index.html">{t["all_courses"]}</a></p>
-  <div class="course-title"><span class="cicon big">{icon(ck)}</span><div>
-    <p class="kicker">{t["course"]} {cno} · {t["lessons_n"].format(n=len(lessons))}</p>
-    <h1>{esc(tr(lang, cam, cen))}{helper(lang, cen)}</h1></div></div>
-  <p>{esc(tr(lang, *cblurb))} {t["course_hero"]}</p>
-  <div class="course-progress" data-course="{ck}" data-total="{n_built}"><i></i></div>
-</div><div class="road"></div></header>
-<main class="home">
-<ol class="lessons">{"".join(cards)}</ol>
-{test}
-<p class="home-foot">{t["footer"]}</p>
-</main>
-<script src="{up}assets/reader.js" defer></script>
-</body>
+# ── Redirects for the old per-lesson URLs ────────────────────────────────────
+def redirect(lang, rel, target):
+    write(lang, rel, f'''<!doctype html>
+<html lang="{lang}">
+<head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={target}"><title>{T[lang]["site"]}</title></head>
+<body><p><a href="{target}">{T[lang]["site"]} →</a></p></body>
 </html>
-'''
-    write(lang, rel, body)
+''')
 
 # ── Home page (course picker) ────────────────────────────────────────────────
 def build_home(lang):
@@ -619,7 +551,7 @@ def build_home(lang):
   <span class="cicon">{icon(ck)}</span>
   <span class="ctext"><span class="sec">{t["course"]} {cno}</span><strong>{esc(tr(lang, cam, cen))}{helper(lang, cen)}</strong>
   <span class="blurb">{esc(tr(lang, *cblurb))}</span><span class="meta">{chips}</span>
-  <span class="course-progress" data-course="{ck}" data-total="{n_built}"><i></i></span></span></a></li>''')
+  <span class="course-progress" data-course="{ck}" data-total="1"><i></i></span></span></a></li>''')
     steps = '<ol class="how">' + ''.join(f'<li><b>{n + 1}</b>{a}</li>' for n, a in enumerate(t['steps'])) + '</ol>'
     body = f'''{head_html(lang, t["site"], up)}
 <body>
@@ -641,9 +573,6 @@ def plan_pages(lang):
     for ck, *_ in COURSES:
         pages.add(course_rel(ck))
         if course_q_total(lang, ck): pages.add(test_rel(ck))
-    for ck, lid, slug, *_ in built_lessons(lang):
-        pages.add(lesson_rel(ck, lid, slug))
-        if lesson_questions(lang, ck, lid): pages.add(quiz_rel(ck, lid, slug))
     return pages
 
 def main():
@@ -654,8 +583,10 @@ def main():
         build_home(lang)
         for ck, *_ in COURSES:
             build_course(lang, ck); build_test(lang, ck)
-        for l in built_lessons(lang):
-            build_lesson(lang, *l); build_quiz(lang, *l)
+        for ck, lid, slug, *_ in built_lessons(lang):
+            redirect(lang, lesson_rel(ck, lid, slug), f'index.html#{anchor(lid)}')
+            if lesson_questions(lang, ck, lid):
+                redirect(lang, quiz_rel(ck, lid, slug), f'test.html#q-{lid.replace(".", "-")}')
     n = sum(1 for _ in OUT.rglob('*.html'))
     print(f'built {n} pages ({", ".join(LANGS)}) → {OUT}{"  (draft)" if DRAFT else ""}')
 
