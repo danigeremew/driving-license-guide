@@ -139,7 +139,7 @@ def wtrace(n, **k): return path(trace(f'warning-{n:02d}', dark, TRI, red, **k), 
 def btrace(n, **k): return path(trace(f'prohibitory-{n:02d}', dark, CIRC, red, **k), extra='fill-rule="evenodd"')
 
 # ── warning ──────────────────────────────────────────────────────────────────
-half = line('M90 96V112L103 130V141L88 160V178', 8, extra='stroke-linejoin="round"')
+half = poly([(92, 98), (106, 98), (112, 110), (112, 162), (106, 174), (92, 174), (97, 162), (97, 110)])
 warn(1, half + flip(half))
 warn(3, poly([(120, 78), (137, 92), (137, 118), (164, 118), (164, 133), (137, 133), (137, 174), (120, 158), (103, 174), (103, 133), (76, 133), (76, 118), (103, 118), (103, 92)]))
 side = poly([(127, 84), (144, 98), (144, 174), (110, 174), (110, 140), (72, 140), (72, 124), (110, 124), (110, 98)])
@@ -148,7 +148,8 @@ warn(6, path('M88 100H152V115H127V176H113V115H88Z'))
 warn(7, path('M56 162V149H68C84 134 94 134 108 149H128C142 134 152 134 168 149H184V162Z'))
 bend = line('M148 177V152C148 123 136 105 118 94', 24) + poly([(125.8, 84.7), (113.2, 105.1), (105, 86)])
 warn(8, bend); warn(9, flip(bend))
-zig = line('M150 179V122L92 166V112', 21, extra='stroke-linejoin="round"') + poly([(81.5, 112.5), (102.5, 112.5), (92, 98)])
+zig = poly([(146, 179), (126, 179), (126, 146), (94, 146), (94, 108), (82, 108), (104, 78), (126, 108), (114, 108), (114, 126), (146, 126)])
+zig = f'<g transform="translate(6 4)">{zig}</g>'
 warn(10, zig); warn(11, flip(zig))
 step = [(128, 92), (144, 92), (144, 113), (157, 133), (157, 176), (141, 176), (141, 138), (128, 118)]
 narrow = poly([(84, 92), (100, 92), (100, 176), (84, 176)]) + poly(step)
@@ -174,14 +175,16 @@ def chevron(y, a=math.radians(27)):
         s += line(f'M{f(120 - q * c)} {f(y + q * n)}L120 {y}L{f(120 + q * c)} {f(y + q * n)}', 2 * e, col)
         for k in (1, -1): s += poly([(120 + k * ((q - 1) * c + e * n), y + (q - 1) * n - e * c), (120 + k * l * c, y + l * n), (120 + k * ((q - 1) * c - e * n), y + (q - 1) * n + e * c)], col)
     return s
-put('warning-18', 240, 140, bars([(70, 27, 1), (70, -27, 1)]))
+rail = lambda r: f'<g transform="translate(120 74) rotate({r})">' + poly([(-112, -15), (112, -15), (112, 15), (-112, 15)], RED) + '</g>'
+edge = lambda r: f'<g transform="translate(120 74) rotate({r})">' + poly([(-112, -23), (112, -23), (112, 23), (-112, 23)], '#fff', f'stroke="{BLACK}" stroke-width="4"') + '</g>'
+put('warning-18', 240, 148, edge(28) + edge(-28) + ''.join(f'<g transform="translate(120 74) rotate({r})">' + poly([(-114, -21), (114, -21), (114, 21), (-114, 21)], '#fff') + '</g>' for r in (28, -28)) + rail(28) + rail(-28))
 put('warning-19', 240, 188, bars([(70, 27, 1), (70, -27, 1)]) + chevron(112))
-warn(20, wtrace(20, lines=False, sigma=.45) + line('M46 179H194M70 143H104M140 143H172', 4))
+warn(20, f'<g transform="translate(22 4) scale(.82)">{wtrace(20, lines=False, sigma=.45)}</g>' + ''.join(poly([(x + 9, 150), (x + 18, 150), (x + 9, 182), (x, 182)]) for x in range(50, 176, 18)))
 warn(21, wtrace(21, lines=False, sigma=.45) + line('M42 180H196M62 147H88M152 147H180', 4))
 warn(22, arrow(99, 84, 99, 174, 16, 19, 28) + arrow(141, 174, 141, 84, 16, 19, 28))
 warn(23, path('M109 66C109 55 131 55 131 66L123.5 147H116.5Z') + '<circle cx="120" cy="165" r="8" fill="#16181b"/>')
 put('warning-25', 240, 62, f'<rect x="1.5" y="1.5" width="237" height="59" rx="3" fill="{BLACK}"/>' + ''.join(poly([(x, 31), (x + 28, 5), (x + 50, 5), (x + 22, 31), (x + 50, 57), (x + 28, 57)], '#fff') for x in (12, 89, 166)))
-warn(26, line('M146 90V174', 6) + line('M126 175H166', 6) + path('M146 88V120L88 138C80 140 75 130 82 125Z') + line('M127 96 131 126M107 110 112 132', 5, '#fff'))
+warn(26, flip(line('M146 90V174', 6) + line('M126 175H166', 6) + path('M146 88V120L88 138C80 140 75 130 82 125Z') + line('M127 96 131 126M107 110 112 132', 5, '#fff')))
 def ring(cx, cy, r, w):
     s = ''
     for a in (90, 210, 330):                      # counter-clockwise, as traffic keeps to the right
@@ -213,6 +216,8 @@ warn(58, arrow(97, 88, 97, 176, 15, 18, 27) + arrow(143, 176, 143, 88, 15, 18, 2
 skid = 'c0 16 -26 12 -24 24 2 10 18 8 12 22'
 warn(60, path('M101 80H139C142 80 143 81 144 84L151 107V131H139V125H101V131H89V107L96 84C97 81 98 80 101 80Z') + line(f'M99 134{skid}M148 134{skid}', 5, extra='stroke-linecap="round"'))
 
+warn(28, path('M112 88H128V104H156V176H137V122H103V176H84V104H112Z'))
+
 # ── prohibitory ──────────────────────────────────────────────────────────────
 turn = line('M84 184V96Q84 80 100 80H152', 26) + poly([(144, 49), (144, 111), (189, 80)])
 ban(3, turn, '\\'); ban(4, flip(turn), '\\')
@@ -227,6 +232,8 @@ ban(32, path('M74 72Q74 52 96 52H144Q166 52 166 72V172H74Z') + ''.join(f'<rect x
 ban(18, text('8000 Kg', 120, 108, 37) + '<g fill="#16181b"><rect x="82" y="142" width="76" height="8"/><circle cx="120" cy="146" r="12"/><rect x="66" y="120" width="19" height="52" rx="7"/><rect x="155" y="120" width="19" height="52" rx="7"/></g>')
 ban(19, text('3 M', 120, 133, 36) + arrow(32, 120, 86, 120, 14, 17, 24) + arrow(208, 120, 154, 120, 14, 17, 24))
 ban(26, arrow(92, 62, 92, 178, 20, 25, 38) + arrow(148, 178, 148, 62, 20, 25, 38, RED))
+ETH = next(p for p in ('/usr/share/fonts/truetype/noto/NotoSansEthiopic-Bold.ttf', str(ROOT / 'static/fonts/NotoSansEthiopic-Bold.woff2')) if Path(p).exists())
+ban(27, text('ጉምሩክ', 120, 98, 42, ETH) + f'<rect x="42" y="110" width="156" height="20" fill="{BLACK}"/>' + text('CUSTOMS', 120, 159, 28))
 ban(31, path(trace('prohibitory-31', lambda a: np.maximum(yellow(a), dark(a) * (np.arange(a.shape[0])[:, None] < a.shape[0] * .44)), CIRC, red), YELLOW) + btrace(31))
 ban(38, text('35', 120, 156, 104), '\\')
 
@@ -236,6 +243,9 @@ must(11, arrow(212, 120, 24, 120, 32, 50, 62, '#fff')); must(12, arrow(28, 120, 
 must(8, arrow(62, 62, 184, 184, 32, 50, 62, '#fff')); must(9, arrow(178, 62, 56, 184, 32, 50, 62, '#fff'))
 
 # ── priority ─────────────────────────────────────────────────────────────────
+octa = [(120 + 109 * math.cos(math.radians(22.5 + 45 * i)), 120 + 109 * math.sin(math.radians(22.5 + 45 * i))) for i in range(8)]
+hand = trace('priority-01', lambda a: np.clip((a[..., 1] - .3) / .5, 0, 1), CIRC, red)
+put('priority-01', 240, 240, poly(octa, '#fff', f'stroke="{RED}" stroke-width="22" stroke-linejoin="round"') + path(hand, '#fff', f'fill-rule="evenodd" stroke="{BLACK}" stroke-width="5" stroke-linejoin="round"'))
 dia = lambda r: [(120, 120 - r), (120 + r, 120), (120, 120 + r), (120 - r, 120)]
 prio = poly(dia(110), '#fff', f'stroke="{BLACK}" stroke-width="7" stroke-linejoin="round"') + poly(dia(66), YELLOW, f'stroke="{BLACK}" stroke-width="7" stroke-linejoin="round"')
 put('priority-02', 240, 240, prio); put('priority-03', 240, 240, prio + line('M67 173 173 67', 30))
@@ -245,15 +255,16 @@ info('informative-01', path('M50 76Q58 68 70 68H98V90H86V96H72V90H62Q54 90 50 84
 info('informative-02', path('M66 72C44 82 42 126 62 148C68 154 76 153 80 148L86 140C89 136 88 131 84 128L76 122C72 119 68 120 65 124C58 114 59 102 67 95C70 99 75 100 79 97L87 90C91 86 91 82 88 78L82 71C78 67 72 68 66 72Z') + line('M80 149C92 160 100 144 122 154', 4))
 info('informative-04', path(trace('informative-04', lambda a: dark(a) * (a.max(2) < .6), (35, 64, 125, 162), lambda a: a.max(2) < .4), extra='fill-rule="evenodd"'), panel=(26, 40, 108, 144))
 W = '#fff'
-info('informative-05', path('M22 66H36V126H184V96H200V160H184V142H36V160H22Z', W) + f'<circle cx="54" cy="105" r="13" fill="{W}"/>' + path('M74 118V106C74 96 82 94 92 94H156C170 94 178 104 178 118Z', W), 222, 222, None)
+info('informative-05', path('M33 96H40V118H120V106H127V146H120V134H40V146H33Z') + '<circle cx="50" cy="109" r="7" fill="#16181b"/>' + path('M61 115V108Q61 101 68 101H108Q117 101 117 115Z'))
 info('informative-06', path('M111 48 164 148H192V162H30V148H58ZM111 100 86 148H136Z', W, 'fill-rule="evenodd"'), 222, 222, None)
 tree = lambda x, y, k: f'<g transform="translate({x} {y}) scale({k})">' + path('M0 -78 14 -54H7L20 -34H11L26 -10H5V0H-5V-10H-26L-11 -34H-20L-7 -54H-14Z') + '</g>'
 info('informative-08', tree(97, 156, 1.12) + path('M36 124H72V131H36ZM44 131H50L46 156H40ZM58 131H64L68 156H62Z') + line('M32 157H128', 4))
 info('informative-09', tree(54, 154, 1.02) + path('M96 80 128 112H121V154H71V112H64Z', '#fff', f'stroke="{BLACK}" stroke-width="5" stroke-linejoin="round"') + path('M89 154V128H103V154Z') + line('M32 156H128', 4))
 info('informative-10', path('M38 138V112C38 90 54 80 80 80S122 90 122 112V138Z') + path('M50 100H68V114H50ZM92 100H110V114H92Z', W) + f'<circle cx="80" cy="138" r="12" fill="{BLACK}" stroke="#fff" stroke-width="4"/><circle cx="80" cy="138" r="4" fill="#fff"/>' + line('M42 138V152M118 138V152M32 154H128', 4))
 info('informative-11', path('M44 96H100V118C100 134 90 142 72 142S44 134 44 118Z') + line('M100 103H107C119 103 119 125 99 125', 6) + path('M34 147H112C108 155 100 156 73 156S38 155 34 147Z') + line('M60 88C54 81 66 77 60 69M73 88C67 81 79 77 73 69M86 88C80 81 92 77 86 69', 3.5, extra='stroke-linecap="round"'))
-info('informative-12', f'<circle cx="111" cy="111" r="88" fill="{W}"/>' + path('M78 40H83V76H87V40H92V76H96V40H101V80C101 90 97 94 95 96V178C95 186 84 186 84 178V96C82 94 78 90 78 80Z', BLUE) + path('M142 40V178C142 186 130 186 130 178V120H122V58C122 46 132 40 142 40Z', BLUE), 222, 222, None)
-ETH = next(p for p in ('/usr/share/fonts/truetype/noto/NotoSansEthiopic-Bold.ttf', str(ROOT / 'static/fonts/NotoSansEthiopic-Bold.woff2')) if Path(p).exists())
+fork = path('M-9 -44H-5V-26H-2V-44H2V-26H5V-44H9V-24Q9 -15 4 -13V44Q0 49 -4 44V-13Q-9 -15 -9 -24Z')
+spoon = path('M0 -46C11 -46 12 -20 4 -14V44Q0 49 -4 44V-14C-12 -20 -11 -46 0 -46Z')
+info('informative-12', f'<g transform="translate(80 113) rotate(40)">{fork}</g><g transform="translate(80 113) rotate(-40)">{spoon}</g>')
 info('direction-05', arrow(84, 166, 84, 72, 11, 15, 22) + arrow(56, 128, 186, 128, 11, 15, 22) + text('ደብረ ዘይት', 120, 56, 30, ETH) + text('ጅማ', 158, 164, 30, ETH), 240, 200, (20, 20, 200, 160))
 
 if __name__ == '__main__':

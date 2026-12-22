@@ -21,15 +21,15 @@
 17 | warning-17.svg | Countdown posts warning of a railway level crossing a short distance ahead: A. three stripes at 250 m, B. two stripes at 170 m, C. one stripe at 100 m. Drive with caution.
 18 | warning-18.svg | Railway level crossing on the road ahead. Proceed with caution.
 19 | warning-19.svg | Level crossing where two railway tracks cross the road. Proceed with caution.
-20 | warning-20.svg | Area where many pedestrians cross the road. Proceed with caution.
-21 | warning-21.svg | Area with many students (school zone). Proceed with caution.
+20 | warning-20.svg | Pedestrian crossing ahead. Proceed with caution.
+21 | warning-21.svg | Watch for children (school area). Proceed with caution.
 22 | warning-22.svg | Temporary two-way traffic on a road that is normally one-way. Proceed with caution.
 23 | warning-23.svg | Danger or hazard on the road ahead. Drive with care.
 24 | warning-24.webp | Traffic lights ahead.
 25 | warning-25.svg | Dangerous bend to the left (when the sign is reversed: dangerous bend to the right).
 26 | warning-26.svg | Strong crosswind.
 27 | warning-27.svg | Roundabout ahead.
-28 | warning-28.webp | Dual carriageway ends: two roads merge into one.
+28 | warning-28.svg | Dual carriageway ends: two roads merge into one.
 29 | warning-29.svg | The road narrows on both the right and the left.
 30 | warning-30.svg | Loose stones may be thrown up from the road. Slow down and proceed with caution.
 31 | warning-32.svg | Traffic congestion ahead. Slow down and proceed with caution.
@@ -90,7 +90,7 @@
 24 | prohibitory-24.svg | From this sign until you pass A/ the junction or crossroads, or B/ a sign of the same type marked "End", parking your vehicle is prohibited.
 25 | prohibitory-25.webp | From this sign until you pass A/ the next junction or crossroads, or B/ another sign of the same type marked "End", stopping for a long time is prohibited. However, the driver may stop briefly, without leaving the vehicle, only to let passengers on or to load and unload goods.
 26 | prohibitory-26.svg | On this road you must not drive on without giving way to oncoming traffic.
-27 | prohibitory-27.webp | Stop! Customs office (inspection point). Every driver must stop here and may not pass without being inspected by customs officers.
+27 | prohibitory-27.svg | Stop! Customs office (inspection point). Every driver must stop here and may not pass without being inspected by customs officers.
 28 | prohibitory-28.webp | End of the parking restriction.
 29 | prohibitory-29.webp | From this sign until the next crossroads, or a sign of the same type with the word "End", stopping for any length of time, short or long, is prohibited.
 30 | prohibitory-30.webp | Do not drive closer to the vehicle ahead than the minimum distance shown on the sign.
@@ -123,7 +123,7 @@
 15 | mandatory-15.webp | Parking area for vehicles: park only inside the area on the side the arrow points to.
 
 [priority]
-1 | priority-01.webp | Stop! Every vehicle approaching this sign must stop before entering the crossroads.
+1 | priority-01.svg | Stop! Every vehicle approaching this sign must stop before entering the crossroads.
 2 | priority-02.svg | Priority road.
 3 | priority-03.svg | End of the priority road.
 4 | prohibitory-26.svg | Give way to oncoming traffic.
