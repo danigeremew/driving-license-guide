@@ -446,7 +446,7 @@ def police(n, dur, arms, over, body_x, back, top, cars, lines, arrows, moves=())
         else:                                                      # stop: the arm goes out and stays
             A.add(f'<path d="M{9 * side} 0L{out[0][0]} {out[0][1]}L{out[1][0]} {out[1][1]}" stroke="#fff" stroke-width="9.400" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M{9 * side} 0L{out[0][0]} {out[0][1]}L{out[1][0]} {out[1][1]}" stroke="{SHIRT}" stroke-width="6.500" fill="none" stroke-linejoin="round" stroke-linecap="round"/>'
                   f'<rect x="-6" y="-3" width="12" height="6" rx="3" fill="{SKIN}" stroke="#fff" stroke-width="1.200" transform="translate({out[1][0]} {out[1][1]}) rotate({palm[0]})"/>')
-    A.add(f'<ellipse rx="13" ry="7.500" fill="{SHIRT}" stroke="#fff" stroke-width="1.400"/><path d="M-11 -2H-5M5 -2H11" stroke="{NAVY}" stroke-width="3"/><path d="M-5.500 4Q0 13.500 5.500 4Z" fill="{BELT}"/><circle r="7.500" fill="#fff" stroke="{NAVY}" stroke-width="1.400"/><circle cy="3.500" r="1.800" fill="{AMBER}"/></g></g>')
+    A.add(f'<ellipse rx="13" ry="7.500" fill="{SHIRT}" stroke="#fff" stroke-width="1.400"/><path d="M-11 -2H-5M5 -2H11" stroke="{NAVY}" stroke-width="3"/><path d="M-7.500 1.500Q-9 13.500 0 13.500T7.500 1.500Z" fill="{BELT}" stroke="#fff" stroke-width="1.400"/><circle r="7.500" fill="#fff" stroke="{NAVY}" stroke-width="1.400"/><circle cy="3.500" r="1.800" fill="{AMBER}"/></g></g>')
     import re
     A.body = [re.sub(r'(\.\d)00\b', r'\1', b) for b in A.body]; A.save()
 
