@@ -62,6 +62,7 @@
 58 | warning-58.svg | Two-way traffic. Proceed with caution.
 59 | warning-59.webp | Wild animals crossing ahead. Proceed with caution.
 60 | warning-60.svg | Slippery road ahead. Slow down and proceed with caution.
+61 | warning-61.svg | Start of the asphalt road. Proceed with caution.
 
 [prohibitory]
 1 | prohibitory-01.webp | Road closed to all vehicles, including hand-pushed ones.
@@ -147,6 +148,9 @@
 12 | informative-12.svg | Restaurant
 13 | informative-13.webp | Parking area
 14 | informative-14.webp | First aid station
+15 | informative-15.svg | Pedestrian crossing ahead
+16 | informative-16.svg | One-way street
+17 | informative-17.svg | Countdown markers to a railway level crossing
 
 [direction]
 1 | direction-01.webp | The road straight ahead is a dead end

@@ -267,6 +267,20 @@ spoon = path('M0 -46C11 -46 12 -20 4 -14V44Q0 49 -4 44V-14C-12 -20 -11 -46 0 -46
 info('informative-12', f'<g transform="translate(80 113) rotate(40)">{fork}</g><g transform="translate(80 113) rotate(-40)">{spoon}</g>')
 info('direction-05', arrow(84, 166, 84, 72, 11, 15, 22) + arrow(56, 128, 186, 128, 11, 15, 22) + text('ደብረ ዘይት', 120, 56, 30, ETH) + text('ጅማ', 158, 164, 30, ETH), 240, 200, (20, 20, 200, 160))
 
+# ── official signs that the notes did not have ───────────────────────────────
+# Pavement begins (p. 6157): gravel nearest the driver, asphalt with a center line beyond it
+stones = ''.join(f'<rect x="{102 + 6 * c}" y="{140 + 6 * r}" width="4" height="4" fill="#fff"/>' for r in range(6) for c in range(6) if (r * 5 + c * 3 + r * c) % 4)
+warn(61, f'<rect x="98" y="88" width="44" height="90" fill="{BLACK}"/><rect x="116.5" y="96" width="7" height="13" fill="#fff"/><rect x="116.5" y="118" width="7" height="13" fill="#fff"/>' + stones)
+# Pedestrian crossing ahead (p. 6165)
+walker = wtrace(20, lines=False, sigma=.45)
+info('informative-15', poly([(80, 34), (142, 142), (18, 142)], '#fff', 'stroke="#fff" stroke-width="6" stroke-linejoin="round"')
+     + f'<g transform="translate(4 14) scale(.64)">{walker}</g>' + ''.join(poly([(x + 5, 126), (x + 11, 126), (x + 6, 139), (x, 139)]) for x in range(38, 116, 12)), panel=None)
+# One-way street (p. 6165)
+info('informative-16', arrow(80, 212, 80, 30, 30, 42, 56, '#fff'), panel=None)
+# Countdown markers to a railway crossing (p. 6166)
+marker = lambda x, ys: f'<rect x="{x}" y="6" width="72" height="128" rx="3" fill="#fff" stroke="{BLUE}" stroke-width="4"/>' + ''.join(poly([(x + 5, y), (x + 67, y + 26), (x + 67, y + 39), (x + 5, y + 13)], RED) for y in ys)
+put('informative-17', 240, 140, marker(4, (16, 51, 86)) + marker(84, (33, 68)) + marker(164, (51,)))
+
 if __name__ == '__main__':
     for n, s in signs.items(): (OUT / f'{n}.svg').write_text(s)
     print(len(signs), 'signs,', sum(map(len, signs.values())) // 1024, 'KB')
