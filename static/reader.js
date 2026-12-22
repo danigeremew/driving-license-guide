@@ -57,7 +57,9 @@ var Progress = (function () {
     return body;
   }
 
-  function fits(body) { return body.scrollHeight <= body.clientHeight + 1; }
+  function fits(body) { return !body.parentNode.classList.contains('tall') && body.scrollHeight <= body.clientHeight + 1; }
+  // One block taller than a whole page (small phones): let that page grow instead of cutting the text off.
+  function grow(body) { if (!fits(body)) body.parentNode.classList.add('tall'); }
   function isHeading(n) { return n && n.nodeType === 1 && /^H[1-6]$/.test(n.tagName); }
   function splittable(n) { return n.nodeType === 1 && /^(UL|OL)$/.test(n.tagName) && n.children.length > 1; }
 
@@ -100,6 +102,7 @@ var Progress = (function () {
           shell = block.cloneNode(false);
           body.appendChild(shell);
           shell.appendChild(li);
+          grow(body);
         });
         return;
       }
@@ -109,10 +112,22 @@ var Progress = (function () {
         body = next;
       }
       body.appendChild(block);
+      grow(body);
     });
     doc.classList.add('paged');
     if (flow.parentNode) flow.parentNode.removeChild(flow);   // keep ids unique once pages exist
     number();
+    watchAnims();
+  }
+
+  // Looping pictures play only while they are on screen.
+  var seen = window.IntersectionObserver && new IntersectionObserver(function (list) {
+    list.forEach(function (e) { e.target.classList.toggle('off', !e.isIntersecting); });
+  });
+  function watchAnims() {
+    if (!seen) return;
+    seen.disconnect();
+    doc.querySelectorAll('.an').forEach(function (a) { seen.observe(a); });
   }
 
   function pages() { return Array.prototype.slice.call(doc.querySelectorAll('.page')); }

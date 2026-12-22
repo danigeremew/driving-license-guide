@@ -181,11 +181,24 @@ def read_md(path):
         return meta, body
     return {}, raw
 
+def webp_size(path):
+    b = path.read_bytes()[:32]
+    if b[12:16] == b'VP8X': return int.from_bytes(b[24:27], 'little') + 1, int.from_bytes(b[27:30], 'little') + 1
+    if b[12:16] == b'VP8L': v = int.from_bytes(b[21:25], 'little'); return (v & 0x3fff) + 1, (v >> 14 & 0x3fff) + 1
+    return int.from_bytes(b[26:28], 'little') & 0x3fff, int.from_bytes(b[28:30], 'little') & 0x3fff
+
+ANIM = Path(__file__).resolve().parent / 'anim'
+def anim_svg(name, label):
+    """Looping picture drawn by tools/draw_anims.py, placed in the page itself so its steps stay in time."""
+    svg = (ANIM / f'{name}.svg').read_text(encoding='utf-8').strip()
+    return svg.replace('role="img"', f'role="img" aria-label="{esc(label)}"', 1)
+
 def render_blocks(text, ctx, used=None):
     """Markdown subset for lessons:
        ## 1. Title | English helper     section heading (number becomes a badge)
        ### ሀ. Title | English helper    sub-heading (letter becomes a circle)
        paragraphs, - lists, 1. lists, ::signs <category>, ::fig <path> | caption
+       ::anim <name> | caption | step | step …   looping picture from anim/, steps light up in turn
        ::: groups / ::: facts / ::: remember  blocks (rows: 'title | detail')"""
     t = T[ctx['lang']]
     out, toc = [], []
@@ -217,6 +230,8 @@ def render_blocks(text, ctx, used=None):
                            ''.join('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r) + '</tr>' for r in rest) + '</tbody></table></div>')
             elif kind == 'policesigns':
                 out.append('<ul class="police">' + ''.join(
+                    f'<li class="an an-police-{esc(r[0])}">{anim_svg("police-" + r[0], r[1])}<span><b>{esc(r[0])}</b>{inline(r[1])}</span></li>'
+                    if (ANIM / f'police-{r[0]}.svg').exists() else
                     f'<li><img src="{ctx["up"]}assets/img/markings/police-{esc(r[0])}.webp" alt="{esc(r[0])}" loading="lazy">'
                     f'<span><b>{esc(r[0])}</b>{inline(r[1])}</span></li>' for r in rows) + '</ul>')
             elif kind == 'facts':
@@ -228,8 +243,18 @@ def render_blocks(text, ctx, used=None):
             continue
         m = re.match(r'::fig ([\w/-]+) \| ([^|]+)', ln)
         if m:
-            out.append(f'<figure class="fig"><img src="{ctx["up"]}assets/img/{m.group(1)}.webp" alt="{esc(m.group(2).strip())}" loading="lazy">'
+            w, h = webp_size(Path(__file__).resolve().parent / 'static' / 'img' / f'{m.group(1)}.webp')
+            # the size is given up front, so pages break in the right place before the picture has loaded
+            out.append(f'<figure class="fig"><img src="{ctx["up"]}assets/img/{m.group(1)}.webp" alt="{esc(m.group(2).strip())}" loading="lazy" '
+                       f'width="{w}" height="{h}" style="width:min({w}px,{62 * w / h:.1f}mm)">'
                        f'<figcaption>{inline(m.group(2).strip())}</figcaption></figure>')
+            i += 1; continue
+        m = re.match(r'::anim ([\w-]+) \| (.+)', ln)
+        if m:
+            cap, *steps = [c.strip() for c in m.group(2).split(' | ')]
+            out.append(f'<figure class="fig an an-{m.group(1)}">{anim_svg(m.group(1), cap)}'
+                       + ('<ol class="an-steps">' + ''.join(f'<li>{inline(s)}</li>' for s in steps) + '</ol>' if steps else '')
+                       + f'<figcaption>{inline(cap)}</figcaption></figure>')
             i += 1; continue
         m = re.match(r'::signs (\w+)', ln)
         if m: out.append(render_signs(m.group(1), ctx)); i += 1; continue
