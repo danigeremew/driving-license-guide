@@ -421,17 +421,24 @@ body:not(.reader-layout) .lang-switch { position: absolute; }
 .an-steps li { counter-increment: s; position: relative; padding: 2mm 2.5mm 2mm 10mm; border: 1px solid transparent; border-radius: 2.5mm; }
 .an-steps li::before { content: counter(s); position: absolute; left: 2.5mm; top: 2mm; width: 5.5mm; height: 5.5mm; display: grid; place-items: center; border-radius: 50%; background: var(--brand); color: #fff; font-size: 8.5pt; font-weight: 700; }
 .an-steps { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2mm; margin-top: 2mm; }
-.an-four-stroke, .an-two-stroke { display: grid; grid-template-columns: 62mm 1fr; gap: 0 6mm; align-items: center; border: 1px solid var(--rule); border-radius: 3mm; padding: 3mm 5mm; }
-.an-four-stroke .an-steps, .an-two-stroke .an-steps { grid-auto-flow: row; gap: 1.5mm; margin-top: 0; }
-.an-four-stroke figcaption, .an-two-stroke figcaption { grid-column: 1 / -1; }
+.an-four-stroke, .an-two-stroke, .an-diesel-four-stroke, .an-piston-flywheel, .an-oil-path { display: grid; grid-template-columns: 62mm 1fr; gap: 0 6mm; align-items: center; border: 1px solid var(--rule); border-radius: 3mm; padding: 3mm 5mm; }
+.an-four-stroke .an-steps, .an-two-stroke .an-steps, .an-diesel-four-stroke .an-steps, .an-piston-flywheel .an-steps, .an-oil-path .an-steps { grid-auto-flow: row; gap: 1.5mm; margin-top: 0; }
+.an-four-stroke figcaption, .an-two-stroke figcaption, .an-diesel-four-stroke figcaption, .an-piston-flywheel figcaption, .an-oil-path figcaption { grid-column: 1 / -1; }
+.an-petrol-path, .an-diesel-path, .an-water-cooling, .an-ignition, .an-power-path, .an-steering, .an-oil-brake, .an-clutch, .an-differential, .an-suspension { border: 1px solid var(--rule); border-radius: 3mm; padding: 3mm 5mm; }
+.an-petrol-path svg, .an-diesel-path svg, .an-water-cooling svg, .an-ignition svg, .an-power-path svg, .an-steering svg, .an-oil-brake svg, .an-clutch svg, .an-differential svg, .an-suspension svg { max-width: 145mm; margin: 0 auto; }
+.an-petrol-path .an-steps, .an-diesel-path .an-steps, .an-water-cooling .an-steps, .an-ignition .an-steps, .an-power-path .an-steps, .an-steering .an-steps, .an-oil-brake .an-steps, .an-clutch .an-steps, .an-differential .an-steps, .an-suspension .an-steps { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 1mm 2mm; }
+.an-steering svg { max-width: 105mm; }
+.an-clutch .an-steps, .an-differential .an-steps, .an-suspension .an-steps { grid-template-columns: 1fr 1fr; }
 .police li.an { flex-direction: column; align-items: stretch; gap: 2mm; }
 .an.off, .an.off * { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) { .an * { animation: none !important; } }
 @media print { .an * { animation: none !important; } }
 @media (max-width: 860px) {
   .an-steps { grid-auto-flow: row; gap: 1px; }
-  .an-four-stroke, .an-two-stroke { grid-template-columns: 1fr; }
-  .an-four-stroke svg, .an-two-stroke svg { max-width: 250px; margin: 0 auto; }
+  .an-four-stroke, .an-two-stroke, .an-diesel-four-stroke, .an-piston-flywheel, .an-oil-path { grid-template-columns: 1fr; }
+  .an-four-stroke svg, .an-two-stroke svg, .an-diesel-four-stroke svg, .an-piston-flywheel svg, .an-oil-path svg { max-width: 250px; margin: 0 auto; }
+  .an-petrol-path, .an-diesel-path, .an-water-cooling, .an-ignition, .an-power-path, .an-steering, .an-oil-brake, .an-clutch, .an-differential, .an-suspension { padding: 8px; }
+  .an-petrol-path .an-steps, .an-diesel-path .an-steps, .an-water-cooling .an-steps, .an-ignition .an-steps, .an-power-path .an-steps, .an-steering .an-steps, .an-oil-brake .an-steps, .an-clutch .an-steps, .an-differential .an-steps, .an-suspension .an-steps { grid-template-columns: 1fr; gap: 1px; }
   .police li.an { gap: 6px; padding: 7px; }
 }
 h4.sub2 { display: flex; align-items: center; gap: 2mm; font-size: 11pt; font-weight: 800; color: var(--brand-dark); margin: 5mm 0 2mm; }
