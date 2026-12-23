@@ -238,6 +238,9 @@ ban(31, path(trace('prohibitory-31', lambda a: np.maximum(yellow(a), dark(a) * (
 ban(38, text('35', 120, 156, 104), '\\')
 
 # ── mandatory ────────────────────────────────────────────────────────────────
+# truck's road (p. 6163): the back of a box truck; the thin door lines keep it readable when small
+must(4, path('M72 66Q72 54 84 54H156Q168 54 168 66V166H72Z', '#fff') + ''.join(f'<rect x="{x}" y="160" width="19" height="28" rx="6" fill="#fff"/>' for x in (79, 142))
+     + line('M83 66H157V143H83ZM120 66V143', 3.5, BLUE) + line('M112 98V112M128 98V112', 4, BLUE) + line('M80 154H94M146 154H160', 5, BLUE))
 must(11, arrow(212, 120, 24, 120, 32, 50, 62, '#fff')); must(12, arrow(28, 120, 216, 120, 32, 50, 62, '#fff'))
 
 must(8, arrow(62, 62, 184, 184, 32, 50, 62, '#fff')); must(9, arrow(178, 62, 56, 184, 32, 50, 62, '#fff'))

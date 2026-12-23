@@ -110,7 +110,7 @@
 1 | mandatory-01.webp | Road for bicycles only.
 2 | mandatory-02.webp | Minimum speed on this road.
 3 | mandatory-03.webp | End of the minimum speed.
-4 | mandatory-04.webp | Road for goods vehicles.
+4 | mandatory-04.svg | Road for goods vehicles.
 5 | mandatory-05.webp | Road permitted for vehicles carrying explosive loads.
 6 | mandatory-06.webp | Keep to the right of the island.
 7 | mandatory-07.webp | Keep to the left of the island.
