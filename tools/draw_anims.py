@@ -1663,9 +1663,184 @@ def car_systems_last():
     global MAIN; keep, MAIN = MAIN, '#4d5194'
     power_steering(); pulling(); disc_brake(); brake_air(); handbrake(); springs(); tire_air(); MAIN = keep
 
+# ── Road rules, second round (lessons 2.1–2.3, checked against Regulation 557/2024) ──
+def dash_scroll(A, d, dist, times, col='#fff', w=4, dash=(26, 18), still='0'):
+    """Lane line sliding past a car that keeps its place; dist(t) = how far the road has moved."""
+    A.move(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-dasharray="{dash[0]} {dash[1]}"/>', lambda t: {'stroke-dashoffset': f(dist(t))}, {'stroke-dashoffset': still}, times)
+def travelled(speed, T, total, n=70):
+    """Distance over time from a speed curve, scaled so the loop closes: (function, times)."""
+    ts = [T * i / n for i in range(n + 1)]; D = [0]
+    for a, b in zip(ts, ts[1:]): D.append(D[-1] + (speed(a) + speed(b)) / 2 * (b - a))
+    k = total / D[-1]
+    def g(t): i = min(n - 1, int(t / T * n)); return k * (D[i] + (D[i + 1] - D[i]) * (t - ts[i]) / (ts[i + 1] - ts[i]))
+    return g, ts
+def span(x0, x1, y, text, col='#fff', size=17):
+    """Distance arrow with its length."""
+    w = len(text.replace('&lt;', '<')) * size * .6 + 12; m = (x0 + x1) / 2
+    return f'<path d="M{x0} {y - 9}V{y + 9}M{x1} {y - 9}V{y + 9}M{x0} {y}H{m - w / 2:.0f}M{m + w / 2:.0f} {y}H{x1}" stroke="{col}" stroke-width="3"/>' + word(m, y + 6, text, size, col)
+def road(h, y0, y1, trees=()): return f'<rect width="640" height="{h}" rx="10" fill="{GRASS}"/><path d="M0 {y0 - 10}H640V{y1 + 10}H0Z" fill="{KERB}"/><path d="M0 {y0}H640V{y1}H0Z" fill="{ASPHALT}"/><path d="M0 {y0 + 8}H640M0 {y1 - 8}H640" stroke="#fff" stroke-width="3"/>' + ''.join(tree(*q) for q in trees)
+def clip(A, k, x, y, w, h, r=10):
+    b = ''.join(A.body[k:]); del A.body[k:]; c = f'{A.name}-c{len(A.body)}'
+    A.add(f'<clipPath id="{c}"><rect width="{w}" height="{h}" rx="{r}"/></clipPath><g transform="translate({x} {y})"><g clip-path="url(#{c})">{b}</g></g>')
+def blink(a, b, on_=.5, every=1): return [(a + every * i, min(b, a + every * i + on_)) for i in range(int((b - a) / every + .999))]
+def flashing(A, inner, wins, still='1'):
+    A.move(inner, lambda t: {'opacity': '1' if any(a <= t < b for a, b in wins) else '0'}, {'opacity': still}, [q for a, b in wins for q in (a - .03, a, b - .03, b) if 0 <= q <= A.dur])
+
+def flashing_lights():
+    A = Anim('flashing-lights', 640, 250, 14); W = [(0, 7), (7, 14)]
+    A.add(f'<clipPath id="flashing-lights-c"><rect x="124" width="516" height="250" rx="10"/></clipPath><rect width="116" height="250" rx="10" fill="#dcebf3"/><g clip-path="url(#flashing-lights-c)"><rect x="124" width="516" height="250" fill="{GRASS}"/><path d="M124 34H468V0H588V34H640V216H588V250H468V216H124Z" fill="{KERB}"/><path d="M124 44H478V0H578V44H640V206H578V250H478V206H124Z" fill="{ASPHALT}"/>' + tree(180, 16, 12) + tree(320, 18, 10) + tree(240, 236, 11) + tree(614, 16, 11))
+    A.add(f'<path d="M124 125H404M640 125H606M528 0V22M528 228V250" stroke="{AMBER}" stroke-width="4"/>' + zebra(426, 44, 206, 38) + '<path d="M412 127V206" stroke="#fff" stroke-width="7"/>')
+    r = Route((80, 166), (700, 166)); S = 290
+    ride(A, car(BLUE), Route((553, 300), (553, -60)), [(1.5, 0), (4, 360)], 170); ride(A, car(RED), Route((503, -60), (503, 320)), [(2, 0), (4.6, 380)], None)
+    ride(A, car(GREEN), r, [(0, 0), (1.9, S), (4.9, S), (6.9, r.len)], S)
+    ride(A, car(GREEN), r, [(7.1, 0), (8.3, 215), (9.4, 268), (10.6, 300), (13.6, r.len)], None)
+    walker(A, '#ff8a3d', lambda t: (445, 236 - 220 * max(0, min(1, (t - 7.4) / 3.2))), 7.1, 10.9, {'opacity': '0'}, lambda t: 7.4 < t < 10.6)
+    tick(A, True, 370, 125, 5, 6.7); tick(A, True, 370, 125, 11, 13.5); A.add('</g>' + box(28, 34, 60, 166))
+    lamp(A, 58, 66, 20, LAMP['red'], blink(0, 7), 1); lamp(A, 58, 117, 20, LAMP['yellow'], blink(7, 14), 0); lamp(A, 58, 168, 20, LAMP['green'], [(-2, -1)], 0)
+    A.steps(W); A.save()
+
+def painted_marks():
+    A = Anim('painted-marks', 640, 260, 13.5); W = [(0, 4.5), (4.5, 9), (9, 13.5)]; g = .8
+    # 1. stopping places: only inside the painted box
+    k = len(A.body); A.add(f'<rect width="206" height="260" fill="{ASPHALT}"/><path d="M196 0V260" stroke="{KERB}" stroke-width="22"/><path d="M118 34H186M118 98H186M118 162H186M118 226H186" stroke="#fff" stroke-width="5"/><path d="M28 0V260" stroke="#fff" stroke-width="3"/>' + ''.join(f'<g transform="translate(153 {y}) scale({g})">{car(c)}</g>' for y, c in ((66, '#8b949c'), (194, AMBER))))
+    ride(A, car(GREEN), Route((68, 300), (68, 130, 50), (153, 130)), [(.2, 0), (2.4, 232.4)], 400, g); ride(A, car(GREEN), Route((68, 300), (68, 130, 50), (153, 130)), [(2.4, 400), (13.4, 400)], None, g); tick(A, True, 96, 130, 2.7, 4.5); clip(A, k, 0, 0, 206, 260)
+    # 2. striped area: nobody drives on it
+    k = len(A.body); isl = 'M103 48L142 206Q103 226 64 206Z'
+    A.add(f'<rect width="206" height="260" fill="{ASPHALT}"/><path d="M10 0V260M196 0V260" stroke="#fff" stroke-width="4"/><clipPath id="painted-marks-s"><path d="{isl}"/></clipPath><g clip-path="url(#painted-marks-s)"><path d="{"".join(f"M40 {y}l130 -70" for y in range(60, 330, 24))}" stroke="#fff" stroke-width="7"/></g><path d="{isl}" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>')
+    show(A, f'<path d="{isl}" fill="{NO}" fill-opacity=".45" stroke="{NO}" stroke-width="5"/>', 5.7, 8, '1'); ghost(A, Route((146, 196), (112, 146, 25), (44, 84)), 5.6, 8, '1')
+    ride(A, car(GREEN), Route((166, 300), (166, -50)), [(4.6, 0), (5.9, 78), (7, 104), (8.9, 350)], 70, g); tick(A, False, 103, 146, 5.8, 8, '1'); clip(A, k, 217, 0, 206, 260)
+    # 3. give way: triangle and broken line
+    k = len(A.body); A.add(f'<rect width="206" height="260" fill="{GRASS}"/><path d="M0 12H206V124H164V260H42V124H0Z" fill="{KERB}"/><path d="M0 20H206V116H156V260H50V116H0Z" fill="{ASPHALT}"/>' + lanes('M0 68H206', AMBER, 4, '16 12') + f'<path d="M103 134V260" stroke="{AMBER}" stroke-width="4"/><path d="M107 124H156" stroke="#fff" stroke-width="7" stroke-dasharray="10 6"/><path d="M116 206H144L130 246Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>')
+    ride(A, car(BLUE), Route((-40, 92), (260, 92)), [(9.9, 0), (11.7, 300)], 90, g); ride(A, car(RED), Route((250, 44), (-50, 44)), [(9.4, 0), (11.4, 300)], None, g)
+    ride(A, car(GREEN), Route((130, 300), (130, 92, 34), (260, 92)), [(9, 0), (10.1, 138), (11.6, 138), (13.4, 325)], 138, g); tick(A, True, 76, 164, 11.7, 13.4); clip(A, k, 434, 0, 206, 260)
+    for i, x in enumerate((22, 239, 456)): num(A, i + 1, x, 24, *W[i])
+    A.steps(W); A.save()
+
+def left_turn():
+    A = Anim('left-turn', 640, 336, 14); W = [(3.5 * i, 3.5 * i + 3.5) for i in range(4)]; pos = [(0, 0), (326, 0), (0, 174), (326, 174)]; g = .8
+    flat = lambda line: f'<rect width="314" height="162" fill="{GRASS}"/><path d="M0 24H314V146H0Z" fill="{KERB}"/><path d="M0 32H314V138H0Z" fill="{ASPHALT}"/>' + line
+    def want(i, x, y, back):                                       # the car leans to the left, the way is crossed out
+        a = W[i][0]; q = lambda t: ramp(t, a + .5, a + 1.1) - ramp(t, a + 2.7, a + 3.2)
+        show(A, f'<path d="{back[0]}" fill="none" stroke="#ff8a80" stroke-width="6" stroke-dasharray="12 8"/><path d="{back[1]}" fill="#ff8a80"/>', a + .6, a + 3.4, '1')
+        A.move(car(GREEN), lambda t: {'transform': at(x + 10 * q(t), y - 4 * q(t), .01 - 14 * q(t), g)}, {'transform': at(x + 10, y - 4, -14, g)}, [0] + [a + z / 10 for z in (5, 6, 7, 8, 9, 10, 11, 27, 28, 29, 30, 31, 32)])
+    for i in range(4):
+        k = len(A.body); a = W[i][0]
+        if i == 0:                                                 # fog: nothing to be seen far ahead
+            A.add(flat(lanes('M0 85H314', AMBER, 4, '18 13'))); A.move(car(BLUE), lambda t: {'transform': at(262 - 26 * ramp(t, 0, 3.4), 59, 180, g)}, {'transform': at(236, 59, 180, g)}, [0, .8, 1.7, 2.6, 3.4, 13.7, 14]); want(0, 74, 111, ('M108 104Q168 96 160 72Q154 58 112 59', 'M118 46L94 59L118 72Z'))
+            A.move(''.join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r * .62:.0f}" fill="#eef3f6" opacity=".62"/>' for x, y, r in ((214, 40, 52), (268, 70, 62), (222, 100, 58), (290, 118, 60), (232, 142, 50), (300, 24, 48))), lambda t: {'transform': at(7 * math.sin(2 * math.pi * t / 7), 0)}, {'transform': at(0, 0)}, [.7 * z for z in range(21)])
+        if i == 1:                                                 # hill: the top hides what is coming
+            A.add(f'<rect width="314" height="162" fill="#e6f1f8"/><path d="M0 162V140Q92 134 134 90Q157 64 180 90Q222 134 314 140V162Z" fill="{ASPHALT}"/><path d="M0 140Q92 134 134 90Q157 64 180 90Q222 134 314 140" fill="none" stroke="{KERB}" stroke-width="4"/>')
+            sc = lambda c: f'<g transform="scale(.23)">{side_car(c)}<g transform="translate(-100 -28)">{WHEEL}</g><g transform="translate(108 -28)">{WHEEL}</g></g>'
+            A.move(f'<g transform="scale(-1 1)">{sc(BLUE)}</g>', lambda t: {'transform': at(262 - 38 * ramp(t, a + .3, a + 3.2), 136 - 13 * ramp(t, a + .3, a + 3.2), .01 + 24 * ramp(t, a + .3, a + 3.2)), 'opacity': '1'}, {'transform': at(224, 123, 24), 'opacity': '1'}, [a + .3 * z for z in range(1, 12)] + [a + 3.49])
+            A.add(f'<g transform="translate(98 119) rotate(-37)">{sc(GREEN)}</g>'); show(A, f'<path d="M116 86L236 28" stroke="{DARK}" stroke-width="3" stroke-dasharray="6 6"/>', a + .4, a + 3.4, '1')
+            show(A, '<path d="M108 82Q100 44 66 54Q42 62 38 88" fill="none" stroke="#e2574c" stroke-width="6" stroke-dasharray="12 8"/><path d="M26 82L37 106L51 84Z" fill="#e2574c"/>', a + .6, a + 3.4, '1')
+        if i == 2:                                                 # 50 m before a junction or a railway
+            A.add(flat(f'<path d="M226 0H290V162H226Z" fill="{ASPHALT}"/><path d="M0 85H214M302 85H314M258 0V24M258 146V162" stroke="{AMBER}" stroke-width="4" stroke-dasharray="14 10"/><path d="M220 87V130" stroke="#fff" stroke-width="6"/>')); want(2, 74, 111, ('M108 104Q150 98 146 74Q142 59 112 59', 'M118 46L94 59L118 72Z')); A.add(span(98, 220, 153, '50 m', INK, 15))
+        if i == 3: A.add(flat(f'<path d="M0 85H314" stroke="{AMBER}" stroke-width="6"/>')); show(A, f'<path d="M0 85H314" stroke="{NO}" stroke-width="9"/>', a + .7, a + 3.3, '1'); want(3, 100, 111, ('M136 104Q190 98 186 74Q182 59 142 59', 'M148 46L124 59L148 72Z'))
+        A.add(f'<g transform="translate({(148, 78, 146, 187)[i]} {(85, 30, 85, 85)[i]})">'); lit(A, badge(False), a + .6, a + 3.4, '1', .35); A.add('</g>'); clip(A, k, *pos[i], 314, 162)
+        num(A, i + 1, pos[i][0] + 20, pos[i][1] + 20, *W[i])
+    A.steps(W); A.save()
+
+def high_beams():
+    A = Anim('high-beams', 640, 230, 17.5); T, P = A.dur, 3.5; W = [(P * i, P * i + P) for i in range(5)]
+    dist, ts = travelled(lambda t: 1 - ramp(t, 13.4, 14.4) + ramp(t, 17, 17.5), T, 44 * 52)
+    k = len(A.body); A.add('<rect width="640" height="230" fill="#22362f"/><path d="M0 34H640V206H0Z" fill="#171c21"/><path d="M0 42H640M0 198H640" stroke="#aeb6bd" stroke-width="3"/>'); dash_scroll(A, 'M0 120H640', dist, ts, '#c9900e')
+    # lit street in town
+    town = lambda t: ramp(t, 10.3, 10.6) * (1 - ramp(t, T - .35, T - .05)); shift = lambda t: 640 - max(0, dist(t) - dist(10.5))
+    A.move(''.join(f'<circle cx="{x}" cy="62" r="112" fill="#ffe9a8" opacity=".2"/><path d="M{x} 14V40" stroke="#8b949c" stroke-width="5"/><circle cx="{x}" cy="42" r="8" fill="#fff3b0"/><path d="M{x + 40} 0h74v24h-74z" fill="#6f5a48"/><path d="M{x + 50} 7h12v10h-12zM{x + 72} 7h12v10h-12zM{x + 94} 7h12v10h-12z" fill="#ffd873"/>' for x in range(0, 1300, 170)), lambda t: {'transform': at(shift(t), 0), 'opacity': f(town(t))}, {'transform': at(700, 0), 'opacity': '0'}, [t for t in ts if t > 9.8] + [10.3, 10.6, T - .35, T - .05])
+    hi = lambda t: max(1 - ramp(t, 3.7, 3.95) if t < 6 else 0, ramp(t, 6.5, 6.75) * (1 - ramp(t, 7.5, 7.75)), ramp(t, T - .25, T)); ht = [0, 3.7, 3.82, 3.95, 6.5, 6.62, 6.75, 7.5, 7.62, 7.75, T - .25, T]; y = lambda t: 160 + 18 * (ramp(t, 13.4, 14.4) - ramp(t, 17, 17.5)); yt = [0] + [13.4 + .125 * z for z in range(9)] + [17, 17.12, 17.25, 17.37, 17.5]
+    q = len(A.body); A.move('<path d="M30 -12L440 -78V74L30 12Z" fill="#fff3b0" opacity=".5"/><path d="M30 -9L330 -38V34L30 9Z" fill="#fff" opacity=".35"/>', lambda t: {'opacity': f(hi(t))}, {'opacity': '0'}, ht)
+    A.move('<path d="M30 -12L122 -26Q134 2 122 36L30 12Z" fill="#fff3b0" opacity=".75"/>', lambda t: {'opacity': f(1 - hi(t))}, {'opacity': '1'}, ht); A.add(car(GREEN)); group(A, q, lambda t: {'transform': at(130, y(t))}, {'transform': at(130, 160)}, yt)
+    low = '<path d="M30 -12L112 -24Q122 0 112 24L30 12Z" fill="#fff3b0" opacity=".6"/>'
+    ride(A, low + car(BLUE), Route((740, 80), (-160, 80)), [(3.4, 0), (6.9, 900)], 360); ride(A, low.replace('30 ', '46 ') + TRUCK, Route((330, 160), (820, 160)), [(7, 400), (8.2, 40), (8.9, 0), (9.7, 20), (10.7, 480)], None)
+    show(A, span(166, 280, 136, '&lt; 50 m', '#fff', 15), 8, 10); clip(A, k, 0, 0, 640, 230)
+    # dashboard sign: blue = high beam, green = dipped
+    A.add(f'<rect x="12" y="8" width="72" height="50" rx="10" fill="#0b0e11" stroke="#fff" stroke-width="3"/>'); sign = lambda c, sl: f'<path d="M50 20Q72 33 50 46Q46 33 50 20Z" fill="{c}"/><path d="M42 22L24 {22 + sl}M41 30L23 {30 + sl}M41 38L23 {38 + sl}M42 45L24 {45 + sl}" stroke="{c}" stroke-width="3.500"/>'
+    A.move(sign('#4aa3ff', 0), lambda t: {'opacity': f(hi(t))}, {'opacity': '0'}, ht); A.move(sign('#3ddc74', 5), lambda t: {'opacity': f(1 - hi(t))}, {'opacity': '1'}, ht)
+    A.steps(W); A.save()
+
+def warn_triangle(s=1): return f'<g transform="scale({s})"><path d="M0 -20L20 15H-20Z" fill="#fff" stroke="{NO}" stroke-width="8" stroke-linejoin="round"/></g>'
+def breakdown():
+    A = Anim('breakdown', 640, 262, 14); W = [(0, 3), (3, 6), (6, 9), (9, 14)]; R = 192
+    A.add(road(262, 40, 216, ((70, 16, 11), (250, 14, 10), (560, 16, 11)))); A.add(lanes('M0 128H640', AMBER, 5, '30 20'))
+    haz = f'<path d="M27 -12h7v6h-7zM27 6h7v6h-7zM-34 -12h7v6h-7zM-34 6h7v6h-7z" fill="{AMBER}" stroke="{AMBER}" stroke-width="3"/>'
+    ride(A, car(RED), Route((-50, 172), (150, 172, 60), (270, R, 60), (322, R)), [(0, 0), (2, 372), (13.6, 372)], 371, gone=(13.6, 14)); A.add(f'<g transform="translate(320 {R})">'); flashing(A, haz, blink(2, 13.6, .4, .8)); A.add('</g>')
+    for x, a in ((96, 3.2), (544, 6.2)):
+        A.move(warn_triangle(), lambda t, x=x, a=a: {'transform': at(x, R, 0, .01 + 1 * ramp(t, a, a + .5) + .35 * math.sin(math.pi * ramp(t, a, a + .5))), 'opacity': f(ramp(t, a, a + .15) * (1 - ramp(t, 13.6, 14)))}, {'transform': at(x, R), 'opacity': '1'}, [a + .05 * z for z in range(11)] + [13.6, 14])
+    show(A, span(96, 288, 244, '≥ 30 m', INK), 3.7, 13.9, '1'); show(A, span(352, 544, 244, '≥ 30 m', INK), 6.7, 13.9, '1')
+    r = Route((-260, 172), (-70, 172, 50), (40, 84, 50), (590, 84, 50), (690, 172, 40), (760, 172)); ride(A, car(BLUE), r, [(8.6, 0), (10, 260), (13.4, r.len)], 560); tick(A, True, 320, 128, 10.6, 13.2, '1')
+    A.steps(W); A.save()
+
+def ambulance(): return f'<rect x="-44" y="-19" width="88" height="38" rx="7" fill="#fff" stroke="#c6ccd1" stroke-width="2"/><path d="M-42 0H16" stroke="{NO}" stroke-width="7"/><path d="M24 -14H34Q38 0 34 14H24Q27 0 24 -14Z" fill="#7fb6d6"/><path d="M42 -13V-7M42 7V13" stroke="#fff3b0" stroke-width="4"/><rect x="14" y="-15" width="7" height="30" rx="3" fill="#23282e"/>'
+def emergency():
+    A = Anim('emergency', 640, 250, 13); T = A.dur; W = [(0, 6), (6, 13)]; dist, ts = travelled(lambda t: ramp(t, 6.2, 6.9) * (1 - ramp(t, 12.5, 13)), T, 50 * 22)
+    A.add(road(250, 36, 214, ((90, 13, 9), (300, 12, 9), (540, 13, 9)))); dash_scroll(A, 'M0 125H640', dist, ts, AMBER, 5, (30, 20))
+    def amb(route, keys, still):
+        k = len(A.body); A.add(ambulance()); flashing(A, '<circle cx="17.500" cy="-9" r="7" fill="#2f7bff"/><circle cx="17.500" cy="-9" r="15" fill="#2f7bff" opacity=".3"/>', blink(0, T, .25, .5)); flashing(A, '<circle cx="17.500" cy="9" r="7" fill="#2f7bff"/><circle cx="17.500" cy="9" r="15" fill="#2f7bff" opacity=".3"/>', blink(.25, T, .25, .5), '0'); b = ''.join(A.body[k:]); del A.body[k:]; ride(A, b, route, keys, still, n=30)
+    # everyone pulls over to the right and stops
+    for c, x0, x1 in ((GREEN, 250, 470), (BLUE, 60, 280)): ride(A, car(c), Route((x0, 168), (x0 + 90, 168, 40), (x0 + 160, 194, 40), (x1 + 230, 194)), [(0, 0), (1.3, 120), (2.2, x1 - x0), (4.9, x1 - x0), (5.9, x1 - x0 + 70)], None, gone=(5.6, 5.9))
+    amb(Route((-90, 146), (730, 146)), [(.7, 0), (2.4, 270), (4.8, 820)], None); tick(A, True, 375, 70, 2.5, 5.2)
+    # after it has passed: 100 m behind
+    show(A, f'<path d="M190 134H470V206H190Z" fill="{NO}" opacity=".32"/><path d="M190 134V206" stroke="{NO}" stroke-width="5"/>', 7.2, 12.8, '1'); amb(Route((520, 168), (521, 168)), [(6.2, 0), (12.9, 1)], 0); ride(A, car(GREEN), Route((-60, 168), (150, 168)), [(6.2, 0), (7.6, 205), (12.9, 210)], 210)
+    show(A, span(190, 470, 186, '≥ 100 m'), 7.4, 12.8, '1'); tick(A, True, 150, 110, 8, 12.6, '1'); A.steps(W); A.save()
+
+# ── Safe driving, second round (lessons 3.1, 3.3, 3.4) ───────────────────────
+def taking_in():
+    A = Anim('taking-in', 640, 270, 12); T = A.dur; W = [(0, 4), (4, 8), (8, 12)]; keep = lambda t: 1 - .82 * (ramp(t, 4.3, 5) - ramp(t, T - .4, T)); kt = [0, 4.3, 4.5, 4.65, 4.8, 5, T - .4, T - .2, T]
+    light = f'<rect x="-20" y="-40" width="40" height="80" rx="9" fill="#1d2126"/><circle cy="-24" r="10" fill="{LAMP["red"]}"/><circle r="10" fill="#4a4a3a"/><circle cy="24" r="10" fill="#33463a"/>'
+    cup = f'<path d="M-22 -4H16V18Q16 28 4 28H-10Q-22 28 -22 18Z" fill="#fff" stroke="{DARK}" stroke-width="4"/><path d="M16 2q13 0 13 9t-13 9" fill="none" stroke="{DARK}" stroke-width="4"/><path d="M-14 -12q-6 -8 0 -14t0 -14M4 -12q-6 -8 0 -14t0 -14" fill="none" stroke="#a88462" stroke-width="4" stroke-linecap="round"/>'
+    horn = f'<path d="M-26 -9H-10L12 -24V24L-10 9H-26Z" fill="{MAIN}"/><path d="M20 -12q8 12 0 24M29 -20q14 20 0 40" fill="none" stroke="{MAIN}" stroke-width="4" stroke-linecap="round"/>'
+    A.move(f'<g transform="translate(66 142)">{cup}</g><g transform="translate(62 224)">{horn}</g>', lambda t: {'opacity': f(keep(t))}, {'opacity': '.25'}, kt)
+    show(A, f'<circle cx="66" cy="52" r="51" fill="none" stroke="{MAIN}" stroke-width="6"/>', 4.4, T - .1, '1'); A.add(f'<g transform="translate(66 52)">{light}</g>')
+    # head from the side
+    A.add(f'<path d="M296 270V226Q258 232 258 204V190L250 184L254 178L240 170Q236 165 241 158L257 134Q252 48 336 46Q424 48 418 136Q416 176 400 196V270Z" fill="{SKIN}"/><path d="M262 104Q262 34 338 32Q438 34 430 142Q428 170 408 190Q392 184 390 150L378 118Q330 122 262 104Z" fill="#241a16"/><path d="M280 270V252Q340 236 416 252V270Z" fill="{MAIN}"/><path d="M262 199H280" stroke="#4c2f1f" stroke-width="4" stroke-linecap="round"/>')
+    A.add(f'<path d="M266 138Q278 126 292 138Q278 148 266 138Z" fill="#fff"/><circle cx="275" cy="138" r="5" fill="#1b2026"/><path d="M264 122Q278 114 294 122" fill="none" stroke="#241a16" stroke-width="5" stroke-linecap="round"/><path d="M352 134q24 -10 24 14t-20 24z" fill="#a06d49" stroke="#5e3d28" stroke-width="3"/>')
+    brain = 'M300 84Q296 58 326 60Q344 44 366 58Q396 56 396 84Q398 106 372 106Q352 116 334 106Q304 110 300 84Z'
+    A.move(f'<path d="{brain}" stroke="#fff" stroke-width="4"/><path d="M322 74q10 8 22 0M350 70v24M364 78q10 8 20 0M314 92q12 6 22 -2" fill="none" stroke="#fff" stroke-width="3.500"/>', lambda t: {'fill': blend('#d98ca0', MAIN, on(t, *W[2], T))}, {'fill': MAIN}, [0, 8, 8.1, 8.2, T - .2, T - .1, T])
+    pe, pn, pr_ = 'M122 54Q212 66 262 134', 'M106 144Q170 150 232 166', 'M112 226Q210 252 352 168'
+    A.add(f'<path d="{pe}" fill="none" stroke="#b9c0c6" stroke-width="3" stroke-dasharray="4 8"/>'); A.move(f'<path d="{pn}{pr_}" fill="none" stroke="#b9c0c6" stroke-width="3" stroke-dasharray="4 8"/>', lambda t: {'opacity': f(keep(t))}, {'opacity': '.25'}, kt)
+    dots(A, pe, LAMP['red'], 30, 40, lambda t: 1, [0, T], 6, '1'); dots(A, pn, '#a88462', 30, 40, lambda t: 1 - on(t, 4.3, T - .1, T), [0, 4.3, 4.6, T - .3, T], 5, '0'); dots(A, pr_, MAIN, 30, 40, lambda t: 1 - on(t, 4.3, T - .1, T), [0, 4.3, 4.6, T - .3, T], 5, '0')
+    # what it means
+    bub = f'<circle cx="436" cy="66" r="6" fill="#fff" stroke="{MAIN}" stroke-width="3"/><circle cx="455" cy="70" r="9" fill="#fff" stroke="{MAIN}" stroke-width="3"/><rect x="472" y="24" width="160" height="150" rx="22" fill="#fff" stroke="{MAIN}" stroke-width="4"/><path d="M484 92H620V156H484Z" fill="{ASPHALT}"/>' + ''.join(f'<rect x="586" y="{y}" width="24" height="7" fill="#fff"/>' for y in (96, 109, 122, 135, 148)) + f'<path d="M576 94V154" stroke="#fff" stroke-width="5"/><rect x="528" y="34" width="48" height="48" rx="11" fill="#1d2126"/><circle cx="552" cy="58" r="16" fill="{LAMP["red"]}"/><ellipse cx="547" cy="51" rx="6" ry="4" fill="#fff" opacity=".45"/>'
+    show(A, bub, 8.2, T, '1'); ride(A, car(GREEN), Route((502, 124), (542, 124)), [(8.5, 0), (9.8, 40), (T - .05, 40)], 40, .72, gone=(T - .3, T - .05)); num(A, 1, 156, 26, *W[0]); num(A, 2, 18, 104, *W[1]); num(A, 3, 452, 28, *W[2]); A.steps(W); A.save()
+
+def drunk_driver():
+    A = Anim('drunk-driver', 640, 250, 16); T = A.dur; W = [(4 * i, 4 * i + 4) for i in range(4)]; A.add(road(250, 48, 226, ((60, 18, 11), (200, 20, 10), (540, 18, 11)))); A.add(lanes('M0 137H640', AMBER, 5, '30 20')); LN = 182
+    wave = lambda x0, x1, y, amp, per=170: Route(*[(x, y + amp * math.sin(2 * math.pi * (x - x0) / per), 6) for x in range(x0, x1 + 1, 17)])
+    tail = lambda r, a, b, still='0': show(A, f'<path d="{r.d(0)}" fill="none" stroke="#ffb4ad" stroke-width="4" stroke-dasharray="4 9" stroke-linecap="round"/>', a, b, still)
+    # 1. weaves; the green car keeps straight
+    r = wave(-50, 698, LN, 24); tail(r, .5, 3.9, '1'); ride(A, car(RED), r, [(0, 0), (3.9, r.len)], 500, n=60); ride(A, car(GREEN), Route((-50, LN), (400, LN)), [(.9, 0), (4, 330)], 120, gone=(3.7, 4))
+    # 2. on the wrong side of the road
+    r = Route((-50, LN), (120, LN, 60), (250, 104, 60), (440, 104, 60), (560, LN, 60), (700, LN)); ride(A, car(RED), r, [(4, 0), (7.9, r.len)], None); ride(A, car(BLUE), Route((700, 92), (580, 92, 40), (500, 66, 40), (-60, 66)), [(4.2, 0), (5.7, 250), (6.3, 285), (7.9, 765)], None); tick(A, False, 330, 160, 5.1, 7.4)
+    # 3. through a red light
+    show(A, zebra(420, 48, 226, 40) + f'<path d="M404 140V220" stroke="#fff" stroke-width="7"/><rect x="352" y="6" width="92" height="34" rx="10" fill="#1d2126" stroke="#fff" stroke-width="3"/><circle cx="370" cy="23" r="10" fill="{LAMP["red"]}"/><circle cx="398" cy="23" r="10" fill="#4a4a3a"/><circle cx="426" cy="23" r="10" fill="#33463a"/>', 8.05, 12)
+    ride(A, car(RED), wave(-50, 698, LN, 9, 255), [(8.3, 0), (11, 755)], None); ride(A, car(GREEN), Route((-50, LN), (380, LN)), [(8.9, 0), (10.9, 405), (12, 412)], None, gone=(11.75, 12)); tick(A, False, 520, 137, 9.9, 11.7)
+    # 4. stay away and call the police
+    r = wave(150, 745, LN, 24); tail(r, 12.3, 15.8); ride(A, car(RED), r, [(12.1, 0), (15.6, r.len)], None, n=50); ride(A, car(GREEN), Route((-60, LN), (40, LN, 40), (120, 200, 40), (180, 200)), [(12.2, 0), (14, 228), (15.8, 230)], None, gone=(15.7, 15.95))
+    show(A, f'<path d="M150 104H236L250 128L254 104H262Q274 104 274 92V40Q274 28 262 28H150Q138 28 138 40V92Q138 104 150 104Z" transform="translate(-60 34)" fill="#fff" stroke="{MAIN}" stroke-width="4"/><g transform="translate(118 100)"><path d="M-14 -22q7 -6 11 2l3 7q1 4 -4 7q4 9 12 14q4 -4 8 -2l7 4q7 5 0 11q-6 6 -15 2q-20 -9 -26 -30q-2 -10 4 -15z" fill="{OK}"/></g><g transform="translate(176 100)"><path d="M-22 14H22L18 -2Q0 -9 -18 -2Z" fill="#24407a"/><path d="M-24 14Q0 24 24 14L20 22Q0 28 -20 22Z" fill="#14161a"/><circle cy="4" r="5" fill="#ffd54a"/></g>', 14, 15.8)
+    for i in range(4): num(A, i + 1, 24 + 32 * i, 22, *W[i])
+    A.steps(W); A.save()
+
+def aggressive_driver():
+    A = Anim('aggressive-driver', 640, 250, 13); T = A.dur; W = [(0, 4.2), (4.2, 9), (9, 13)]; A.add(road(250, 48, 226, ((60, 18, 11), (330, 20, 10), (560, 18, 11)))); dash_scroll(A, 'M0 137H640', lambda t: 50 * 46 * t / T, [0, T], AMBER, 5, (30, 20))
+    gx = lambda t: 400 - 60 * (ramp(t, 4.3, 5.6) - ramp(t, 9.2, 11)); gy = lambda t: 178 + 18 * (ramp(t, 4.3, 5.4) - ramp(t, 9.2, 10.6)); gt = [0] + [4.3 + .13 * z for z in range(11)] + [9.2 + .15 * z for z in range(13)]
+    rx = pace([(0, -60), (1.8, 285), (2.6, 318), (3.4, 300), (4.4, 316), (5.4, 270), (7.2, 420), (8.8, 740), (T, 740)]); ry = lambda t: 178 + 7 * math.sin(4 * t) * ramp(t, 1, 1.6) * (1 - ramp(t, 4, 4.6)) - 86 * ramp(t, 4.9, 6.1); rt = [.12 * z for z in range(75)]
+    hd = lambda t: .01 + math.degrees(math.atan2(ry(t + .05) - ry(t - .05), 14))
+    k = len(A.body); flashing(A, '<path d="M30 -13L96 -26V26L30 13Z" fill="#fff3b0" opacity=".75"/>', blink(1.8, 4.6, .22, .45), '1'); A.add(car(RED)); group(A, k, lambda t: {'transform': at(rx(t), ry(t), max(-25, min(25, hd(t))))}, {'transform': at(318, 178)}, rt)
+    A.move(car(GREEN), lambda t: {'transform': at(gx(t), gy(t))}, {'transform': at(400, 178)}, gt)
+    show(A, f'<path d="M300 118q-8 -12 0 -24M286 124q-14 -18 0 -36M330 118q8 -12 0 -24M344 124q14 -18 0 -36" fill="none" stroke="{NO}" stroke-width="5" stroke-linecap="round"/>', 1.8, 4.3, '1')
+    show(A, f'<path d="M392 8H484Q494 8 494 18V44Q494 54 484 54H440L424 70L424 54H392Q382 54 382 44V18Q382 8 392 8Z" fill="#fff" stroke="{NO}" stroke-width="4"/>' + word(438, 40, '#!?*', 24, NO), 6.3, 8.6); tick(A, True, 338, 156, 5.7, 8.9); tick(A, True, 400, 137, 10.6, T - .1)
+    for i in range(3): num(A, i + 1, 24 + 32 * i, 22, *W[i])
+    A.steps(W); A.save()
+
+def rules_and_safety():
+    global MAIN; keep, MAIN = MAIN, '#0d6a54'
+    flashing_lights(); painted_marks(); left_turn(); high_beams(); breakdown(); emergency()
+    MAIN = '#2a62a3'; taking_in(); drunk_driver(); aggressive_driver(); MAIN = keep
+
 if __name__ == '__main__':
     four_stroke(); four_stroke(diesel=True); two_stroke(); flywheel(); petrol_path(); diesel_path(); water_cooling(); oil_path(); car_systems();
     camshaft(); piston_rings(); turbocharger(); carburettor(); air_filters(); radiator_cap(); air_cooling(); overheating(); dipstick()
     car_systems_more()
-    car_systems_last()
+    car_systems_last(); rules_and_safety()
     both_lines(); crosswalk(); dashed(); solid(); one_way(); island(); vehicle_lights(); pedestrian_lights(); police_all()
