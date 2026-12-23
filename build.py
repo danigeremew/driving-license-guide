@@ -139,7 +139,6 @@ def icon(key): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColo
 
 def esc(s): return html.escape(s, quote=True)
 def tr(lang, am, en): return am if lang == 'am' else en
-def helper(lang, en): return f' <span class="en" lang="en">{esc(en)}</span>' if lang == 'am' else ''
 
 # ── Paths and lookups ────────────────────────────────────────────────────────
 def course_of(key): return next(c for c in COURSES if c[0] == key)
@@ -195,8 +194,10 @@ def anim_svg(name, label):
 
 def render_blocks(text, ctx, used=None):
     """Markdown subset for lessons:
-       ## 1. Title | English helper     section heading (number becomes a badge)
-       ### ሀ. Title | English helper    sub-heading (letter becomes a circle)
+       ## 1. Title | English name       section heading (number becomes a badge)
+       ### ሀ. Title | English name      sub-heading (letter becomes a circle)
+           The English name only makes the link address. It is shown beside an Amharic title
+           when it starts with *, for technical part names: ## 2. ክለች/ፍሪሲዮን | *Clutch
        paragraphs, - lists, 1. lists, ::signs <category>, ::fig <path> | caption
        ::anim <name> | caption | step | step …   looping picture from anim/, steps light up in turn
        ::: groups / ::: facts / ::: remember  blocks (rows: 'title | detail')"""
@@ -263,10 +264,11 @@ def render_blocks(text, ctx, used=None):
             level = len(m.group(1))
             main, _, helper_txt = m.group(2).partition(' | ')
             main, helper_txt = main.strip(), helper_txt.strip()
+            shown, helper_txt = helper_txt.startswith('*'), helper_txt.lstrip('*').strip()
             mm = re.match(r'^([0-9]+|[ሀለሐመA-D])\.\s+(.*)$', main)
             mark, label = (mm.group(1), mm.group(2)) if mm else ('', main)
             hid = slugify(helper_txt or label, used)
-            h = f' <span class="en" lang="en">{esc(helper_txt)}</span>' if helper_txt else ''
+            h = f' <span class="en" lang="en">{esc(helper_txt)}</span>' if shown else ''
             if level == 2:
                 toc.append((hid, label))
                 badge = f'<span class="badge">{esc(mark)}</span>' if mark else ''
@@ -440,7 +442,7 @@ def reader(lang, up, ck, kicker, title, toc, practice=None):
 <button class="reader-toggle" type="button" aria-label="{t["menu"]}">☰ {t["menu"]}</button>
 <div class="scrim"></div>'''
 
-def cover_sheet(lang, kicker, bigno, title, en_title, inside_label, inside, stats, tip):
+def cover_sheet(lang, kicker, bigno, title, inside_label, inside, stats, tip):
     t = T[lang]
     inside_html = ''.join(f'<li><a href="#{h}" data-target="{h}" class="ins"><span>{inline(lbl)}</span><span class="pg"></span></a></li>'
                           for h, lbl in inside)
@@ -449,7 +451,7 @@ def cover_sheet(lang, kicker, bigno, title, en_title, inside_label, inside, stat
   <div class="band">
     <p class="kicker">{kicker}</p>
     <div class="bigno">{bigno}</div>
-    <h1>{esc(title)}{helper(lang, en_title) if en_title else ""}</h1>
+    <h1>{esc(title)}</h1>
     <div class="road"></div>
   </div>
   <div class="lower">
@@ -500,7 +502,7 @@ def build_course(lang, ck):
         name = tr(lang, lam, len_)
         toc.append((anchor(lid), lid, name))
         parts.append(f'<h2 class="sec topic" id="{anchor(lid)}"><span class="badge wide">{lid}</span>'
-                     f'<span>{esc(name)}{helper(lang, len_)}</span></h2>\n{content}')
+                     f'<span>{esc(name)}</span></h2>\n{content}')
         minutes += lesson_minutes(ck, lid, slug)
         nsigns += count_signs(lang, body)
         if meta.get('source'): sources.append(f'{lid}: {meta["source"]}')
@@ -508,7 +510,7 @@ def build_course(lang, ck):
     stats = [stat(minutes, t['st_min'])]
     if nsigns: stats.append(stat(nsigns, t['st_signs']))
     if total: stats.append(stat(total, t['st_q'], 'amber'))
-    cover = cover_sheet(lang, f'{t["course"]} {cno}', cno, cname, cen, t['in_course'],
+    cover = cover_sheet(lang, f'{t["course"]} {cno}', cno, cname, t['in_course'],
                         [(h, lbl) for h, _, lbl in toc], stats, t['cover_tip'])
     end = cta('test.html', t['try_q'], t['try_q_line'].format(n=total)) if total else ''
     src = f'<p class="source">{t["source"]}: {esc(" · ".join(sources))}</p>' if DRAFT else ''
@@ -544,7 +546,7 @@ def build_test(lang, ck):
     if i + 1 < len(COURSES):
         key, no, am, en, _, _ = COURSES[i + 1]
         end = cta(f'{home}{course_rel(key)}', t['next_course'], f'{no} {esc(tr(lang, am, en))}')
-    cover = cover_sheet(lang, f'{t["course"]} {cno} · {esc(cname)}', '?', t['quiz'], '',
+    cover = cover_sheet(lang, f'{t["course"]} {cno} · {esc(cname)}', '?', t['quiz'],
                         t['in_course'], [(h, lbl) for h, _, lbl in toc], [stat(total, t['st_q'], 'amber')], t['q_note'])
     side = reader(lang, up, ck, f'{t["course"]} {cno}', t['quiz'], toc, practice=('index.html', t['read_course']))
     back = f'<p class="back"><a href="index.html">{t["read_course"]}</a></p>'
@@ -574,14 +576,14 @@ def build_home(lang):
         if not n_built: chips += f'<span class="chip grey">{t["soon"]}</span>'
         cards.append(f'''<li><a class="course-card c-{ck}" href="{course_rel(ck)}">
   <span class="cicon">{icon(ck)}</span>
-  <span class="ctext"><span class="sec">{t["course"]} {cno}</span><strong>{esc(tr(lang, cam, cen))}{helper(lang, cen)}</strong>
+  <span class="ctext"><span class="sec">{t["course"]} {cno}</span><strong>{esc(tr(lang, cam, cen))}</strong>
   <span class="blurb">{esc(tr(lang, *cblurb))}</span><span class="meta">{chips}</span>
   <span class="course-progress" data-course="{ck}" data-total="1"><i></i></span></span></a></li>''')
     steps = '<ol class="how">' + ''.join(f'<li><b>{n + 1}</b>{a}</li>' for n, a in enumerate(t['steps'])) + '</ol>'
     body = f'''{head_html(lang, t["site"], up)}
 <body>
 {lang_switch(lang, rel, up)}
-<header class="hero home-hero"><div class="hero-in"><h1>{t["site"]}{helper(lang, T["en"]["site"])}</h1><p>{t["hero"]}</p>{steps}</div><div class="road"></div></header>
+<header class="hero home-hero"><div class="hero-in"><h1>{t["site"]}</h1><p>{t["hero"]}</p>{steps}</div><div class="road"></div></header>
 <main class="home">
 <h2 class="list-title sr">{t["courses_label"]}</h2>
 <ol class="course-cards">{"".join(cards)}</ol>

@@ -27,12 +27,37 @@ var Progress = (function () {
   return { mark: mark };
 })();
 
+/* Changing language keeps your place: the link carries it as #at-<spot>_<part of the way to the next spot>. */
+var Place = (function () {
+  'use strict';
+  var pattern = /^#at-([\d.]*)_(\d+)$/, link = document.querySelector('.lang-switch a'), find = null;
+  function carry() { if (link) link.href = link.href.split('#')[0] + (window.scrollY > 40 && find ? '#at-' + find() : ''); }
+  if (link) ['pointerdown', 'click', 'focus'].forEach(function (e) { link.addEventListener(e, carry); });
+  return {
+    // find() → "spot_thousandths" for the place now on screen
+    by: function (fn) { find = fn; },
+    // the place asked for in the address, once; the address is then cleaned up
+    asked: function () {
+      var m = pattern.exec(location.hash);
+      if (!m) return null;
+      history.replaceState(null, '', location.pathname + location.search);
+      return { spot: m[1], part: +m[2] / 1000 };
+    }
+  };
+})();
+
 /* Flows lesson content into A4 pages and drives the reader sidebar.
    Without JavaScript the content stays readable as one long sheet (.flow). */
 (function () {
   'use strict';
   var doc = document.querySelector('.doc');
-  if (!doc) return;
+  if (!doc) {                                    // home page: same share of the way down
+    var room = function () { return Math.max(1, document.documentElement.scrollHeight - window.innerHeight); };
+    Place.by(function () { return '_' + Math.round(window.scrollY / room() * 1000); });
+    var home = Place.asked();
+    if (home) window.scrollTo({ top: home.part * room(), behavior: 'instant' });
+    return;
+  }
   var flow = doc.querySelector('.flow');
   var source = flow ? flow.innerHTML : '';
   var head = doc.getAttribute('data-head') || '';
@@ -73,6 +98,41 @@ var Progress = (function () {
     moved.forEach(function (h) { to.appendChild(h); });
   }
 
+  // Both languages have the same headings, blocks and list items in the same order, so
+  // "third block under the fifth heading, second item" is the same place in either one.
+  function mark(blocks) {
+    var h = 0, n = 0;
+    blocks.forEach(function (b) {
+      if (b.nodeType !== 1) return;
+      if (isHeading(b)) { h++; n = 0; } else n++;
+      if (splittable(b)) Array.prototype.forEach.call(b.children, function (li, i) { li.setAttribute('data-spot', h + '.' + n + '.' + (i + 1)); });
+      else b.setAttribute('data-spot', h + '.' + n);
+    });
+  }
+  function spots() {
+    return Array.prototype.map.call(doc.querySelectorAll('[data-spot]'), function (e) {
+      return { name: e.getAttribute('data-spot'), y: e.getBoundingClientRect().top + window.scrollY };
+    });
+  }
+  function after(list, y) { for (var i = 0; i < list.length; i++) if (list[i].y > y + 1) return list[i].y; return document.documentElement.scrollHeight; }
+  var EYE = 90;                                  // reading line, just under the buttons at the top
+  function placeNow() {
+    var list = spots(), y = window.scrollY + EYE, at = { name: '', y: 0 };
+    list.forEach(function (s) { if (s.y <= y && s.y > at.y) at = s; });
+    return { spot: at.name, part: (y - at.y) / Math.max(1, after(list, at.y) - at.y) };
+  }
+  function goTo(place) {
+    var list = spots(), at = place.spot ? null : { y: 0 }, name = place.spot;
+    while (!at && name) {                        // a block that only one language has: use the one before it
+      at = list.filter(function (s) { return s.name === name; })[0];
+      if (!at) { var p = name.split('.'), last = +p.pop(); name = last > 1 ? p.concat(last - 1).join('.') : p.length > 1 ? p.join('.') : last ? p.concat(0).join('.') : ''; }
+    }
+    if (at) window.scrollTo({ top: at.y + place.part * (after(list, at.y) - at.y) - EYE, behavior: 'instant' });
+    track();
+  }
+  Place.by(function () { var p = placeNow(); return p.spot + '_' + Math.round(p.part * 1000); });
+  function reflow() { var p = window.scrollY > 40 ? placeNow() : null; paginate(); if (p) goTo(p); }
+
   function paginate() {
     if (!flow) return;
     doc.querySelectorAll('.page:not(.fixed)').forEach(function (p) { p.remove(); });
@@ -80,6 +140,7 @@ var Progress = (function () {
     var blocks = Array.prototype.slice.call(tmp.childNodes).filter(function (n) {
       return n.nodeType === 1 || (n.nodeType === 3 && n.textContent.trim());
     });
+    mark(blocks);
     var body = newPage();
     blocks.forEach(function (block) {
       // every topic starts on a fresh page
@@ -183,7 +244,7 @@ var Progress = (function () {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
       var w = doc.clientWidth;
-      if (Math.abs(w - lastWidth) > 30) { lastWidth = w; paginate(); }
+      if (Math.abs(w - lastWidth) > 30) { lastWidth = w; reflow(); }
     }, 150);
   }
   window.addEventListener('resize', onResize);
@@ -199,8 +260,10 @@ var Progress = (function () {
 
   function start() {
     lastWidth = doc.clientWidth;
+    var place = Place.asked();
     paginate();
-    if (location.hash) {
+    if (place) goTo(place);
+    else if (location.hash) {
       var t = document.getElementById(location.hash.slice(1));
       if (t) t.scrollIntoView();
     }
@@ -213,7 +276,7 @@ var Progress = (function () {
       return Promise.all([document.fonts.load(w + ' 16px Guide', 'ሀለሐ'), document.fonts.load(w + ' 16px Guide', 'Aa1')]);
     })).then(go, go);
     setTimeout(go, 2500);   // never wait forever on a slow connection
-    document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', function () { if (started) paginate(); });
+    document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', function () { if (started) reflow(); });
   } else {
     window.addEventListener('load', go);
   }
