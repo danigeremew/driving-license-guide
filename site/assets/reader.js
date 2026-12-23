@@ -34,6 +34,8 @@ var Place = (function () {
   function carry() { if (link) link.href = link.href.split('#')[0] + (window.scrollY > 40 && find ? '#at-' + find() : ''); }
   if (link) ['pointerdown', 'click', 'focus'].forEach(function (e) { link.addEventListener(e, carry); });
   return {
+    // the page is where it should be: let it be seen
+    ready: function () { document.documentElement.classList.remove('placing'); },
     // find() → "spot_thousandths" for the place now on screen
     by: function (fn) { find = fn; },
     // the place asked for in the address, once; the address is then cleaned up
@@ -56,6 +58,7 @@ var Place = (function () {
     Place.by(function () { return '_' + Math.round(window.scrollY / room() * 1000); });
     var home = Place.asked();
     if (home) window.scrollTo({ top: home.part * room(), behavior: 'instant' });
+    Place.ready();
     return;
   }
   var flow = doc.querySelector('.flow');
@@ -267,6 +270,7 @@ var Place = (function () {
       var t = document.getElementById(location.hash.slice(1));
       if (t) t.scrollIntoView();
     }
+    Place.ready();
   }
   // Measure only after the real fonts are in: Ethiopic text is much taller in fallback fonts.
   var started = false;

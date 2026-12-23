@@ -170,7 +170,7 @@ def slugify(text, used):
     used.add(slug); return slug
 
 def split_rows(lines):
-    return [[c.strip() for c in (l[2:] if l.startswith('- ') else l).split(' | ')] for l in lines if l.strip()]
+    return [[c.strip() for c in re.sub(r'\s*\|\s*$', '', l[2:] if l.startswith('- ') else l).split(' | ')] for l in lines if l.strip()]
 
 def read_md(path):
     raw = path.read_text()
@@ -380,6 +380,10 @@ def lesson_minutes(ck, lid, slug):
 # ── Shared pieces ────────────────────────────────────────────────────────────
 PAGES = {l: set() for l in LANGS}
 
+# A page opened at a place (after changing language, or from a topic link) stays unpainted until reader.js
+# has put it there, so the start of the course never flashes by. Shown after 3 s whatever happens.
+PLACING = "if(location.hash){var h=document.documentElement;h.classList.add('placing');setTimeout(function(){h.classList.remove('placing')},3000)}"
+
 def head_html(lang, title, up):
     return f'''<!doctype html>
 <html lang="{lang}" translate="no">
@@ -388,6 +392,7 @@ def head_html(lang, title, up):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
 <title>{esc(title)}</title>
+<style>.placing body{{visibility:hidden}}</style><script>{PLACING}</script>
 <link rel="preload" href="{up}assets/fonts/NotoSansEthiopic-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>'''
@@ -605,6 +610,8 @@ def plan_pages(lang):
 def main():
     if OUT.exists(): shutil.rmtree(OUT)
     shutil.copytree(ROOT / 'static', OUT / 'assets')
+    # fonts never change: keep them in the browser, so the next page does not wait for them again
+    (OUT / '_headers').write_text('/assets/fonts/*\n  ! Cache-Control\n  Cache-Control: public, max-age=2592000\n')
     for lang in LANGS: PAGES[lang] = plan_pages(lang)
     for lang in LANGS:
         build_home(lang)

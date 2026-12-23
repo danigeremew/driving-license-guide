@@ -31,6 +31,7 @@ html:lang(am) { --fs: 10.75pt; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html.placing { background: var(--desk); }
 body { background: var(--desk); color: var(--ink); font: 400 16px/1.6 var(--font); }
 a { color: var(--brand); }
 img { max-width: 100%; }
