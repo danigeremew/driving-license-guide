@@ -140,6 +140,10 @@ body.reader-layout { padding-left: var(--side); }
 .cover .road::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.6mm; margin-top: -.8mm; background: repeating-linear-gradient(90deg, var(--amber) 0 15mm, transparent 15mm 26mm); }
 .cover .band > * { position: relative; }
 .cover .band > .road { position: absolute; }
+.cover .band > .banner { position: absolute; right: 7mm; bottom: 16mm; width: 118mm; line-height: 0; }
+.banner svg { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) { .banner * { animation: none !important; } }
+@media print { .banner * { animation: none !important; } }
 .cover .kicker { color: rgba(255,255,255,.78); font-size: 8.5pt; }
 .cover .bigno { font-size: 58pt; font-weight: 800; line-height: 1; color: var(--amber); margin: 6mm 0 3mm; letter-spacing: -.02em; }
 .cover h1 { font-size: 27pt; line-height: 1.2; font-weight: 800; max-width: 150mm; }
@@ -245,6 +249,8 @@ html:lang(am) .fact span { letter-spacing: .02em; font-size: 8.5pt; }
   .page { font-size: var(--fs); }
   .cover .band { height: 46%; padding: 34px var(--px) 0; }
   .cover .road { height: 26px; }
+  .cover .band > .banner { right: 8px; bottom: 26px; width: min(55%, 300px); }
+  .cover .banner ~ h1 { max-width: 52%; }
   .cover .road::after { height: 3px; margin-top: -1.5px; background: repeating-linear-gradient(90deg, var(--amber) 0 28px, transparent 28px 48px); }
   .cover .bigno { font-size: 46px; margin: 8px 0 4px; }
   .cover h1 { font-size: 23px; }

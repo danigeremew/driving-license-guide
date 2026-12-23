@@ -447,14 +447,14 @@ def reader(lang, up, ck, kicker, title, toc, practice=None):
 <button class="reader-toggle" type="button" aria-label="{t["menu"]}">☰ {t["menu"]}</button>
 <div class="scrim"></div>'''
 
-def cover_sheet(lang, kicker, bigno, title, inside_label, inside, stats, tip):
+def cover_sheet(lang, kicker, bigno, title, inside_label, inside, stats, tip, art=''):
     t = T[lang]
     inside_html = ''.join(f'<li><a href="#{h}" data-target="{h}" class="ins"><span>{inline(lbl)}</span><span class="pg"></span></a></li>'
                           for h, lbl in inside)
     inside_block = f'<h2>{inside_label}</h2><ol class="inside">{inside_html}</ol>' if inside else ''
     return f'''<section class="page cover fixed" id="page-1">
   <div class="band">
-    <p class="kicker">{kicker}</p>
+    {art}<p class="kicker">{kicker}</p>
     <div class="bigno">{bigno}</div>
     <h1>{esc(title)}</h1>
     <div class="road"></div>
@@ -516,7 +516,9 @@ def build_course(lang, ck):
     if nsigns: stats.append(stat(nsigns, t['st_signs']))
     if total: stats.append(stat(total, t['st_q'], 'amber'))
     cover = cover_sheet(lang, f'{t["course"]} {cno}', cno, cname, t['in_course'],
-                        [(h, lbl) for h, _, lbl in toc], stats, t['cover_tip'])
+                        [(h, lbl) for h, _, lbl in toc], stats, t['cover_tip'],
+                        # the course's own picture, drawn by tools/draw_banners.py
+                        f'<div class="banner" aria-hidden="true">{anim_svg(f"banner-{ck}", "")}</div>')
     end = cta('test.html', t['try_q'], t['try_q_line'].format(n=total)) if total else ''
     src = f'<p class="source">{t["source"]}: {esc(" · ".join(sources))}</p>' if DRAFT else ''
     side = reader(lang, up, ck, f'{t["course"]} {cno}', esc(cname), toc,
