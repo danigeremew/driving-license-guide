@@ -405,7 +405,20 @@ def lang_switch(lang, rel, up):
         else:
             target = rel if rel in PAGES[other] else 'index.html'
             out.append(f'<a href="{up}{PREFIX[other]}{target}" hreflang="{other}" lang="{other}">{T[other]["lang_name"]}</a>')
-    return f'<nav class="lang-switch" aria-label="Language">{"".join(out)}</nav>'
+    label = tr(lang, 'በስላይድ አሳይ', 'Present')
+    here = [c for c in COURSES if rel == course_rel(c[0])] or (COURSES if rel == 'index.html' else [])
+    groups = []
+    for ck, cno, cam, cen, _, _ in here:
+        links = ''.join(f'<a class="m-deck" href="{up}{PREFIX[lang]}present/{l[1]}.html"><b>{l[1]}</b> {esc(tr(lang, l[3], l[4]))}</a>'
+                        for l in built_lessons(lang) if l[0] == ck)
+        if links: groups.append((cno, tr(lang, cam, cen), links))
+    if len(groups) > 1:            # home page: one fold per course
+        decks = ''.join(f'<details class="m-course"><summary>{no}. {esc(n)}</summary>{x}</details>' for no, n, x in groups)
+    else:
+        decks = ''.join(x for _, _, x in groups)
+    if decks: decks = f'<div class="m-present"><p>▶ {label}</p>{decks}</div>'
+    return (f'<details class="menu"><summary aria-label="{T[lang]["menu"]}"><span></span></summary><div class="m-panel">{decks}'
+            f'<nav class="lang-switch" aria-label="Language">{"".join(out)}</nav></div></details>')
 
 def depth_up(lang, rel): return '../' * (PREFIX[lang] + rel).count('/')
 
@@ -569,6 +582,31 @@ def redirect(lang, rel, target):
 </html>
 ''')
 
+# ── Slides (16:9) ────────────────────────────────────────────────────────────
+def build_deck(lang, ck, lid, slug, lam, len_):
+    t = T[lang]
+    rel = f'present/{lid}.html'
+    up = depth_up(lang, rel)
+    _, cno, cam, cen, _, _ = course_of(ck)
+    name, cname = tr(lang, lam, len_), tr(lang, cam, cen)
+    _, body = read_md(lesson_file(lang, ck, lid, slug))
+    content, _ = render_blocks(body, {'up': up, 'lang': lang})
+    qs = lesson_questions(lang, ck, lid)
+    other = next(o for o in LANGS if o != lang)
+    words = {'quiz': t['quiz'], 'answer': t['answer'], 'slides': tr(lang, 'ርዕሶች', 'Topics'),
+             'full': tr(lang, 'ሙሉ ማያ', 'Full screen'), 'exit': tr(lang, 'ውጣ', 'Exit')}
+    data = ''.join(f' data-{k}="{esc(v)}"' for k, v in words.items())
+    write(lang, rel, f'''{head_html(lang, f"{lid} {name} · {t['site']}", up)}
+<link rel="stylesheet" href="{up}assets/present.css">
+<body class="present"{data} data-title="{esc(name)}" data-kicker="{esc(f"{t['course']} {cno} · {cname}")}" data-lid="{lid}"
+ data-exit-to="{up}{PREFIX[lang]}{course_rel(ck)}#{anchor(lid)}" data-other="{up}{PREFIX[other]}{rel}" data-other-name="{T[other]['lang_name']}">
+<div id="stage"></div>
+<template id="src">{content}{questions_list(lang, qs) if qs else ''}</template>
+<script src="{up}assets/present.js" defer></script>
+</body>
+</html>
+''')
+
 # ── Home page (course picker) ────────────────────────────────────────────────
 def build_home(lang):
     t = T[lang]
@@ -619,6 +657,8 @@ def main():
         build_home(lang)
         for ck, *_ in COURSES:
             build_course(lang, ck); build_test(lang, ck)
+        for ck, lid, slug, lam, len_, *_ in built_lessons(lang):
+            build_deck(lang, ck, lid, slug, lam, len_)
         for ck, lid, slug, *_ in built_lessons(lang):
             redirect(lang, lesson_rel(ck, lid, slug), f'index.html#{anchor(lid)}')
             if lesson_questions(lang, ck, lid):

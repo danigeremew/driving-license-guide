@@ -285,3 +285,11 @@ var Place = (function () {
     window.addEventListener('load', go);
   }
 })();
+
+/* The menu closes when you click elsewhere or press Escape. */
+(function () {
+  var menu = document.querySelector('.menu');
+  if (!menu) return;
+  document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu.open = false; });
+})();
