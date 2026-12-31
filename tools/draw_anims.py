@@ -603,143 +603,6 @@ def flywheel():
     A.add(f'<path d="M206 100L234 88M172 158L234 143" stroke="{MAIN}" stroke-width="2"/>')
     A.steps(W); A.save()
 
-def petrol_path():
-    A = Anim('petrol-path', 560, 300, 12); T = A.dur; W = [(0, 2), (2, 4), (4, 6), (6, 9), (9, 12)]; MIX = '#f6c766'
-    a, b, c = 'M118 246H198', 'M222 246H286', 'M340 246H362V150H388'
-    A.add(tank(14, 176, 128, 92, FUEL, A.name))
-    for d in (a, b, c): pipe(A, d)
-    # carburettor: narrow in the middle; engine to its right
-    A.add(f'<path d="M386 92H446V186H386Z" fill="{STEEL}" stroke="{DARK}" stroke-width="4"/><path d="M416 180V196Q416 216 440 216H474" fill="none" stroke="{DARK}" stroke-width="36"/><path d="M416 176V196Q416 216 440 216H478" fill="none" stroke="#eef1f3" stroke-width="26"/><path d="M398 88H434V112Q434 124 425 134Q425 150 429 160V190H403V160Q407 150 407 134Q398 124 398 112Z" fill="#dff0fb"/>')
-    A.add(f'<rect x="372" y="44" width="88" height="40" rx="8" fill="#f7efdd" stroke="{DARK}" stroke-width="4"/><path d="M384 50V78M394 50V78M404 50V78M428 50V78M438 50V78M448 50V78" stroke="#c9b27c" stroke-width="4"/><rect x="366" y="36" width="100" height="11" rx="5" fill="{DARK}"/><path d="M398 82H434V94H398Z" fill="#dff0fb"/>')
-    A.add(f'<path d="M462 176H550V288H462Z" fill="{STEEL}" stroke="{DARK}" stroke-width="4"/><path d="M474 194H538V288H474Z" fill="#fff"/><path d="M458 203H478V229H458Z" fill="#eef1f3"/>')
-    fill = lambda t: ramp(t, 9, 9.6) * (1 - ramp(t, T - .5, T - .1))
-    A.move('<path d="M474 194H538V288H474Z"/>', lambda t: {'fill': blend('#ffffff', '#fbe3ae', fill(t))}, {'fill': '#fbe3ae'}, [0, 9, 9.6, T - .5, T - .1])
-    piston_in(A, 474, 538, 232, 250, 286, 1.5)
-    A.add(f'<path d="M456 288H556" stroke="{DARK}" stroke-width="5"/>')
-    # air from above, and the mixture going down to the engine
-    for x in (330, 502): A.add(f'<path d="M{x} 62H{x + (24 if x < 416 else -24)}" stroke="#5aaee0" stroke-width="6" stroke-linecap="round"/><path d="M{x + (22 if x < 416 else -22)} 52L{x + (36 if x < 416 else -36)} 62L{x + (22 if x < 416 else -22)} 72Z" fill="#5aaee0"/>')
-    for dx in (-9, 9): A.move(f'<path d="M{416 + dx} 66V118L{416 + dx * .5} 138" fill="none" stroke="#5aaee0" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 13.900"/>', lambda t: {'stroke-dashoffset': f(-14 * 24 * t / T)}, {'stroke-dashoffset': '0'}, [0, T])
-    feed(A, a, .6, 2, FUEL); feed(A, b, 2.6, 4, FUEL); A.add('<path d="M384 143H407V157H384Z" fill="#7b858e"/><path d="M382 145H407V155H382Z" fill="#eef1f3"/>'); feed(A, 'M340 246H362V150H407', 4.8, 6.4, FUEL, 10)
-    for q, off in enumerate((-6, 0, 6)):
-        A.move(f'<path d="M408 150L{416 + off} 158V196Q{416 + off} {216 - off} 440 {216 - off}H500" fill="none" stroke="{("#e09a00", "#5aaee0", "#e09a00")[q]}" stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 17.900"/>', lambda t, q=q: {'stroke-dashoffset': f(-18 * 20 * t / T - q * 6), 'opacity': f(ramp(t, 6.4 + q * .1, 7) * (1 - ramp(t, T - .5, T - .1)))}, {'stroke-dashoffset': f(-q * 6), 'opacity': '1'}, [0, 6.4, 6.6, 7, T - .5, T - .1])
-    rotor(A, 210, 246, 27, '#dfe3e6', 10)
-    # filter: dirt stays on the first side of the paper
-    A.add(f'<rect x="284" y="220" width="58" height="52" rx="12" fill="#fdf4dd" stroke="{DARK}" stroke-width="5"/><path d="M306 226L312 233L306 240L312 247L306 254L312 261L306 267M318 226L324 233L318 240L324 247L318 254L324 261L318 267" fill="none" stroke="#b39b62" stroke-width="3"/>')
-    for i, (x, y) in enumerate(((297, 234), (301, 247), (296, 258), (302, 263))): A.move(f'<circle cx="{x}" cy="{y}" r="3.500" fill="#5b4630"/>', lambda t, i=i: {'transform': at(-16 * (1 - ramp(t, 4 + i * .5, 4.6 + i * .5)), (246 - y) * (1 - ramp(t, 4 + i * .5, 4.6 + i * .5))) , 'opacity': f(ramp(t, 4 + i * .5, 4.3 + i * .5) * (1 - ramp(t, T - .5, T - .1)))}, {'opacity': '1'}, [0, 4 + i * .5, 4.3 + i * .5, 4.6 + i * .5, T - .5, T - .1])
-    for n, x, y in ((1, 66, 156), (2, 210, 200), (3, 313, 198), (4, 480, 134), (5, 506, 160)): num(A, n, x, y, *W[n - 1])
-    A.steps(W); A.save()
-
-def diesel_path():
-    A = Anim('diesel-path', 560, 300, 12); T, P = A.dur, 1.5; W = [(0, 2), (2, 4), (4, 6.5), (6.5, 9), (9, 12)]
-    a, b, c, d = 'M112 250H168', 'M182 236V112H236', 'M352 112H398V206', 'M436 206V34H508V54'
-    A.add(tank(14, 180, 118, 88, FUEL, A.name)); pipe(A, a); pipe(A, b); pipe(A, c); pipe(A, d, 7, DARK)
-    # injection pump: a plunger squeezes the diesel
-    A.add(f'<path d="M380 204H454V284H380Z" fill="{STEEL}" stroke="{DARK}" stroke-width="5"/><rect x="396" y="214" width="42" height="34" fill="#eef1f3"/>')
-    squeeze = lambda t: (.5 + .5 * math.cos(2 * math.pi * t / P)) ** 2
-    ts = [P * i / 12 for i in range(97)]; ready = lambda t: ramp(t, 6.5, 7) * (1 - ramp(t, T - .5, T - .1))
-    A.move('<rect x="396" y="214" width="42" height="34"/>', lambda t: {'fill': blend('#eef1f3', blend(FUEL, HIGH, squeeze(t)), ready(t))}, {'fill': HIGH}, [x for x in ts if x >= 6])
-    A.move(f'<rect x="397" y="0" width="40" height="13" fill="{DARK}"/><rect x="412" y="12" width="10" height="26" fill="{DARK}"/>', lambda t: {'transform': at(0, 243 - 15 * squeeze(t))}, {'transform': at(0, 230)}, ts)
-    A.add(f'<circle cx="417" cy="272" r="7" fill="#fff" stroke="{DARK}" stroke-width="4"/>')
-    # filters
-    A.add(f'<rect x="230" y="100" width="128" height="24" rx="5" fill="#7b858e" stroke="{DARK}" stroke-width="4"/>')
-    for i, x in enumerate((240, 302)):
-        A.add(f'<path d="M{x} 124H{x + 46}V196Q{x + 46} 208 {x + 34} 208H{x + 12}Q{x} 208 {x} 196Z" fill="#fdf4dd" stroke="{DARK}" stroke-width="4"/>')
-        A.move(f'<path d="M{x + 2} 126H{x + 44}V196Q{x + 44} 206 {x + 34} 206H{x + 12}Q{x + 2} 206 {x + 2} 196Z" fill="{FUEL}"/>', lambda t, i=i: {'opacity': f(.55 * ramp(t, 4 + i * .8, 4.8 + i * .8) * (1 - ramp(t, T - .5, T - .1)))}, {'opacity': '.55'}, [0, 4 + i * .8, 4.4 + i * .8, 4.8 + i * .8, T - .5, T - .1])
-        A.add(''.join(f'<path d="M{x + 10 + k * 9} 134V194" stroke="#a88c4c" stroke-width="3.500"/>' for k in range(4)))
-        A.add(''.join(f'<circle cx="{x + 14 + k * 9}" cy="{199 - k % 2 * 4}" r="{3 if i == 0 else 1.8}" fill="#5b4630"/>' for k in range(3)))
-    # cylinder with the nozzle
-    A.add(f'<path d="M462 92H554V250H462Z" fill="{STEEL}" stroke="{DARK}" stroke-width="4"/><path d="M474 108H542V250H474Z" fill="#dff0fb"/><path d="M456 250H560" stroke="{DARK}" stroke-width="5"/>')
-    burn = lambda t: ramp(t % P, .15, .35) * (1 - ramp(t % P, .5, 1)) * (t >= 9) * (1 - ramp(t, T - .5, T - .1))
-    A.move('<path d="M474 108H542V250H474Z"/>', lambda t: {'fill': blend('#dff0fb', '#ff9a4a', burn(t))}, {'fill': '#dff0fb'}, [0, 9] + [9 + P * k + q for k in (0, 1) for q in (.15, .25, .35, .5, .75, 1)])
-    A.add(f'<path d="M500 50H516V92H512V104L510 112H506L504 104V92H500Z" fill="#5d666e" stroke="#fff" stroke-width="1.500"/>')
-    piston_in(A, 474, 542, 132, 178, 248, P, bowl=True)
-    feed(A, a, .6, 2, FUEL, n=14); feed(A, b, 2.6, 4, FUEL, n=14); feed(A, c, 5.4, 6.6, FUEL, n=14); feed(A, d, 7.4, 9, HIGH, 7, n=26, gap=14, r=3.5)
-    for q in range(9):
-        g = math.radians(-60 + q * 15); far = (21, 36, 28)[q % 3]
-        def mist(t, g=g, far=far):
-            u = (t + .2) % P; k = max(0, min(1, u / .5)); r = 4 + far * k
-            return {'transform': at(508 + r * math.sin(g), 112 + r * math.cos(g) * .8), 'opacity': f((1 - ramp(u, .3, .55)) * ramp(u, 0, .04) * (t >= 8.9) * (1 - ramp(t, T - .3, T - .21)))}
-        A.move('<circle r="2.800" fill="#b86a00"/>', mist, {'transform': at(508 + far * .8 * math.sin(g), 112 + far * .65 * math.cos(g)), 'opacity': '1'}, [0, 8.9] + [9 + P * k - .2 + z for k in (0, 1) for z in (.001, .05, .15, .25, .35, .45, .55) ] + [T - .21])
-    rotor(A, 182, 250, 25, '#dfe3e6', 8)
-    for n, x, y in ((1, 60, 160), (2, 216, 262), (3, 294, 80), (4, 358, 246), (5, 536, 66)): num(A, n, x, y, *W[n - 1])
-    A.steps(W); A.save()
-
-def water_cooling():
-    A = Anim('water-cooling', 560, 320, 15); T = A.dur; W = [(0, 3), (3, 5), (5, 8), (8, 11.5), (11.5, 15)]; COLD, HOT = '#5fb4e6', '#ee6a4d'
-    out = lambda t: 1 - ramp(t, T - .7, T - .1); heat = lambda t: ramp(t, .4, 3.2) * out(t); opened = lambda t: ramp(t, 3.2, 4) * out(t)
-    up, low = 'M318 76H150', 'M150 274H262'
-    pipe(A, up, 18, DARK); pipe(A, low, 18, DARK)
-    A.add(f'<path d="{up}M150 274H320" fill="none" stroke="{COLD}" stroke-width="18"/>')
-    # radiator
-    A.add(f'<rect x="76" y="44" width="26" height="14" rx="4" fill="{DARK}"/><rect x="30" y="58" width="122" height="236" rx="9" fill="{STEEL}" stroke="{DARK}" stroke-width="5"/><rect x="38" y="64" width="106" height="24" rx="4" fill="{COLD}"/><rect x="38" y="262" width="106" height="24" rx="4" fill="{COLD}"/>')
-    A.add(f'<rect x="38" y="88" width="106" height="174" fill="#dfe5e9"/>' + ''.join(f'<path d="M{54 + i * 18.5:.1f} 88V262" stroke="{COLD}" stroke-width="9"/>' for i in range(5)))
-    hot = ''.join(f'<path d="M{54 + i * 18.5:.1f} {88 + j * 29}v29.500" stroke="{blend(HOT, COLD, j / 5)}" stroke-width="9"/>' for i in range(5) for j in range(6)) + f'<rect x="38" y="64" width="106" height="24" rx="4" fill="{HOT}"/>'
-    A.move(hot, lambda t: {'opacity': f(ramp(t, 6.4, 8) * out(t))}, {'opacity': '1'}, [0, 6.4, 6.8, 7.2, 7.6, 8, T - .7, T - .4, T - .1])
-    A.add(''.join(f'<path d="M38 {y}H144" stroke="#8b949c" stroke-width="2"/>' for y in range(98, 262, 12)))
-    # engine: water around the cylinders
-    A.add(f'<rect x="318" y="56" width="196" height="238" rx="10" fill="{STEEL}" stroke="{DARK}" stroke-width="5"/>')
-    A.move('<path d="M324 64H508V286H324Z"/>', lambda t: {'fill': blend(COLD, HOT, heat(t) * (1 - .25 * ramp(t, 12, 13.5)))}, {'fill': HOT}, [0, .4, 1.1, 1.8, 2.5, 3.2, 12, 13.5, T - .7, T - .4, T - .1])
-    for i, x in enumerate((350, 428)):
-        A.add(f'<rect x="{x - 6}" y="98" width="66" height="152" fill="{STEEL}" stroke="{DARK}" stroke-width="2.500"/><rect x="{x + 1}" y="106" width="52" height="144" fill="#fff"/>')
-        A.move(f'<rect x="{x + 1}" y="106" width="52" height="60" fill="#ff9a4a"/>', lambda t, i=i: {'opacity': f(max(0, math.cos(math.pi * (t + i * .75) / .75)) ** 2 * .9)}, {'opacity': '.5' if i else '0'}, [.75 * k / 6 for k in range(121)])
-        piston_in(A, x + 1, x + 53, 122, 160, 250, 1.5, i * .75, still=.7 - i * .4)
-    A.add(f'<path d="M340 250H494V258H340Z" fill="{STEEL}" stroke="{DARK}" stroke-width="2.500"/>')
-    # hot water in the upper hose; cool water in the lower one
-    A.move(f'<path d="{up}" pathLength="100" stroke-dasharray="100 110" fill="none" stroke="{HOT}" stroke-width="18"/>', lambda t: {'stroke-dashoffset': f(101 * (1 - max(0, min(1, (t - 4) / 2.4)))), 'opacity': f(out(t))}, {'stroke-dashoffset': '0', 'opacity': '1'}, [0, 4, 6.4, T - .7, T - .4, T - .1])
-    turn = lambda t: max(0, t - 3.6) / (T - 3.6)
-    for d in ('M320 76H140', 'M144 274H262', 'M54 92V262M91 92V262M128 92V262', 'M308 274H500V80H336', 'M416 262V84'):
-        A.move(f'<path d="{d}" fill="none" stroke="#fff" stroke-width="5.500" stroke-linecap="round" stroke-dasharray=".1 21.900"/>', lambda t: {'stroke-dashoffset': f(-22 * 20 * turn(t)), 'opacity': f(.25 + .65 * opened(t))}, {'stroke-dashoffset': '0', 'opacity': '.9'}, [0, 3.2, 3.6, 4, T - .7, T - .1])
-    # thermostat: a flap that heat opens
-    A.add(f'<rect x="290" y="56" width="44" height="40" rx="7" fill="#fff" stroke="{DARK}" stroke-width="5"/>')
-    A.move('<rect x="293" y="67" width="38" height="18"/>', lambda t: {'fill': blend('#ffffff', HOT, opened(t))}, {'fill': HOT}, [0, 3.2, 3.6, 4, T - .7, T - .4, T - .1])
-    A.move(f'<rect x="-3.500" y="-14" width="7" height="28" rx="3" fill="{MAIN}"/><circle r="4" fill="#fff" stroke="{MAIN}" stroke-width="2.500"/>', lambda t: {'transform': at(312, 76, .01 + 82 * opened(t))}, {'transform': at(312, 76, 82)}, [0, 3.2, 3.4, 3.6, 3.8, 4, T - .7, T - .5, T - .3, T - .1])
-    # fan, seen from the side, pulls air through the radiator
-    A.add(f'<path d="M214 172H318" stroke="{DARK}" stroke-width="8"/>')
-    for ph in (0, 90): A.move(f'<path d="M-6 -6Q-15 -40 -4 -66Q8 -44 6 0Q15 40 4 66Q-8 44 -6 -6Z" fill="{["#5d666e", "#7b858e"][ph > 0]}"/>', lambda t, ph=ph: {'transform': f'translate(212px,172px) scale(1,{f(math.cos(math.radians(ph) + 2 * math.pi * t / 1.5) or .01)})'}, {'transform': f'translate(212px,172px) scale(1,{f([1, .45][ph > 0])})'}, [1.5 * k / 12 for k in range(121)])
-    A.add(f'<rect x="202" y="160" width="20" height="24" rx="6" fill="{DARK}"/>')
-    for y in (130, 172, 214): A.move(f'<path d="M8 {y}H15" stroke="#7cc4ee" stroke-width="6" stroke-linecap="round"/><path d="M13 {y - 9}L27 {y}L13 {y + 9}Z" fill="#7cc4ee"/>', lambda t, y=y: {'transform': at(-4 + 9 * (t / 1.5 % 1), 0), 'opacity': f(math.sin(math.pi * (t / 1.5 % 1)))}, {'opacity': '1'}, [1.5 * k + q for k in range(10) for q in (0.001, .375, .75, 1.125, 1.499)])
-    rotor(A, 284, 274, 26, '#cfe8f8', 10)
-    # thermometer
-    A.add(f'<path d="M530 100a8 8 0 0 1 16 0V196a15 15 0 1 1 -16 0Z" fill="#fff" stroke="{DARK}" stroke-width="4"/><circle cx="538" cy="209" r="9" fill="{HOT}"/>')
-    A.move(f'<rect x="534.500" y="-94" width="7" height="100" fill="{HOT}"/>', lambda t: {'transform': f'translate(0px,204px) scale(1,{f(.15 + .8 * heat(t) - .2 * ramp(t, 8, 12) * out(t))})'}, {'transform': 'translate(0px,204px) scale(1,.75)'}, [0, .4, 1.1, 1.8, 2.5, 3.2, 8, 10, 12, T - .7, T - .4, T - .1])
-    for n, x, y in ((1, 538, 262), (2, 312, 32), (3, 234, 50), (4, 91, 176), (5, 284, 228)): num(A, n, x, y, *W[n - 1])
-    A.steps(W); A.save()
-
-def oil_path():
-    A = Anim('oil-path', 330, 380, 12.5); T, P = A.dur, 1.25; W = [(0, 2), (2, 4.5), (4.5, 6.5), (6.5, 9.5), (9.5, 12.5)]; CX, CY, R, L = 186, 254, 27, 88
-    ang = lambda t: 1 + 360 * t / P; S = .3; ts = [P * i / 16 for i in range(161)]
-    pin = lambda t: CY - (R * math.cos(math.radians(ang(t))) + math.sqrt(L * L - (R * math.sin(math.radians(ang(t)))) ** 2))
-    out = lambda t: 1 - ramp(t, T - .5, T - .1)
-    # block, head and pan, cut open
-    A.add(f'<path d="M108 20Q108 8 120 8H252Q264 8 264 20V74H108Z" fill="#eef1f3" stroke="{DARK}" stroke-width="5"/><path d="M92 74H280V298H92Z" fill="{STEEL}" stroke="{DARK}" stroke-width="5"/><path d="M140 80H232V196H262V298H112V196H140Z" fill="#fff"/><path d="M246 70H260V200H246Z" fill="#fff"/>')
-    A.add(f'<path d="M96 298H276L262 362Q260 370 250 370H122Q112 370 110 362Z" fill="#fff" stroke="{DARK}" stroke-width="5"/><path d="M103 322q20 -6 41 0t41 0 41 0 42 0L259 361Q258 367 250 367H122Q114 367 113 361Z" fill="{OIL}"/>')
-    suck, rise, gal, top, mid = 'M186 346H46V322', 'M46 290V252', 'M46 192V160H116', 'M116 162V42H172', 'M116 158V254H160'
-    pipe(A, suck, 9); pipe(A, rise, 9); pipe(A, gal, 9); pipe(A, top, 9); pipe(A, mid, 9)
-    A.add(f'<path d="M168 340H204L212 360H160Z" fill="#fff" stroke="{DARK}" stroke-width="4"/><path d="M168 350H204M176 342V359M186 342V359M196 342V359" stroke="{DARK}" stroke-width="2"/>')
-    feed(A, suck, 2.2, 3.6, OIL, 9, n=20, gap=16, r=4, dot='#ffe9a8'); feed(A, rise, 3.9, 4.6, OIL, 9, n=20, gap=16, r=4, dot='#ffe9a8'); feed(A, gal, 5.8, 6.6, OIL, 9, n=20, gap=16, r=4, dot='#ffe9a8')
-    feed(A, mid, 6.8, 8.2, OIL, 9, n=20, gap=16, r=4, dot='#ffe9a8'); feed(A, top, 6.8, 8.2, OIL, 9, n=20, gap=16, r=4, dot='#ffe9a8')
-    rotor(A, 46, 306, 21, '#f3e2b3', 14)
-    A.add(f'<rect x="24" y="192" width="44" height="60" rx="8" fill="#fdf4dd" stroke="{DARK}" stroke-width="5"/>')
-    A.move(f'<rect x="27" y="195" width="38" height="54" rx="5" fill="{OIL}"/>', lambda t: {'opacity': f(.6 * ramp(t, 4.6, 5.6) * out(t))}, {'opacity': '.6'}, [0, 4.6, 5.1, 5.6, T - .5, T - .3, T - .1])
-    A.add('<path d="M33 201V243M42 201V243M50 201V243M59 201V243" stroke="#8a6a1c" stroke-width="3.500"/>')
-    # moving parts; a gold ring shows when oil reaches them
-    reach = lambda t: ramp(t, 8, 8.6) * out(t); rt = [0, 8, 8.3, 8.6, T - .5, T - .3, T - .1]
-    A.move(f'<path d="M-12 0 -8 -{R}A8 8 0 0 1 8 -{R}L12 0 19 15A25 25 0 0 1 -19 15Z" fill="#5d666e"/>', lambda t: {'transform': at(CX, CY, ang(t))}, {'transform': at(CX, CY, ang(S))}, [0, T])
-    A.add(f'<circle cx="{CX}" cy="{CY}" r="11" fill="#fff" stroke="{DARK}" stroke-width="4"/>'); A.move(f'<circle cx="{CX}" cy="{CY}" r="11" fill="#ffe9a8" stroke="{OIL}" stroke-width="6"/>', lambda t: {'opacity': f(reach(t))}, {'opacity': '1'}, rt)
-    rod = lambda t: math.degrees(math.asin(R * math.sin(math.radians(ang(t))) / L)) + .001
-    A.move(f'<path d="M-5 0 -7 {L}H7L5 0Z" fill="#8b949c"/><circle cy="{L}" r="9" fill="#8b949c"/><circle cy="{L}" r="4" fill="#fff"/>', lambda t: {'transform': at(CX, pin(t), -rod(t))}, {'transform': at(CX, pin(S), -rod(S))}, ts)
-    A.move(f'<path d="M-45 -24H45V18H19V9H-19V18H-45Z" fill="#7b858e"/><path d="M-45 -16H45M-45 -8H45" stroke="#e4e8eb" stroke-width="3"/><circle r="5.500" fill="#fff" stroke="{DARK}" stroke-width="3"/>', lambda t: {'transform': at(CX, pin(t))}, {'transform': at(CX, pin(S))}, ts)
-    A.move('<path d="M-13 0A13 13 0 0 0 13 0Q12 -14 0 -25Q-12 -14 -13 0Z" fill="#5d666e"/>', lambda t: {'transform': at(CX, 42, 30 + 180 * t / P)}, {'transform': at(CX, 42, 130)}, [0, T])
-    A.add(f'<circle cx="{CX}" cy="42" r="7" fill="#fff" stroke="{DARK}" stroke-width="3"/>'); A.move(f'<circle cx="{CX}" cy="42" r="7.500" fill="#ffe9a8" stroke="{OIL}" stroke-width="5"/>', lambda t: {'opacity': f(reach(t))}, {'opacity': '1'}, rt)
-    # used oil falls back into the pan
-    for i, (x, y0, y1) in enumerate(((253, 84, 318), (253, 84, 318), (253, 84, 318), (150, 268, 320), (222, 268, 320), (172, 284, 320), (206, 284, 320))):
-        d = 1.5 if i < 3 else 1; s0 = 8.7 + (i * .5 if i < 3 else i * .23 % 1)
-        def drop(t, x=x, y0=y0, y1=y1, d=d, s0=s0):
-            k = max(0, t - s0) / d % 1; return {'transform': at(x, y0 + (y1 - y0) * k * (.4 + .6 * k)), 'opacity': f((t >= s0) * min(1, k * 8) * (1 - ramp(k, .93, 1)) * out(t))}
-        A.move(f'<path d="M0 -8Q6 0 6 3A6 6 0 0 1 -6 3Q-6 0 0 -8Z" fill="{OIL}"/>', drop, {'transform': at(x, y0 + (y1 - y0) * (.2 + i * .13 % .7)), 'opacity': '1'}, [0, s0] + [s0 + d * (c + z) for c in range(4) for z in (.001, .12, .35, .6, .8, .93, .999) if s0 + d * (c + z) < T])
-    for n, x, y in ((1, 296, 346), (2, 83, 313), (3, 18, 174), (4, 92, 118), (5, 296, 246)): num(A, n, x, y, *W[n - 1])
-    A.steps(W); A.save()
-
 # ── Car systems (course 5) ───────────────────────────────────────────────────
 VOLT, STAR = '#ffcf1a', '<path d="M0 -15 4 -5 15 -4 7 4 10 15 0 9 -10 15 -7 4 -15 -4 -4 -5Z" fill="#ffd60a" stroke="#e2574c" stroke-width="2"/>'
 def stripes(A, d, w, still_gap, n, times, col='#fff', op='.55', line=2.5, way=-1):
@@ -786,65 +649,6 @@ def ignition():
     A.add(f'<circle cx="168" cy="112" r="28" fill="#dfe3e6" stroke="{DARK}" stroke-width="5"/>')
     A.move(f'<rect x="-15" y="-4" width="30" height="8" rx="3" fill="{DARK}"/><path d="M-9 -4V4M9 -4V4" stroke="{AMBER}" stroke-width="3"/>', lambda t: {'transform': at(168, 112, 90.001 - 90 * (ramp(t, 2.1, 2.6) - ramp(t, T - .5, T - .1)))}, {'transform': at(168, 112, .001)}, [0, 2.1, 2.2, 2.35, 2.5, 2.6, T - .5, T - .3, T - .1])
     for n, x, y in ((1, 75, 176), (2, 168, 62), (3, 273, 32), (4, 384, 218), (5, 520, 78)): num(A, n, x, y, *W[n - 1])
-    A.steps(W); A.save()
-
-def power_path():
-    A = Anim('power-path', 620, 250, 12.5); T = A.dur; W = [(2.5 * i, 2.5 * (i + 1)) for i in range(5)]; Y = 125; GO = '#49b96f'
-    G = lambda t0: [(0, 0), (t0, 0), (T, 1)]
-    A.add(f'<path d="M22 {Y}Q22 36 74 34H560Q604 34 606 {Y}Q604 216 560 216H74Q22 214 22 {Y}Z" fill="#eceef7" stroke="#c4c8e2" stroke-width="4"/><path d="M46 88H590M46 162H590" stroke="#c4c8e2" stroke-width="9"/>')
-    for y in (30, 220): tyre(A, 106, y, 74, 30, 'x', 40, G(10))
-    for y in (30, 220): tyre(A, 498, y, 74, 34, 'x', 40, G(10))
-    # axle shafts, then the parts in front of them
-    for y0, y1 in ((47, 100), (150, 203)):
-        A.add(f'<rect x="491" y="{y0}" width="14" height="{y1 - y0}" fill="#7b858e" stroke="{DARK}" stroke-width="2.500"/>'); stripes(A, f'M492.500 {(y0 + y1) / 2}H503.500', y1 - y0 - 3, 8, 40, G(9.6))
-    rod_h(A, 316, 462, Y, 16, 60, G(6.6)); rod_h(A, 156, 206, Y, 14, 60, G(1.4))
-    A.add(f'<rect x="52" y="82" width="92" height="86" rx="8" fill="{STEEL}" stroke="{DARK}" stroke-width="5"/>' + ''.join(f'<circle cx="{74 + 24 * i}" cy="{Y}" r="9" fill="#fff" stroke="{DARK}" stroke-width="3"/>' for i in range(3)))
-    for i in range(3): A.move(f'<circle cx="{74 + 24 * i}" cy="{Y}" r="7.500" fill="#ff8a2a"/>', lambda t, i=i: {'opacity': f(max(0, math.cos(2 * math.pi * (t / 1.25 - i / 3))) ** 3)}, {'opacity': '1' if i == 1 else '0'}, [1.25 * k / 8 for k in range(81)])
-    A.add(f'<rect x="146" y="78" width="11" height="94" rx="3" fill="{DARK}"/><rect x="161" y="86" width="9" height="78" rx="3" fill="{MAIN}"/><rect x="174" y="82" width="11" height="86" rx="3" fill="{DARK}"/>')
-    A.add(f'<path d="M206 88H286L314 106V144L286 162H206Z" fill="{STEEL}" stroke="{DARK}" stroke-width="5"/>')
-    for x, y, r, n, sg in ((234, 113, 17, 8, 1), (234, 142, 11, 12, -1), (270, 110, 12, 12, 1), (270, 139, 16, 8, -1)):
-        A.move(''.join(f'<rect x="-3" y="{-r - 3}" width="6" height="7" transform="rotate({k * 45})"/>' for k in range(8)) + f'<circle r="{r}" /><circle r="4" fill="#fff"/>', lambda t, n=n, sg=sg: {'transform': f'rotate({f(.01 + sg * 45 * n * 2 * max(0, t - 3) / (T - 3))}deg)'}, {'transform': 'rotate(0)'}, [0, 3, T]); A.body[-1] = f'<g fill="{MAIN}" transform="translate({x} {y})">{A.body[-1]}</g>'
-    for x in (330, 448): A.add(f'<path d="M{x - 9} {Y - 13}H{x + 9}V{Y + 13}H{x - 9}Z" fill="{DARK}"/><path d="M{x - 5} {Y - 8}L{x + 5} {Y + 8}M{x + 5} {Y - 8}L{x - 5} {Y + 8}" stroke="#fff" stroke-width="3"/>')
-    A.add(f'<circle cx="498" cy="{Y}" r="34" fill="{STEEL}" stroke="{DARK}" stroke-width="5"/>')
-    A.move(''.join(f'<path d="M0 -24V-18" stroke="#fff" stroke-width="4" transform="rotate({k * 30})"/>' for k in range(12)), lambda t: {'transform': at(498, Y, .01 + 720 * max(0, t - 8) / (T - 8))}, {'transform': at(498, Y, .01)}, [0, 8, T]); A.add(f'<circle cx="498" cy="{Y}" r="14" fill="{MAIN}"/>')
-    # power, part by part
-    P = [('M120 125H196', .5, 2.5), ('M196 125H316', 2.8, 5), ('M316 125H466', 5.3, 7.5), ('M466 125H498', 7.8, 8.6), ('M498 125V52', 9.2, 10.4), ('M498 125V198', 9.2, 10.4)]
-    for d, a, b in P: feed(A, d, a, b, GO, 7, n=30, gap=14, r=4)
-    for y, u in ((52, -1), (198, 1)): show(A, f'<path d="M488 {y}H508L498 {y + 14 * u}Z" fill="{GO}" stroke="#fff" stroke-width="1.500"/>', 10.3, T - .1, '1')
-    for n, x, y in ((1, 166, 60), (2, 256, 66), (3, 390, 98), (4, 548, 96), (5, 468, 66)): num(A, n, x, y, *W[n - 1])
-    A.steps(W); A.save()
-
-def clutch():
-    A = Anim('clutch', 520, 330, 10); T = A.dur; Y = 150; W = [(0, 5), (5, 10)]; GO = '#1f9d55'
-    pr = lambda t: ramp(t, .3, 1) - ramp(t, 4.7, 5.5); pt = [0, .3, .45, .65, .85, 1, 4.7, 4.9, 5.1, 5.3, 5.5]
-    run = [(0, 0), (.6, .11), (5.2, .11), (T, 1)]; always = [(0, 0), (T, 1)]
-    A.add(f'<rect x="16" y="84" width="122" height="132" rx="8" fill="{STEEL}" stroke="{DARK}" stroke-width="5"/>')
-    for i in range(3):
-        A.add(f'<rect x="{30 + 34 * i}" y="96" width="26" height="60" fill="#fff"/>'); A.move(f'<rect x="{30 + 34 * i}" y="96" width="26" height="14" fill="#7b858e"/>', lambda t, i=i: {'transform': at(0, 20 + 16 * math.cos(2 * math.pi * (t + i / 3)))}, {'transform': at(0, 20 + 14 * (i - 1))}, [k / 8 for k in range(81)])
-    rod_h(A, 30, 160, 180, 14, 50, always); A.add(f'<rect x="138" y="{Y - 12}" width="16" height="24" fill="#7b858e"/>')
-    # gearbox and its shaft
-    rod_h(A, 176, 344, Y, 16, 28, run)
-    A.add(f'<rect x="344" y="84" width="138" height="132" rx="8" fill="{STEEL}" stroke="{DARK}" stroke-width="5"/>')
-    for x, y, r, n, sg in ((382, 134, 24, 10, 1), (382, 184, 16, 16, -1), (438, 130, 16, 16, 1), (438, 176, 24, 10, -1)):
-        A.move(''.join(f'<rect x="-4" y="{-r - 4}" width="8" height="9" transform="rotate({k * 45})"/>' for k in range(8)) + f'<circle r="{r}"/><circle r="5" fill="#fff"/><circle cx="0" cy="{-r * .6:.1f}" r="3" fill="#fff"/>', lambda t, n=n, sg=sg: {'transform': f'rotate({f(.01 + sg * 45 * n * next(v0 + (v1 - v0) * (t - a) / (b - a) for (a, v0), (b, v1) in zip(run, run[1:]) if t <= b))}deg)'}, {'transform': 'rotate(0)'}, [t for t, _ in run]); A.body[-1] = f'<g fill="{MAIN}" transform="translate({x} {y})">{A.body[-1]}</g>'
-    # flywheel, clutch disc, pressure plate
-    A.add(f'<rect x="154" y="62" width="24" height="176" rx="4" fill="{DARK}"/>'); stripes(A, 'M166 66V234', 20, 14, 40, always, '#fff', '.4', 3)
-    A.move(f'<rect x="178" y="80" width="5" height="140" fill="#e08a3c"/><rect x="183" y="80" width="8" height="140" fill="{MAIN}"/><rect x="191" y="80" width="5" height="140" fill="#e08a3c"/><rect x="180" y="134" width="24" height="32" rx="4" fill="{MAIN}"/>', lambda t: {'transform': at(9 * pr(t), 0)}, {'transform': at(0, 0)}, pt)
-    A.move(f'<path d="M196 72H212V128H222V172H212V228H196Z" fill="#7b858e" stroke="{DARK}" stroke-width="3"/>', lambda t: {'transform': at(20 * pr(t), 0)}, {'transform': at(0, 0)}, pt)
-    A.add(f'<path d="M178 60H244V104M178 240H244V196" fill="none" stroke="{DARK}" stroke-width="6"/>')
-    # pedal, rod and fork
-    A.move(f'<path d="M0 -62V40" stroke="{DARK}" stroke-width="9" stroke-linecap="round"/><path d="M-10 -62H6" stroke="{DARK}" stroke-width="9" stroke-linecap="round"/>', lambda t: {'transform': at(234, 238, .01 + 18 * pr(t))}, {'transform': at(234, 238, .01)}, pt)
-    A.add(f'<circle cx="234" cy="238" r="7" fill="#fff" stroke="{DARK}" stroke-width="4"/>')
-    A.move(f'<path d="M234 278H396" stroke="#7b858e" stroke-width="8" stroke-linecap="round"/><circle cx="234" cy="278" r="5" fill="#fff" stroke="{DARK}" stroke-width="3"/>', lambda t: {'transform': at(-12.4 * pr(t), 0)}, {'transform': at(0, 0)}, pt)
-    foot = f'<path d="M0 0V66" stroke="{DARK}" stroke-width="9"/><circle cy="40" r="5" fill="#fff" stroke="{DARK}" stroke-width="3"/><rect x="-8" y="60" width="15" height="28" rx="4" fill="{DARK}"/>'
-    A.move(foot, lambda t: {'transform': at(396, 238, .01 + 18 * pr(t))}, {'transform': at(396, 238, .01)}, pt); A.add(f'<circle cx="396" cy="238" r="7" fill="#fff" stroke="{DARK}" stroke-width="4"/>')
-    A.move('<path d="M8 -22Q12 -30 24 -26L66 -2Q76 6 98 4L104 26H30Q12 22 8 -22Z" fill="#8a5a3c"/><path d="M4 -24L12 -26L34 20L104 26V32H28Q14 28 4 -24Z" fill="#33251c"/>', lambda t: {'transform': at(418 - 48 * pr(t), 300 + 2 * pr(t))}, {'transform': at(418, 300)}, pt)
-    # does the power get through?
-    dash = lambda x: f'<path d="M50 28H{x}" fill="none" stroke="{GO}" stroke-width="8" stroke-dasharray="16 9"/>'
-    for x, a, b, st in ((172, 1, 5, '0'), (424, 5.3, T, '1')):
-        A.add('<g>'); A.move(dash(x), lambda t, a=a, b=b: {'stroke-dashoffset': f(-25 * 16 * t / T), 'opacity': f(on(t, a, b, T, .25))}, {'stroke-dashoffset': '0', 'opacity': st}, [0, a, a + .25, b - .25, b]); A.add('</g>')
-    A.move(f'<path d="M422 12L452 28L422 44Z" fill="{GO}"/>', lambda t: {'opacity': f(on(t, 5.3, T, T, .25))}, {'opacity': '1'}, [0, 5.3, 5.55])
-    A.move(f'<g transform="translate(200 28)">{badge(0)}</g>', lambda t: {'opacity': f(on(t, 1, 5, T, .25))}, {'opacity': '0'}, [0, 1, 1.25, 4.75, 5]); A.move(f'<g transform="translate(476 28)">{badge(1)}</g>', lambda t: {'opacity': f(on(t, 5.3, T, T, .25))}, {'opacity': '1'}, [0, 5.3, 5.55])
     A.steps(W); A.save()
 
 def differential():
@@ -951,7 +755,7 @@ def suspension():
 
 def car_systems():
     global MAIN; keep, MAIN = MAIN, '#4d5194'
-    ignition(); power_path(); clutch(); differential(); steering(); oil_brake(); suspension(); MAIN = keep
+    ignition(); differential(); steering(); oil_brake(); suspension(); MAIN = keep
 
 # ── The other engine loops (lessons 4.1 to 4.3) ──────────────────────────────
 AIR, SMOKE, PAPER = '#5aaee0', '#7d858c', '#c9b27c'
@@ -960,28 +764,6 @@ def dots(A, d, col, gap, n, op, times=None, r=5, still='.9', prog=None):
     A.move(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{r}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 {gap - .1:.1f}"/>', lambda t: {'stroke-dashoffset': f(-gap * n * (prog(t) if prog else t / A.dur)), 'opacity': f(op(t))}, {'stroke-dashoffset': '0', 'opacity': still}, times or [0, A.dur])
 def tint(A, d, fn, still, times): A.move(d, lambda t: {'fill': fn(t)}, {'fill': still}, times)
 def lead(x0, y0, x1, y1): return f'<path d="M{x0} {y0}L{x1} {y1}" stroke="{MAIN}" stroke-width="2.500"/>'
-
-def camshaft():
-    A = Anim('camshaft', 300, 356, 9); T, P = A.dur, 4.5; W = [(0, 4.5), (4.5, 6), (6, 9)]; CX, CY = 156, 78; r, r2, d = 22, 10, 26
-    ang = lambda t: (t - 1.5) / P * 360                                               # 0 = the high side points down at the valve
-    lift = lambda t: max(0, d * math.cos(math.radians(ang(t))) + r2 - r); S = 5.55; ts = [T * i / 120 for i in range(121)]
-    # chain from the crankshaft
-    kx, ky = 42, 296; a = math.atan2(ky - CY, kx - CX); px, py = -math.sin(a), math.cos(a)
-    chain = ''.join(f'M{f(CX + 40 * px * q)} {f(CY + 40 * py * q)}L{f(kx + 20 * px * q)} {f(ky + 20 * py * q)}' for q in (1,)) + f'A20 20 0 0 0 {f(kx - 20 * px)} {f(ky - 20 * py)}L{f(CX - 40 * px)} {f(CY - 40 * py)}A40 40 0 0 0 {f(CX + 40 * px)} {f(CY + 40 * py)}'
-    A.add(f'<path d="{chain}" fill="none" stroke="{DARK}" stroke-width="9"/>'); A.move(f'<path d="{chain}" fill="none" stroke="#dfe3e6" stroke-width="4" stroke-dasharray="6 6"/>', lambda t: {'stroke-dashoffset': f(-12 * 42 * t / T)}, {'stroke-dashoffset': '0'}, [0, T])
-    for x, y, R, n in ((CX, CY, 36, 1), (kx, ky, 17, 2)):
-        A.move(f'<circle r="{R}" fill="{STEEL}" stroke="{DARK}" stroke-width="3"/>' + ''.join(f'<circle cy="{-R * .72:.1f}" r="{R * .14:.1f}" fill="#fff" transform="rotate({k * 60})"/>' for k in range(6)) + f'<circle r="{R * .3:.1f}" fill="{MAIN if n == 2 else DARK}"/>', lambda t, x=x, y=y, n=n: {'transform': at(x, y, n * ang(t) + 721)}, {'transform': at(x, y, 1)}, [0, T])
-    # head, port and cylinder
-    A.add(f'<path d="M92 168H268V246H92Z" fill="{STEEL}"/><path d="M92 246H220V348H92Z" fill="{STEEL}"/><path d="M106 246H206V348H106Z" fill="#eef6fb"/><path d="M296 200H186Q156 200 156 246" fill="none" stroke="#dff0fb" stroke-width="32"/><path d="M268 184H298M268 216H298" stroke="#8b949c" stroke-width="4"/><path d="M147 160H165V212H147Z" fill="#8b949c"/>')
-    dots(A, 'M296 200H192Q168 202 170 236L186 262V330', AIR, 16, 26, lambda t: min(1, lift(t) / 6), ts); dots(A, 'M296 200H192Q146 204 142 236L126 262V330', AIR, 16, 26, lambda t: min(1, lift(t) / 6), ts)
-    A.move(f'<path d="M{CX} 108V240" stroke="{DARK}" stroke-width="6"/><path d="M{CX - 26} 247L{CX - 5} 234H{CX + 5}L{CX + 26} 247Z" fill="{DARK}"/><rect x="{CX - 24}" y="{CY + r}" width="48" height="12" rx="4" fill="#5d666e"/>', lambda t: {'transform': at(0, lift(t))}, {'transform': at(0, lift(S))}, ts)
-    # spring, squeezed when the valve is open
-    A.move(f'<path d="M-17 0H17L-17 9L17 18L-17 27L17 36L-17 45L17 54H-17" fill="none" stroke-width="4" stroke-linejoin="round"/>', lambda t: {'transform': f'translate({CX}px,{f(114 + lift(t))}px) scale(1,{f((54 - lift(t)) / 54)})', 'stroke': blend('#7b858e', MAIN, on(t, *W[2], T))}, {'transform': f'translate({CX}px,{f(114 + lift(S))}px) scale(1,{f((54 - lift(S)) / 54)})', 'stroke': '#7b858e'}, ts + [6.2])
-    q = math.acos((r - r2) / d); sx, cx_ = math.sin(q), math.cos(q)
-    cam = f'M{f(-r * sx)} {f(r * cx_)}L{f(-r2 * sx)} {f(d + r2 * cx_)}A{r2} {r2} 0 0 0 {f(r2 * sx)} {f(d + r2 * cx_)}L{f(r * sx)} {f(r * cx_)}A{r} {r} 0 1 0 {f(-r * sx)} {f(r * cx_)}Z'
-    A.move(f'<path d="{cam}" fill="{MAIN}" stroke="#fff" stroke-width="1.500"/><circle r="8" fill="#fff" stroke="{DARK}" stroke-width="3"/>', lambda t: {'transform': at(CX, CY, ang(t) + 720)}, {'transform': at(CX, CY, ang(S))}, [0, T])
-    A.add(lead(212, 94, 174, 86) + lead(214, 142, 176, 142)); num(A, 1, 62, 172, *W[0]); num(A, 2, 224, 92, *W[1]); num(A, 3, 226, 142, *W[2])
-    A.steps(W); A.save()
 
 def piston_rings():
     A = Anim('piston-rings', 320, 350, 10); T, P = A.dur, 2.5; W = [(0, 5), (5, 10)]; ts = [P * i / 16 for i in range(65)]; S = .5
@@ -1008,56 +790,6 @@ def piston_rings():
         k = len(A.body); num(A, n, 292, dy, *W[n - 1]); b = ''.join(A.body[k:]); del A.body[k:]; A.move(b, lambda t: {'transform': at(0, y(t))}, {'transform': at(0, y(S))}, ts)
     A.steps(W); A.save()
 
-def turbocharger():
-    A = Anim('turbocharger', 560, 310, 12); T = A.dur; W = [(0, 3), (3, 6), (6, 8.5), (8.5, 12)]; L, R, Y = 190, 370, 92
-    ex, inn, out, fresh = f'M322 236H{R}V120', f'M{L} 120V236H238', f'M{R + 20} {Y}H524', f'M36 {Y}H{L - 20}'
-    for d in (ex, inn, out, fresh): pipe(A, d, 20, DARK)
-    A.add(f'<rect x="222" y="196" width="116" height="106" rx="6" fill="{STEEL}" stroke="{DARK}" stroke-width="5"/>')
-    A.add(f'<rect x="246" y="212" width="68" height="88" fill="#fff"/>'); more = lambda t: ramp(t, 9.6, 10.6) * (1 - ramp(t, T - .5, T - .1))
-    tint(A, '<rect x="246" y="212" width="68" height="60"/>', lambda t: blend('#e6eaed', '#a5d6f5', more(t)), '#a5d6f5', [0, 9.6, 10.1, 10.6, T - .5, T - .1]); piston_in(A, 246, 314, 236, 258, 300, 1.5)
-    A.add('<path d="M232 226H248V246H232ZM312 226H328V246H312Z" fill="#eef1f3"/>')
-    A.add(f'<rect x="{L}" y="{Y - 7}" width="{R - L}" height="14" fill="#7b858e" stroke="{DARK}" stroke-width="2.500"/>'); stripes(A, f'M280 {Y - 5.5}V{Y + 5.5}', 100, 8, 90, [(0, 0), (4, 0), (T, 1)])
-    feed(A, ex, .5, 3, '#c5cace', 20, n=26, gap=20, r=7, dot=SMOKE); feed(A, out, 4.6, 6, '#c5cace', 20, n=26, gap=20, r=7, dot=SMOKE)
-    feed(A, fresh, 6.6, 8.2, '#dff0fb', 20, n=22, gap=22, r=7, dot=AIR); feed(A, inn, 8.6, 9.8, '#c3e4f8', 20, n=40, gap=12, r=7, dot=AIR)
-    dots(A, 'M182 128V240H238', AIR, 12, 40, lambda t: ramp(t, 9.7, 10) * (1 - ramp(t, T - .5, T - .1)), [0, 9.7, 10, T - .5, T - .1], 6); dots(A, 'M198 128V230H238', AIR, 12, 40, lambda t: ramp(t, 9.7, 10) * (1 - ramp(t, T - .5, T - .1)), [0, 9.7, 10, T - .5, T - .1], 6)
-    lit = lambda x, i, off: A.move(f'<circle cx="{x}" cy="{Y}" r="46" stroke="{DARK}" stroke-width="6"/>', lambda t: {'fill': blend(off, '#f3d9b4', on(t, *W[i], T))}, {'fill': off}, [0, W[i][0], W[i][0] + .2, W[i][1] - .2, W[i][1]])
-    lit(R, 1, '#dfe3e6'); lit(L, 2, '#e6f3fb')
-    spin = lambda t: .01 + 360 * 9 * max(0, t - 3.6) / (T - 3.6)
-    for x, col in ((R, SMOKE), (L, AIR)): A.move(''.join(f'<path d="M0 0Q20 -4 27 -27" transform="rotate({k * 45})" fill="none" stroke="{col}" stroke-width="7" stroke-linecap="round"/>' for k in range(8)) + f'<circle r="11" fill="{DARK}"/><circle r="4" fill="#fff"/>', lambda t, x=x: {'transform': at(x, Y, spin(t))}, {'transform': at(x, Y, 10)}, [0, 3.6, T])
-    for n, x, y in ((1, 404, 214), (2, 370, 26), (3, 190, 26), (4, 156, 214)): num(A, n, x, y, *W[n - 1])
-    A.steps(W); A.save()
-
-def carburettor():
-    A = Anim('carburettor', 460, 370, 16); T = A.dur; W = [(4 * i, 4 * i + 4) for i in range(4)]; CX = 290
-    A.add(f'<path d="M232 20H348V350H232Z" fill="{STEEL}" stroke="{DARK}" stroke-width="5"/><path d="M246 14H334V116C334 142 308 146 308 166V178C308 200 334 206 334 236V356H246V236C246 206 272 200 272 178V166C272 146 246 142 246 116Z" fill="#e9f5fc"/>')
-    # bowl with float and inlet
-    lv = lambda t: 13 * (ramp(t, 4.2, 5.2) - ramp(t, 5.5, 7)); lt = [0] + [4.2 + .2 * i for i in range(6)] + [5.5 + .25 * i for i in range(7)]
-    A.add(f'<path d="M58 132H196V262H58Z" fill="#eef1f3" stroke="{DARK}" stroke-width="5"/>'); A.add('<clipPath id="carburettor-c"><rect x="61" y="135" width="132" height="124"/></clipPath><g clip-path="url(#carburettor-c)">')
-    A.move(f'<rect x="60" y="184" width="134" height="100" fill="{FUEL}"/>', lambda t: {'transform': at(0, lv(t))}, {'transform': at(0, 0)}, lt); A.add('</g>')
-    pipe(A, 'M14 112H96V136', 9, DARK); A.add(f'<path d="M14 112H96V136" fill="none" stroke="{FUEL}" stroke-width="9"/>')
-    inflow = lambda t: ramp(t, 4.8, 5.2) - ramp(t, 6.4, 6.9)
-    dots(A, 'M14 112H96V186', '#fff', 14, 24, inflow, [0, 4.8, 5, 5.2, 6.4, 6.6, 6.9], 4, '0'); A.move(f'<path d="M96 140V184" stroke="{FUEL}" stroke-width="5"/>', lambda t: {'opacity': f(inflow(t))}, {'opacity': '0'}, [0, 4.8, 5, 5.2, 6.4, 6.6, 6.9])
-    A.move(f'<path d="M96 138L89 150V166H103V150Z" fill="{DARK}"/><path d="M96 164V172H124" fill="none" stroke="{DARK}" stroke-width="5"/>', lambda t: {'transform': at(0, .9 * lv(t))}, {'transform': at(0, 0)}, lt)
-    A.move(f'<rect x="118" y="168" width="60" height="30" rx="9" stroke="{DARK}" stroke-width="4"/>', lambda t: {'transform': at(0, .9 * lv(t)), 'fill': blend('#ffffff', '#f3d9b4', on(t, *W[1], T))}, {'transform': at(0, 0), 'fill': '#ffffff'}, lt + [4, 7.8, 8])
-    jet = 'M190 246H216V172H284'; A.add(f'<path d="{jet}" fill="none" stroke="{DARK}" stroke-width="13"/><path d="M188 246H216V172H286" fill="none" stroke="{FUEL}" stroke-width="7"/>')
-    # how much goes through: little with the choke shut, much with the pedal down
-    flow = lambda t: .45 + .55 * ramp(t, 3.4, 4) if t < 12 else 1
-    wide = lambda t: ramp(t, 12.6, 13.6) - ramp(t, 15.2, 15.8); wt = [0, 12.6, 12.85, 13.1, 13.35, 13.6, 15.2, 15.35, 15.5, 15.65, 15.8]
-    run = lambda t: (.6 * t + 1.6 * max(0, t - 12.8)) / (.6 * T + 1.6 * (T - 12.8))
-    ot = [0, 3.4, 3.7, 4, 12.6, 12.8, 13.1, 13.6, 15.2, 15.5, 15.8]
-    for dx, op in ((-26, lambda t: flow(t) if t > 3.4 else .3), (0, flow), (26, lambda t: flow(t) if t > 3.4 else .3)): dots(A, f'M{CX + dx} 14V118Q{CX + dx} 140 {CX + dx * .4:.1f} 160', AIR, 17, 30, op, ot, 6, prog=run)
-    for q, (dx, col) in enumerate(((-24, FUEL), (-8, AIR), (8, '#e09a00'), (24, AIR))): dots(A, f'M{CX + dx * .4:.1f} 172Q{CX + dx} 214 {CX + dx} 240V356', col, 17, 30, lambda t: .45 + .55 * max(wide(t), on(t, *W[2], T)), sorted(set(ot + wt + [8, 8.2, 11.8, 12])), 6, prog=lambda t, q=q: run(t) + q * .008)
-    A.move(f'<path d="M284 166L298 172L284 178Z" fill="{FUEL}"/><circle cx="302" cy="172" r="4" fill="{FUEL}"/>', lambda t: {'opacity': f(.5 + .5 * math.sin(2 * math.pi * t) ** 2)}, {'opacity': '1'}, [i / 4 for i in range(65)])
-    ch = lambda t: 82 - 70 * (1 - ramp(t, 3, 4)) if t < 12 else 82 - 70 * ramp(t, T - .5, T); th = lambda t: 28 + 54 * wide(t)
-    flap = lambda col: f'<rect x="-41" y="-4" width="82" height="8" rx="3" fill="{col}"/><circle r="7" fill="#fff" stroke="{DARK}" stroke-width="3.500"/>'
-    A.move(flap(MAIN), lambda t: {'transform': at(CX, 66, ch(t))}, {'transform': at(CX, 66, 82)}, [0, 3, 3.25, 3.5, 3.75, 4, T - .5, T - .35, T - .2, T - .05]); A.move(flap(MAIN), lambda t: {'transform': at(CX, 290, th(t))}, {'transform': at(CX, 290, 28)}, wt)
-    # accelerator pedal
-    A.add(f'<path d="M290 290H374V322" fill="none" stroke="{DARK}" stroke-width="5" stroke-dasharray="8 5"/>'); A.move(f'<rect x="-4" y="-9" width="66" height="13" rx="4" fill="{DARK}"/><path d="M12 -9V4M24 -9V4M36 -9V4M48 -9V4" stroke="#8b949c" stroke-width="3"/>', lambda t: {'transform': at(374, 334, -30 + 24 * wide(t))}, {'transform': at(374, 334, -30)}, wt); A.add(f'<path d="M364 350H452" stroke="{DARK}" stroke-width="5"/>')
-    A.move(f'<path d="M412 236V262" stroke="{MAIN}" stroke-width="8"/><path d="M398 260H426L412 282Z" fill="{MAIN}"/>', lambda t: {'transform': at(0, 8 * wide(t)), 'opacity': f(on(t, 12, 16, T))}, {'opacity': '0'}, wt + [12, 12.2])
-    A.add(lead(384, 66, 334, 66) + lead(384, 172, 312, 172)); 
-    for n, x, y in ((1, 396, 66), (2, 146, 226), (3, 396, 172), (4, 204, 300)): num(A, n, x, y, *W[n - 1])
-    A.add(lead(218, 298, 248, 294)); A.steps(W); A.save()
-
 def air_filters():
     A = Anim('air-filters', 600, 236, 10.5); T = A.dur; W = [(0, 3.5), (3.5, 7), (7, 10.5)]
     for i, cx in enumerate((100, 300, 500)):
@@ -1080,54 +812,6 @@ def air_filters():
                     q = mix(p0, mid, x * 2.5) if x < .4 else mix(mid, end, (x - .4) / .6); return {'transform': at(*q), 'opacity': f(ramp(t, t0, t0 + .15) * (1 - ramp(t, T - .5, T - .1)))}
                 A.move('<circle r="3.600" fill="#5b4630"/>', dust, {'transform': at(*end), 'opacity': '1'}, [0, t0, t0 + .15, t0 + .44, t0 + 1.1, T - .5, T - .1])
         A.add('</g>'); num(A, i + 1, cx, 20, *W[i])
-    A.steps(W); A.save()
-
-def radiator_cap():
-    A = Anim('radiator-cap', 500, 330, 12); T = A.dur; W = [(0, 6), (6, 12)]; WARM, COOL = '#ee6a4d', '#5fb4e6'
-    hot = lambda t: ramp(t, .2, 1.4) - ramp(t, 6, 7.2); ht = [0, .2, .5, .8, 1.1, 1.4, 6, 6.3, 6.6, 6.9, 7.2]
-    p = lambda t: ramp(t, 1.4, 2) - ramp(t, 5.2, 5.8); pt = [0, 1.4, 1.55, 1.7, 1.85, 2, 5.2, 5.35, 5.5, 5.65, 5.8]
-    v = lambda t: ramp(t, 7.4, 7.9) - ramp(t, 11.2, 11.7); vt = [0, 7.4, 7.55, 7.7, 7.9, 11.2, 11.4, 11.55, 11.7]
-    lev = lambda t: 34 * (max(0, min(1, (t - 2.2) / 3)) - max(0, min(1, (t - 8) / 3.2)))
-    # radiator top and neck
-    A.add(f'<path d="M20 232H88V96H212V232H280V318H20Z" fill="#fff" stroke="{DARK}" stroke-width="6" stroke-linejoin="round"/>')
-    A.move('<path d="M23 235H91V200H209V235H277V315H23Z"/>', lambda t: {'fill': blend(COOL, WARM, hot(t))}, {'fill': WARM}, ht)
-    A.move('<path d="M91 132H209V201H91Z"/>', lambda t: {'fill': blend(COOL, WARM, hot(t))}, {'fill': WARM}, ht)
-    A.add(f'<path d="M88 194H112V204H88ZM212 194H188V204H212Z" fill="{DARK}"/>')
-    # tube and expansion tank
-    tube = 'M209 150H306V288H352'; pipe(A, tube, 12, DARK); A.add(f'<path d="M206 144H222V156H206Z" fill="{COOL}"/>')
-    A.move(f'<path d="{tube}" fill="none" stroke-width="12"/>', lambda t: {'stroke': blend(COOL, WARM, hot(t))}, {'stroke': WARM}, ht)
-    A.add(f'<rect x="350" y="140" width="128" height="170" rx="12" fill="#eef1f3" stroke="{DARK}" stroke-width="5"/><rect x="392" y="126" width="44" height="14" rx="4" fill="{DARK}"/><clipPath id="radiator-cap-c"><rect x="353" y="143" width="122" height="164" rx="9"/></clipPath><g clip-path="url(#radiator-cap-c)">')
-    A.move('<rect x="350" y="246" width="130" height="120"/>', lambda t: {'transform': at(0, -lev(t)), 'fill': blend(COOL, WARM, .45 * hot(t))}, {'transform': at(0, -20), 'fill': blend(COOL, WARM, .45)}, sorted(ht + [2.2, 5.2, 8, 11.2])); A.add('</g><path d="M366 214H384M366 246H384" stroke="#454d55" stroke-width="4"/>')
-    vis = lambda g: lambda t: ramp(g(t), .4, .9)
-    dots(A, 'M170 300L182 222L190 200V178L200 150H306V288H372', '#fff', 16, 30, vis(p), pt, 6, '.95'); dots(A, 'M118 300L118 222L108 196V178L118 158H190L206 150', '#fff', 16, 30, vis(p), pt, 6, '.95')
-    dots(A, 'M372 288H306V150H186L150 172V232L130 292', '#fff', 16, 30, vis(v), vt, 6, '0')
-    # cap: spring and big valve; small valve in its middle
-    A.add(f'<path d="M70 118V72Q70 58 84 58H216Q230 58 230 72V118H216V84H84V118Z" fill="{STEEL}" stroke="{DARK}" stroke-width="5" stroke-linejoin="round"/><rect x="118" y="40" width="64" height="18" rx="7" fill="{STEEL}" stroke="{DARK}" stroke-width="5"/>')
-    A.move('<path d="M-36 0H36L-36 15L36 30L-36 45L36 60L-36 75L36 90H-36" fill="none" stroke="#5d666e" stroke-width="5" stroke-linejoin="round"/>', lambda t: {'transform': f'translate(150px,88px) scale(1,{f((92 - 17 * p(t)) / 90)})'}, {'transform': 'translate(150px,88px) scale(1,.83)'}, pt)
-    A.move(f'<path d="M100 180H138V194H100ZM162 180H200V194H162Z" stroke="{DARK}" stroke-width="2.500"/>', lambda t: {'transform': at(0, -17 * p(t)), 'fill': blend('#7b858e', '#ffb01f', on(t, *W[0], T))}, {'transform': at(0, -17), 'fill': '#ffb01f'}, sorted(pt + [6 - .2, 6, T - .001]))
-    A.move(f'<path d="M150 172V200" stroke="{DARK}" stroke-width="4"/><rect x="133" y="196" width="34" height="9" rx="3" stroke="{DARK}" stroke-width="2.500"/>', lambda t: {'transform': at(0, -17 * p(t) + 14 * v(t)), 'fill': blend('#7b858e', '#ffb01f', on(t, *W[1], T))}, {'transform': at(0, -17), 'fill': '#7b858e'}, sorted(pt + vt + [6, 6.2]))
-    A.add(lead(254, 208, 196, 184)); num(A, 1, 262, 214, *W[0]); A.add(lead(44, 208, 136, 200)); num(A, 2, 44, 208, *W[1])
-    A.steps(W); A.save()
-
-def air_cooling():
-    A = Anim('air-cooling', 560, 312, 9); T = A.dur; W = [(0, 3), (3, 6), (6, 9)]; Y = 150
-    A.add('<path d="M90 40Q200 40 262 34H520V268H262Q200 260 90 260Z" fill="#f2f7fa"/>')
-    A.move('<path d="M90 40Q200 40 262 34H524M90 260Q200 260 262 268H524" fill="none" stroke-width="10" stroke-linecap="round"/>', lambda t: {'stroke': blend(DARK, MAIN, on(t, *W[1], T))}, {'stroke': DARK}, [0, 3, 3.2, 5.8, 6])
-    ys = [68 + 27 * k for k in range(7)]
-    A.add(''.join(f'<rect x="312" y="{y - 13.5 - 4}" width="178" height="8" rx="3" fill="#8b949c"/>' for y in ys + [ys[-1] + 27]))
-    A.move(''.join(f'<rect x="312" y="{y - 13.5 - 4}" width="178" height="8" rx="3"/>' for y in ys + [ys[-1] + 27]), lambda t: {'fill': '#e8743b', 'opacity': f(.35 + .65 * on(t, *W[2], T))}, {'fill': '#e8743b', 'opacity': '.7'}, [0, 6, 6.2, 8.8, T])
-    for k, y in enumerate(ys):
-        y0 = Y + (y - Y) * .8; dots(A, f'M112 {f(y0)}Q230 {f(y0)} 300 {y}H350', AIR, 18, 36, lambda t: 1, None, 7); dots(A, f'M452 {y}H540', '#f08a5d', 18, 36, lambda t: 1, None, 7)
-    for y in (82, 116, 184, 218): dots(A, f'M8 {y}H80', AIR, 18, 36, lambda t: 1, None, 7)
-    # cylinder
-    A.add(f'<rect x="350" y="42" width="102" height="222" rx="6" fill="{STEEL}" stroke="{DARK}" stroke-width="4"/><rect x="364" y="56" width="74" height="206" fill="#fff"/>')
-    A.move('<rect x="364" y="56" width="74" height="100" fill="#ff8a2a"/>', lambda t: {'opacity': f(.25 + .75 * (.5 + .5 * math.cos(2 * math.pi * t / 1.5)) ** 2)}, {'opacity': '.8'}, [1.5 * k / 8 for k in range(49)]); piston_in(A, 364, 438, 84, 146, 262, 1.5)
-    # fan from the side
-    A.add(f'<path d="M36 {Y}H92" stroke="{DARK}" stroke-width="9"/>')
-    for ph in (0, 90): A.move('<path d="M-7 -8Q-18 -56 -5 -92Q10 -60 7 0Q18 56 5 92Q-10 60 -7 -8Z"/>', lambda t, ph=ph: {'transform': f'translate(94px,{Y}px) scale(1,{f(math.cos(math.radians(ph) + 2 * math.pi * t / .9) or .01)})', 'fill': blend('#7b858e', MAIN, on(t, *W[0], T))}, {'transform': f'translate(94px,{Y}px) scale(1,{[1, .45][ph > 0]})', 'fill': '#7b858e'}, sorted([.9 * k / 12 for k in range(121)] + [2.8, 3]))
-    A.add(f'<rect x="82" y="{Y - 15}" width="24" height="30" rx="7" fill="{DARK}"/>')
-    A.add(lead(331, 284, 331, 246))
-    for n, x, y in ((1, 50, 44), (2, 200, 40), (3, 331, 295)): num(A, n, x, y, *W[n - 1])
     A.steps(W); A.save()
 
 def overheating():
@@ -1182,26 +866,6 @@ def overheating():
         A.move(f'<path d="M-250 40Q-150 60 -66 6" fill="none" stroke="#ff8a3d" stroke-width="30" stroke-linecap="round"/><path d="M-70 8L-30 -12" stroke="{SKIN}" stroke-width="22" stroke-linecap="round"/><rect x="-40" y="-12" width="80" height="24" rx="6" fill="{DARK}"/><path d="M-48 -8Q-44 -34 -16 -30Q8 -40 30 -28Q52 -26 50 -4L56 18L38 10L24 22L8 12L-10 24L-24 12L-44 20Z" fill="#f4e3b8" stroke="#b39b62" stroke-width="3" stroke-linejoin="round"/><path d="M-34 -20Q-10 -36 18 -24" fill="none" stroke="{SKIN}" stroke-width="17" stroke-linecap="round"/><path d="M-16 -18L22 -14" stroke="{SKIN}" stroke-width="10" stroke-linecap="round"/>', lambda t: {'transform': mv(t)}, {'transform': mv(0)}, mt)
     scene(0, 4, '0', road); scene(4, 16, '1', side); scene(16, 24, '0', cap); A.add('</g>')
     for i in range(6): A.move(f'<circle r="17" fill="{MAIN}" stroke="#fff" stroke-width="3"/><text y="6.500" font-family="sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#fff">{i + 1}</text>', lambda t, i=i: {'opacity': f(on(t, *W[i], T, .15))}, {'opacity': '1' if i == 2 else '0'}, [0, W[i][0], W[i][0] + .15, W[i][1] - .15, W[i][1], T]); A.body[-1] = f'<g transform="translate(28 28)">{A.body[-1]}</g>'
-    A.steps(W); A.save()
-
-def dipstick():
-    A = Anim('dipstick', 560, 300, 14); T = A.dur; W = [(0, 3.5), (3.5, 7), (7, 10.5), (10.5, 14)]
-    lv = lambda t: 1 - ramp(t, 3.5, 4.5) + ramp(t, 7, 8) + ramp(t, 10.5, 11.5) - ramp(t, T - .7, T - .05)       # 0 low, 1 right, 2 too high
-    lt = [0] + [a + .125 * i for a in (3.5, 7, 10.5) for i in range(9)] + [T - .7 + .13 * i for i in range(6)]
-    # engine on level ground
-    A.add(f'<path d="M10 276H300" stroke="{DARK}" stroke-width="6"/><path d="M50 276V262H72V276M224 276V262H246V276" fill="{DARK}"/><path d="M60 40H236V170H60Z" fill="{STEEL}" stroke="{DARK}" stroke-width="5"/><path d="M96 54H146V150H96ZM158 54H208V150H158Z" fill="#fff"/>'
-          '<path d="M97 82H145V116H97ZM159 104H207V138H159Z" fill="#7b858e"/><path d="M97 90H145M159 112H207" stroke="#e4e8eb" stroke-width="3"/>')
-    A.add(f'<path d="M50 170H246L232 262H64Z" fill="#fff" stroke="{DARK}" stroke-width="5" stroke-linejoin="round"/><clipPath id="dipstick-c"><path d="M53 173H243L230 259H66Z"/></clipPath><g clip-path="url(#dipstick-c)">')
-    A.move(f'<rect x="40" y="0" width="220" height="100" fill="{OIL}"/>', lambda t: {'transform': at(0, 240 - 25 * lv(t))}, {'transform': at(0, 215)}, lt); A.add('</g>')
-    A.add(f'<path d="M262 74L222 190" stroke="{DARK}" stroke-width="13"/><path d="M262 74L222 190" stroke="#fff" stroke-width="7"/><path d="M270 50L204 242" stroke="#5d666e" stroke-width="4"/><circle cx="274" cy="38" r="12" fill="none" stroke="{AMBER}" stroke-width="7"/>')
-    # step 1: spirit level and a cold thermometer
-    A.move(f'<rect x="84" y="284" width="128" height="15" rx="7" fill="#d9f2c4" stroke="{DARK}" stroke-width="3"/><path d="M134 284V299M162 284V299" stroke="{DARK}" stroke-width="2.500"/><ellipse cx="148" cy="291.500" rx="10" ry="4.500" fill="#fff" stroke="#5a9b45" stroke-width="2"/><path d="M20 90a8 8 0 0 1 16 0V146a14 14 0 1 1 -16 0Z" fill="#fff" stroke="{DARK}" stroke-width="4"/><path d="M28 138V158" stroke="#5fb4e6" stroke-width="8" stroke-linecap="round"/><circle cx="28" cy="158" r="8" fill="#5fb4e6"/>', lambda t: {'opacity': f(.35 + .65 * on(t, *W[0], T))}, {'opacity': '1'}, [0, 3.3, 3.5])
-    # the end of the stick, close up
-    A.add(f'<path d="M206 236L340 30M206 246L340 286" stroke="{MAIN}" stroke-width="2" stroke-dasharray="6 5"/><rect x="340" y="14" width="206" height="272" rx="14" fill="#fdf8ef" stroke="{MAIN}" stroke-width="4"/><path d="M424 18H456V250Q456 264 440 264Q424 264 424 250Z" fill="#dfe3e6" stroke="{DARK}" stroke-width="4"/>')
-    A.add('<clipPath id="dipstick-s"><path d="M426 18H454V250Q454 262 440 262Q426 262 426 250Z"/></clipPath><g clip-path="url(#dipstick-s)">'); A.move(f'<rect x="420" y="0" width="40" height="280" fill="{OIL}"/>', lambda t: {'transform': at(0, 226 - 72 * lv(t))}, {'transform': at(0, 154)}, lt); A.add('</g>')
-    A.add(f'<path d="M412 118H468M412 194H468" stroke="{NO}" stroke-width="5"/><path d="M476 118V194" stroke="{OK}" stroke-width="7"/>')
-    for i, (ok, y) in enumerate(((0, 226), (1, 156), (0, 82))): A.move(f'<g transform="translate(508 {y})">{badge(ok)}</g>', lambda t, i=i: {'opacity': f(on(t, W[i + 1][0] + .8, W[i + 1][1], T))}, {'opacity': '1' if i == 1 else '0'}, [0, W[i + 1][0] + .8, W[i + 1][0] + 1, W[i + 1][1] - .2, W[i + 1][1]])
-    for n, x, y in ((1, 28, 200), (2, 384, 226), (3, 384, 156), (4, 384, 82)): num(A, n, x, y, *W[n - 1])
     A.steps(W); A.save()
 
 # ── The other electrical and transmission loops (lessons 5.1 to 5.3) ─────────
@@ -1390,30 +1054,6 @@ def automatic():
     b = ''.join(A.body[k:]); del A.body[k:]; A.move(b, lambda t: {'opacity': f(ramp(t, 13.8, 14.1) * (1 - ramp(t, T - .3, T - .02)))}, {'opacity': '0'}, [0, 13.8, 14.1, T - .3, T - .02]); A.add('</g>')
     A.steps(W); A.save()
 
-def transfer_case():
-    A = Anim('transfer-case', 620, 270, 13.5); T = A.dur; W = [(0, 4.5), (4.5, 9), (9, 13.5)]; Y, FY = 116, 172; FX, RX = 104, 510
-    A.move('<rect x="4" y="4" width="612" height="262" rx="12"/>', lambda t: {'fill': blend(blend('#dde1e5', '#f1dfae', ramp(t, 4.4, 4.8)), '#c4a27c', ramp(t, 8.9, 9.3)) if t < T - .3 else blend('#c4a27c', '#dde1e5', ramp(t, T - .3, T - .02))}, {'fill': '#dde1e5'}, [0, 4.4, 4.6, 4.8, 8.9, 9.1, 9.3, T - .3, T - .15, T - .02])
-    n, tm = rates([(9, 5), (T, 1.6)]); fr, ft = rates([(4.5, .001), (9, 7), (T, 2.2)]); rr, rt = rates([(9, 7), (T, 2.2)]); four = lambda t: on(t, 4.5, T, T)
-    A.add(f'<path d="M22 136Q22 46 74 44H560Q606 44 608 136Q606 228 560 228H74Q22 226 22 136Z" fill="#fff" fill-opacity=".72" stroke="#8b90b5" stroke-width="4"/>')
-    for x, w in ((FX, 30), (RX, 34)):
-        for y in (38, 234): tyre(A, x, y, 76, w, 'x', n, tm)
-    for x, q, tt, dy in ((FX, fr, ft, FY), (RX, rr, rt, Y)):
-        A.add(f'<rect x="{x - 7}" y="55" width="14" height="162" fill="#7b858e" stroke="{DARK}" stroke-width="2.500"/>'); stripes(A, f'M{x - 5.500} 136H{x + 5.500}', 159, 8, q, tt)
-    rod_h(A, 342, 482, Y, 15, rr, rt); rod_h(A, 122, 300, FY, 13, fr, ft); A.add(f'<rect x="222" y="{Y - 6}" width="12" height="12" fill="{DARK}"/>')
-    A.add(f'<rect x="136" y="66" width="88" height="86" rx="8" fill="{STEEL}" stroke="{DARK}" stroke-width="5"/>' + ''.join(f'<circle cx="{157 + 23 * i}" cy="109" r="9" fill="#fff" stroke="{DARK}" stroke-width="3"/>' for i in range(3)))
-    for i in range(3): A.move(f'<circle cx="{157 + 23 * i}" cy="109" r="7.500" fill="#ff8a2a"/>', lambda t, i=i: {'opacity': f(max(0, math.cos(2 * math.pi * (t / 1.125 - i / 3))) ** 3)}, {'opacity': '1' if i == 1 else '0'}, [1.125 * k / 8 for k in range(97)])
-    A.add(f'<path d="M232 80H284V152H232Z" fill="{STEEL}" stroke="{DARK}" stroke-width="5"/>'); A.add(f'<rect x="284" y="84" width="58" height="108" rx="8" fill="{MAIN}" stroke="{DARK}" stroke-width="5"/>')
-    for x, y in ((FX, FY), (RX, Y)): A.add(f'<circle cx="{x}" cy="{y}" r="24" fill="{STEEL}" stroke="{DARK}" stroke-width="5"/><circle cx="{x}" cy="{y}" r="9" fill="{MAIN}"/>')
-    for i, q in enumerate(('2H', '4H', '4L')): show(A, word(313, 124, q, 25, '#fff'), W[i][0] + (.1 if i else -.5), W[i][1] + (.5 if i == 2 else 0), '1' if i == 1 else '0')
-    # where the power goes
-    back = [f'M342 {Y}H{RX - 24}', f'M{RX} {Y - 22}V58', f'M{RX} {Y + 22}V214']; fore = [f'M284 {FY}H{FX + 24}', f'M{FX} {FY - 22}V58', f'M{FX} {FY + 22}V214']; run = lambda t: along(tm, t)
-    for d in back: A.add(f'<path d="{d}" fill="none" stroke="#49b96f" stroke-width="7"/>'); dots(A, d, '#fff', 14, 40, lambda t: 1, [0, 9, T], 4, prog=run)
-    for d in fore: A.move(f'<path d="{d}" fill="none" stroke="#49b96f" stroke-width="7"/>', lambda t: {'opacity': f(four(t))}, {'opacity': '1'}, [0, 4.5, 4.7]); dots(A, d, '#fff', 14, 40, four, [0, 4.5, 4.7, 9, T], 4, prog=run)
-    ring = lambda x, w: ''.join(f'<rect x="{x - 42}" y="{y - w / 2 - 4}" width="84" height="{w + 8}" rx="10" fill="none" stroke="{GO}" stroke-width="6"/>' for y in (38, 234))
-    A.add(ring(RX, 34)); A.move(ring(FX, 30), lambda t: {'opacity': f(four(t))}, {'opacity': '1'}, [0, 4.5, 4.7])
-    for n_, x in ((1, 356), (2, 392), (3, 428)): num(A, n_, x, 200, *W[n_ - 1])
-    A.steps(W); A.save()
-
 def shaft_joints():
     A = Anim('shaft-joints', 600, 290, 10); T, P = A.dur, 2.5; W = [(0, 5), (5, 10)]; X0, Y0, L = 150, 112, 300; ts = [P * i / 16 for i in range(65)]
     q = lambda t: 2 * math.pi * t / P; gy = lambda t: 236 - 24 * math.sin(q(t)); wy = lambda t: gy(t) - 58; wx = lambda t: 470 - 15 * math.cos(q(t) + 1.2)
@@ -1456,67 +1096,13 @@ def diff_lock():
     show(A, arrow(580, 132, AMBER) + f'<g transform="translate(243 {Y})">{badge(0)}</g>', -.5, 5); show(A, arrow(243, 92, GO) + arrow(580, 92, GO), G, T, '1')
     num(A, 1, 532, 66, *W[0]); num(A, 2, cx - 62, 224, *W[1]); A.steps(W); A.save()
 
-def engine_brake():
-    A = Anim('engine-brake', 600, 300, 15); T = A.dur; W = [(0, 4), (4, 9.5), (9.5, 15)]; X0, X1, TOP = 76, 176, 74
-    slow = lambda t: ramp(t, 4.6, 8.2) * (1 - ramp(t, 9, 9.8)) + ramp(t, 10.3, 13.8) * (1 - ramp(t, T - .6, T - .02)); N = 300; dt = T / N; acc = [0]
-    for i in range(N): acc.append(acc[-1] + dt * (1.6 - 1.05 * slow((i + .5) * dt)))
-    tot = acc[-1]; c = round(tot) / tot; ph = lambda t: c * acc[min(N, round(t / dt))]; ts = [dt * i * 2 for i in range(N // 2 + 1)]; py = lambda t: 118 + 32 * (1 - math.cos(2 * math.pi * ph(t)))
-    hold = lambda t: ramp(t, 4.3, 4.8) - ramp(t, 9, 9.5); ht = [0, 4.3, 4.4, 4.55, 4.7, 4.8, 9, 9.15, 9.3, 9.5]; cut = lambda t: ramp(t, 9.8, 10) - ramp(t, T - .5, T - .3)
-    A.add(f'<rect x="54" y="52" width="144" height="236" rx="8" fill="{STEEL}" stroke="{DARK}" stroke-width="5"/>'); pipe(A, 'M176 96H352', 30, DARK)
-    A.add(f'<rect x="{X0}" y="{TOP}" width="{X1 - X0}" height="210" fill="#fff"/>')
-    tint(A, f'<rect x="{X0}" y="{TOP}" width="{X1 - X0}" height="110"/>', lambda t: blend(blend('#e2c3b1', '#8f979e', hold(t)), '#d6ecfa', cut(t)), '#e2c3b1', sorted(ht + [9.8, 10, T - .5, T - .3]))
-    dots(A, 'M150 96H262', SMOKE, 16, 40, lambda t: 1 - cut(t) if t < 4.3 or t > 9 else 1, [0, 9.8, 10, T - .5, T - .3], 9, prog=lambda t: ph(t if t < 4.8 else (4.8 if t < 9 else t - 4.2)) / ph(T - 4.2)); dots(A, 'M286 96H350', SMOKE, 16, 40, lambda t: (1 - hold(t)) * (1 - cut(t)), sorted(ht + [9.8, 10, T - .5, T - .3]), 9, '0')
-    A.move('<rect x="180" y="82" width="86" height="28" fill="#7d858c"/>', lambda t: {'opacity': f(.75 * hold(t))}, {'opacity': '.75'}, ht)
-    A.move(f'<path d="M0 -15V15" stroke="{MAIN}" stroke-width="8"/><circle r="6" fill="#fff" stroke="{DARK}" stroke-width="3"/>', lambda t: {'transform': at(274, 96, 82 - 82 * hold(t) + .01)}, {'transform': at(274, 96)}, ht)
-    # injector and its spray, once a turn
-    A.add(f'<path d="M126 22V40" stroke="{DARK}" stroke-width="10"/><path d="M114 36H138V60L130 78H122L114 60Z" fill="{MAIN}" stroke="{DARK}" stroke-width="3"/><path d="M126 0V24" stroke="{FUEL}" stroke-width="8"/>')
-    A.move(f'<path d="M126 80L104 104M126 80L117 108M126 80L135 108M126 80L148 104" stroke="{FUEL}" stroke-width="5" stroke-dasharray="6 5" stroke-linecap="round"/>', lambda t: {'opacity': f(max(0, math.cos(2 * math.pi * ph(t))) ** 2 * (1 - cut(t)) * (1 - hold(t)))}, {'opacity': '0'}, ts)
-    show(A, f'<g transform="translate(160 32)">{badge(0)}</g>', 10, T - .3)
-    A.move(f'<rect x="{X0 + 2}" y="0" width="{X1 - X0 - 4}" height="54" rx="4" fill="#7b858e"/><path d="M{X0 + 2} 10H{X1 - 2}M{X0 + 2} 20H{X1 - 2}" stroke="#e4e8eb" stroke-width="4"/><path d="M126 34V110" stroke="#5d666e" stroke-width="15"/><circle cx="126" cy="34" r="8" fill="#fff" stroke="{DARK}" stroke-width="4"/>', lambda t: {'transform': at(0, py(t))}, {'transform': at(0, 140)}, ts); A.add(f'<path d="M50 288H202" stroke="{DARK}" stroke-width="7"/>')
-    # speed gauge
-    gx, gy = 484, 82; pt = lambda a, r: f'{f(gx + r * math.sin(math.radians(a)))} {f(gy - r * math.cos(math.radians(a)))}'
-    A.add(f'<circle cx="{gx}" cy="{gy}" r="64" fill="#fff" stroke="{DARK}" stroke-width="6"/>' + ''.join(f'<path d="M{pt(a, 55)}L{pt(a, 45)}" stroke="{DARK}" stroke-width="4"/>' for a in range(-120, 121, 30)) + word(gx, gy + 46, 'km/h', 14))
-    A.move(f'<path d="M0 10V-42" stroke="{RED}" stroke-width="6" stroke-linecap="round"/><circle r="8" fill="{DARK}"/>', lambda t: {'transform': at(gx, gy, 72.01 - 110 * slow(t))}, {'transform': at(gx, gy, -30)}, [0, 4.6] + [4.6 + .45 * i for i in range(1, 9)] + [9, 9.2, 9.4, 9.6, 9.8, 10.3] + [10.3 + .44 * i for i in range(1, 9)] + [T - .6, T - .4, T - .2, T - .02])
-    # lorry going downhill; the road slides past at its speed
-    A.add('<clipPath id="engine-brake-c"><rect x="222" y="160" width="368" height="130" rx="10"/></clipPath><g clip-path="url(#engine-brake-c)"><rect x="222" y="160" width="368" height="130" fill="#e6f1f8"/><g transform="translate(406 252) rotate(9)">')
-    A.add(f'<rect x="-230" y="0" width="460" height="80" fill="{ASPHALT}"/>'); K = round(c * tot * 6.5); A.move(f'<path d="M-230 17H230" stroke="{AMBER}" stroke-width="5" stroke-dasharray="20 15"/>', lambda t: {'stroke-dashoffset': f(35 * K * ph(t) / ph(T))}, {'stroke-dashoffset': '0'}, ts)
-    A.add(f'<rect x="-92" y="-70" width="118" height="56" rx="4" fill="#dfe3e6" stroke="#b9c0c6" stroke-width="3"/><path d="M-62 -68V-16M-32 -68V-16M-2 -68V-16" stroke="#b9c0c6" stroke-width="3"/><path d="M32 -14V-62H62L82 -36V-14Z" fill="{MAIN}"/><path d="M42 -54H59L72 -36H42Z" fill="#dcebf3"/><rect x="-94" y="-18" width="176" height="8" fill="{DARK}"/>')
-    for x in (-68, -36, 58): A.move('<circle r="14" fill="#23282e"/><circle r="7" fill="#dfe3e6"/><path d="M0 -7V7M-7 0H7" stroke="#7b858e" stroke-width="3"/>', lambda t, x=x: {'transform': at(x, -13, .01 + 360 * ph(t))}, {'transform': at(x, -13)}, ts)
-    A.add('</g></g>'); num(A, 1, 34, 130, *W[0]); num(A, 2, 274, 50, *W[1]); num(A, 3, 90, 28, *W[2]); A.steps(W); A.save()
-
 def car_systems_more():
     global MAIN; keep, MAIN = MAIN, '#4d5194'
-    starting(); charging(); fuse(); battery_order(); car_lights(); gearbox(); automatic(); transfer_case(); shaft_joints(); diff_lock(); engine_brake(); MAIN = keep
+    starting(); charging(); fuse(); battery_order(); car_lights(); gearbox(); automatic(); shaft_joints(); diff_lock(); MAIN = keep
 
 # ── The last car systems loops (lessons 5.3 and 5.4) ─────────────────────────
 def shoe(d, hue='#8a5a3c'): return f'<g transform="scale({d} 1)"><path d="M8 -22Q12 -30 24 -26L66 -2Q76 6 98 4L104 26H30Q12 22 8 -22Z" fill="{hue}"/><path d="M4 -24L12 -26L34 20L104 26V32H28Q14 28 4 -24Z" fill="#33251c"/></g>'
 def group(A, k, fn, still, times): b = ''.join(A.body[k:]); del A.body[k:]; A.move(b, fn, still, times)
-
-def power_steering():
-    A = Anim('power-steering', 580, 330, 13); T = A.dur; W = [(0, 3), (3, 6), (6, 9.5), (9.5, 13)]; OILS = '#e9c46a'; Y, Z = 84, 164; d = Z - Y; XL, XR = 316, 536; CX = 426
-    turn = lambda t: 24 * (ramp(t, 6.2, 8.6) - ramp(t, T - 1.1, T - .1)); tt = [0] + [6.2 + .2 * i for i in range(13)] + [T - 1.1 + .1 * i for i in range(11)]; sl = lambda t: -d * math.sin(math.radians(turn(t)))
-    suck, press, back = 'M182 96V206', 'M206 232H276V222H492V182', 'M360 148V36H206'
-    for p_ in (suck, press, back): pipe(A, p_, 10, DARK)
-    A.add(f'<path d="{suck}" fill="none" stroke="{OILS}" stroke-width="10"/>'); feed(A, press, 3.3, 5.8, HIGH, 10, n=34, gap=16); feed(A, back, 9.6, 11, OILS, 10, n=34, gap=16, dot='#7a5a10')
-    dots(A, suck, '#7a5a10', 16, 30, lambda t: on(t, 3, T, T), [0, 3, 3.2, T], 4.5)
-    A.add(f'<rect x="146" y="22" width="72" height="80" rx="8" fill="#fff" stroke="{DARK}" stroke-width="5"/><rect x="150" y="52" width="64" height="46" rx="4" fill="{OILS}"/><rect x="164" y="10" width="36" height="13" rx="4" fill="{DARK}"/>')
-    # front axle from above
-    A.add(f'<path d="M{XL} {Y}H{XR}" stroke="{STEEL}" stroke-width="15"/>')
-    for x in (XL, XR): A.move(f'<path d="M0 0V{d}" stroke="{DARK}" stroke-width="9" stroke-linecap="round"/><rect x="-18" y="-46" width="36" height="92" rx="9" fill="#23282e"/>' + ''.join(f'<path d="M-13 {y}L0 {y + 6}L13 {y}" fill="none" stroke="#8b949c" stroke-width="3.500"/>' for y in range(-36, 38, 14)) + f'<circle r="6.500" fill="#fff" stroke="{DARK}" stroke-width="3"/>', lambda t, x=x: {'transform': at(x, Y, turn(t) + .001)}, {'transform': at(x, Y, 24)}, tt)
-    # steering gear: oil on the right of the piston pushes it to the left
-    A.add(f'<path d="M{CX} 184V276" stroke="#7b858e" stroke-width="13"/><path d="M{CX} 184V276" stroke="#fff" stroke-opacity=".5" stroke-width="4"/>')
-    A.add(f'<rect x="342" y="142" width="168" height="44" rx="8" fill="{OILS}" stroke="{DARK}" stroke-width="5"/>')
-    A.move(f'<rect x="0" y="145" width="150" height="38" fill="{HIGH}"/>', lambda t: {'transform': f'translate({f(CX + sl(t) + 8)}px,0px) scale({f((507 - CX - sl(t) - 8) / 150)},1)', 'opacity': f(ramp(t, 5.7, 6.2) * (1 - ramp(t, T - 1.1, T - .4)))}, {'transform': f'translate({CX - 24.5}px,0px) scale(.7,1)', 'opacity': '1'}, tt + [5.7, 5.9, T - .4])
-    A.move(f'<path d="M{XL} {Z}H{XR}" stroke="{DARK}" stroke-width="9"/><rect x="{CX - 8}" y="145" width="16" height="38" fill="{MAIN}" stroke="{DARK}" stroke-width="2.500"/>' + ''.join(f'<circle cx="{x}" cy="{Z}" r="8" fill="#fff" stroke="{DARK}" stroke-width="4"/>' for x in (XL, XR)), lambda t: {'transform': at(sl(t), d * (math.cos(math.radians(turn(t))) - 1))}, {'transform': at(-32.5, -6.9)}, tt)
-    A.move(f'<circle r="34" fill="none" stroke="{DARK}" stroke-width="10"/><path d="M-32 3H32M0 3V32" stroke="{DARK}" stroke-width="9"/><circle r="10" fill="{MAIN}"/><path d="M-5 -34H5" stroke="{AMBER}" stroke-width="10"/>', lambda t: {'transform': at(CX, 284, 4 * turn(t) + .001)}, {'transform': at(CX, 284, 96)}, tt)
-    # engine, belt and pump
-    A.add(f'<path d="M14 118H112V300H14Z" fill="{STEEL}" stroke="{DARK}" stroke-width="5" stroke-linejoin="round"/>')
-    for i in range(2): A.add(f'<rect x="{23 + 42 * i}" y="130" width="36" height="58" fill="#fff"/>'); A.move(f'<rect x="{23 + 42 * i}" y="132" width="36" height="17" fill="#7b858e"/>', lambda t, i=i: {'transform': at(0, 18 + 16 * math.cos(2 * math.pi * t / 1.3 + math.pi * i))}, {'transform': at(0, 30 * i)}, [1.3 * k / 8 for k in range(81)])
-    A.move(f'<circle cx="182" cy="232" r="34" stroke="{DARK}" stroke-width="5"/>', lambda t: {'fill': blend('#e4e6f3', '#ffd9a8', on(t, *W[1], T))}, {'fill': '#e4e6f3'}, [0, 3, 3.2, 5.8, 6])
-    belt = 'M66 205H182A27 27 0 0 1 182 259H66A27 27 0 0 1 66 205Z'; A.add(f'<path d="{belt}" fill="none" stroke="#23282e" stroke-width="8"/>'); A.move(f'<path d="{belt}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-dasharray="7 11"/>', lambda t: {'stroke-dashoffset': f(-18 * 100 * t / T)}, {'stroke-dashoffset': '0'}, [0, T])
-    for x in (66, 182): A.move(f'<circle r="23" fill="#7b858e" stroke="{DARK}" stroke-width="3"/>' + ''.join(f'<path d="M0 -8V-18" transform="rotate({k * 60})" stroke="#fff" stroke-width="4"/>' for k in range(6)) + f'<circle r="5" fill="{DARK}"/>', lambda t, x=x: {'transform': at(x, 232, .01 + 60 * 63 * t / T)}, {'transform': at(x, 232)}, [0, T])
-    for n, x, y in ((1, 124, 282), (2, 240, 254), (3, 470, 250), (4, 280, 60)): num(A, n, x, y, *W[n - 1])
-    A.steps(W); A.save()
 
 def pulling():
     A = Anim('pulling', 600, 280, 17.5); T, P = A.dur, 3.5; W = [(P * i, P * i + P) for i in range(5)]
@@ -1633,35 +1219,9 @@ def springs():
     for n, x in ((1, 24), (2, 230), (3, 436)): num(A, n, x, 28, *W[n - 1])
     A.steps(W); A.save()
 
-def tire_air():
-    A = Anim('tire-air', 620, 290, 12); T = A.dur; W = [(0, 4), (4, 8), (8, 12)]; G = 236
-    A.add(f'<path d="M10 {G}H610V276H10Z" fill="{ASPHALT}"/>')
-    shapes = ('M-44 88Q-50 104 -74 130Q-92 156 -84 196Q-80 212 -66 212Q0 196 66 212Q80 212 84 196Q92 156 74 130Q50 104 44 88Z',
-              'M-44 88Q-52 100 -62 124Q-74 156 -70 184Q-64 196 -50 202Q0 226 50 202Q64 196 70 184Q74 156 62 124Q52 100 44 88Z',
-              'M-44 88Q-52 100 -66 126Q-80 156 -76 194Q-74 212 -58 212H58Q74 212 76 194Q80 156 66 126Q52 100 44 88Z')
-    inner = ('M-32 92Q-40 108 -60 134Q-72 158 -66 184Q0 170 66 184Q72 158 60 134Q40 108 32 92Z', 'M-32 92Q-40 104 -48 128Q-58 154 -54 176Q0 200 54 176Q58 154 48 128Q40 104 32 92Z', 'M-32 92Q-40 104 -52 130Q-62 156 -58 188H58Q62 156 52 130Q40 104 32 92Z')
-    for i, x in enumerate((104, 310, 516)):
-        k = len(A.body); act = lambda t, i=i: on(t, *W[i], T); wt = [0, W[i][0], W[i][0] + .2, W[i][1] - .2, W[i][1]]
-        dy = G - (212 if i != 1 else 214); col = OK if i == 2 else NO
-        A.add(f'<path d="{shapes[i]}" fill="#23282e"/><path d="{inner[i]}" fill="#d9eefa"/><path d="M-48 78H48V94H-48Z" fill="#8b949c" stroke="{DARK}" stroke-width="3"/><rect x="-14" y="58" width="28" height="22" fill="#7b858e"/>')
-        for g in range(3):                                                             # air: few or many dots pushing about, in three groups
-            A.move(''.join(f'<circle cx="{1.35 * 7 * math.sqrt(j + .6) * math.cos(2.4 * j):.1f}" cy="{146 + 7 * math.sqrt(j + .6) * math.sin(2.4 * j):.1f}" r="4.500" fill="#5aaee0"/>' for j in range(g, (5, 16, 10)[i], 3)), lambda t, g=g: {'transform': at(4 * math.sin(2 * math.pi * t / 2 + 2.1 * g), 4 * math.cos(2 * math.pi * t / 2 + 2.1 * g))}, {'transform': at(0, 0)}, [.25 * z for z in range(49)])
-        worn = ('M-84 192Q-82 212 -66 212Q-52 208 -38 206M84 192Q82 212 66 212Q52 208 38 206', 'M-34 208Q0 220 34 208', 'M-64 211H64')[i]
-        A.move(f'<path d="{worn}" fill="none" stroke="{col}" stroke-width="10" stroke-linecap="round"/>', lambda t, act=act: {'opacity': f(.35 + .65 * act(t) * (.7 + .3 * math.cos(2 * math.pi * t / .8)))}, {'opacity': '1'}, sorted(wt + [W[i][0] + .2 * z for z in range(20)]))
-        if i < 2:
-            for j in range(6):
-                sx = ((-1 if j % 2 else 1) * (66 + 4 * (j % 3))) if i == 0 else (j - 2.5) * 10; vx = (1 if sx > 0 else -1) * (14 + 5 * (j % 3)); ph = lambda t, j=j: (t / .8 + j / 6) % 1
-                A.move('<rect x="-3" y="-2" width="7" height="4" rx="1" fill="#8b949c"/>', lambda t, sx=sx, vx=vx, ph=ph, act=act: {'transform': at(sx + vx * ph(t), 212 - 12 * math.sin(math.pi * ph(t)) + 14 * ph(t), 200 * ph(t) + 1), 'opacity': f(act(t) * (1 - ph(t)))}, {'opacity': '0'}, [0] + sorted({W[i][0] + z / 5 for z in range(21)} | {z for c in range(12) for z in (.8 * (c - j / 6) + .001, .8 * (c + 1 - j / 6) - .001) if W[i][0] < z < W[i][1]}) + [T])
-        b = ''.join(A.body[k:]); del A.body[k:]; A.add(f'<g transform="translate({x} {dy})">{b}</g>')
-        # gauge
-        gx, gy = x + 58, 46; na = (-85, 85, 0)[i]; A.add(f'<circle cx="{gx}" cy="{gy}" r="32" fill="#fff" stroke="{DARK}" stroke-width="5"/><path d="M{gx - 9.200} {gy - 21.200}A23 23 0 0 1 {gx + 9.200} {gy - 21.200}" fill="none" stroke="{OK}" stroke-width="7"/>')
-        A.move(f'<path d="M0 6V-20" stroke="{RED}" stroke-width="5" stroke-linecap="round"/><circle r="5" fill="{DARK}"/>', lambda t, na=na, gx=gx: {'transform': at(gx, gy, na + .01 + 2.5 * math.sin(2 * math.pi * t / .75))}, {'transform': at(gx, gy, na)}, [.75 * z / 6 for z in range(97)]); num(A, i + 1, x - 66, 40, *W[i])
-        show(A, f'<g transform="translate({x - 66} 84)">{badge(i == 2)}</g>', W[i][0] + .6, W[i][1])
-    A.steps(W); A.save()
-
 def car_systems_last():
     global MAIN; keep, MAIN = MAIN, '#4d5194'
-    power_steering(); pulling(); disc_brake(); brake_air(); handbrake(); springs(); tire_air(); MAIN = keep
+    pulling(); disc_brake(); brake_air(); handbrake(); springs(); MAIN = keep
 
 # ── Road rules, second round (lessons 2.1–2.3, checked against Regulation 557/2024) ──
 def dash_scroll(A, d, dist, times, col='#fff', w=4, dash=(26, 18), still='0'):
@@ -1785,25 +1345,6 @@ def emergency():
     show(A, span(190, 470, 186, '≥ 100 m'), 7.4, 12.8, '1'); tick(A, True, 150, 110, 8, 12.6, '1'); A.steps(W); A.save()
 
 # ── Safe driving, second round (lessons 3.1, 3.3, 3.4) ───────────────────────
-def taking_in():
-    A = Anim('taking-in', 640, 270, 12); T = A.dur; W = [(0, 4), (4, 8), (8, 12)]; keep = lambda t: 1 - .82 * (ramp(t, 4.3, 5) - ramp(t, T - .4, T)); kt = [0, 4.3, 4.5, 4.65, 4.8, 5, T - .4, T - .2, T]
-    light = f'<rect x="-20" y="-40" width="40" height="80" rx="9" fill="#1d2126"/><circle cy="-24" r="10" fill="{LAMP["red"]}"/><circle r="10" fill="#4a4a3a"/><circle cy="24" r="10" fill="#33463a"/>'
-    cup = f'<path d="M-22 -4H16V18Q16 28 4 28H-10Q-22 28 -22 18Z" fill="#fff" stroke="{DARK}" stroke-width="4"/><path d="M16 2q13 0 13 9t-13 9" fill="none" stroke="{DARK}" stroke-width="4"/><path d="M-14 -12q-6 -8 0 -14t0 -14M4 -12q-6 -8 0 -14t0 -14" fill="none" stroke="#a88462" stroke-width="4" stroke-linecap="round"/>'
-    horn = f'<path d="M-26 -9H-10L12 -24V24L-10 9H-26Z" fill="{MAIN}"/><path d="M20 -12q8 12 0 24M29 -20q14 20 0 40" fill="none" stroke="{MAIN}" stroke-width="4" stroke-linecap="round"/>'
-    A.move(f'<g transform="translate(66 142)">{cup}</g><g transform="translate(62 224)">{horn}</g>', lambda t: {'opacity': f(keep(t))}, {'opacity': '.25'}, kt)
-    show(A, f'<circle cx="66" cy="52" r="51" fill="none" stroke="{MAIN}" stroke-width="6"/>', 4.4, T - .1, '1'); A.add(f'<g transform="translate(66 52)">{light}</g>')
-    # head from the side
-    A.add(f'<path d="M296 270V226Q258 232 258 204V190L250 184L254 178L240 170Q236 165 241 158L257 134Q252 48 336 46Q424 48 418 136Q416 176 400 196V270Z" fill="{SKIN}"/><path d="M262 104Q262 34 338 32Q438 34 430 142Q428 170 408 190Q392 184 390 150L378 118Q330 122 262 104Z" fill="#241a16"/><path d="M280 270V252Q340 236 416 252V270Z" fill="{MAIN}"/><path d="M262 199H280" stroke="#4c2f1f" stroke-width="4" stroke-linecap="round"/>')
-    A.add(f'<path d="M266 138Q278 126 292 138Q278 148 266 138Z" fill="#fff"/><circle cx="275" cy="138" r="5" fill="#1b2026"/><path d="M264 122Q278 114 294 122" fill="none" stroke="#241a16" stroke-width="5" stroke-linecap="round"/><path d="M352 134q24 -10 24 14t-20 24z" fill="#a06d49" stroke="#5e3d28" stroke-width="3"/>')
-    brain = 'M300 84Q296 58 326 60Q344 44 366 58Q396 56 396 84Q398 106 372 106Q352 116 334 106Q304 110 300 84Z'
-    A.move(f'<path d="{brain}" stroke="#fff" stroke-width="4"/><path d="M322 74q10 8 22 0M350 70v24M364 78q10 8 20 0M314 92q12 6 22 -2" fill="none" stroke="#fff" stroke-width="3.500"/>', lambda t: {'fill': blend('#d98ca0', MAIN, on(t, *W[2], T))}, {'fill': MAIN}, [0, 8, 8.1, 8.2, T - .2, T - .1, T])
-    pe, pn, pr_ = 'M122 54Q212 66 262 134', 'M106 144Q170 150 232 166', 'M112 226Q210 252 352 168'
-    A.add(f'<path d="{pe}" fill="none" stroke="#b9c0c6" stroke-width="3" stroke-dasharray="4 8"/>'); A.move(f'<path d="{pn}{pr_}" fill="none" stroke="#b9c0c6" stroke-width="3" stroke-dasharray="4 8"/>', lambda t: {'opacity': f(keep(t))}, {'opacity': '.25'}, kt)
-    dots(A, pe, LAMP['red'], 30, 40, lambda t: 1, [0, T], 6, '1'); dots(A, pn, '#a88462', 30, 40, lambda t: 1 - on(t, 4.3, T - .1, T), [0, 4.3, 4.6, T - .3, T], 5, '0'); dots(A, pr_, MAIN, 30, 40, lambda t: 1 - on(t, 4.3, T - .1, T), [0, 4.3, 4.6, T - .3, T], 5, '0')
-    # what it means
-    bub = f'<circle cx="436" cy="66" r="6" fill="#fff" stroke="{MAIN}" stroke-width="3"/><circle cx="455" cy="70" r="9" fill="#fff" stroke="{MAIN}" stroke-width="3"/><rect x="472" y="24" width="160" height="150" rx="22" fill="#fff" stroke="{MAIN}" stroke-width="4"/><path d="M484 92H620V156H484Z" fill="{ASPHALT}"/>' + ''.join(f'<rect x="586" y="{y}" width="24" height="7" fill="#fff"/>' for y in (96, 109, 122, 135, 148)) + f'<path d="M576 94V154" stroke="#fff" stroke-width="5"/><rect x="528" y="34" width="48" height="48" rx="11" fill="#1d2126"/><circle cx="552" cy="58" r="16" fill="{LAMP["red"]}"/><ellipse cx="547" cy="51" rx="6" ry="4" fill="#fff" opacity=".45"/>'
-    show(A, bub, 8.2, T, '1'); ride(A, car(GREEN), Route((502, 124), (542, 124)), [(8.5, 0), (9.8, 40), (T - .05, 40)], 40, .72, gone=(T - .3, T - .05)); num(A, 1, 156, 26, *W[0]); num(A, 2, 18, 104, *W[1]); num(A, 3, 452, 28, *W[2]); A.steps(W); A.save()
-
 def drunk_driver():
     A = Anim('drunk-driver', 640, 250, 16); T = A.dur; W = [(4 * i, 4 * i + 4) for i in range(4)]; A.add(road(250, 48, 226, ((60, 18, 11), (200, 20, 10), (540, 18, 11)))); A.add(lanes('M0 137H640', AMBER, 5, '30 20')); LN = 182
     wave = lambda x0, x1, y, amp, per=170: Route(*[(x, y + amp * math.sin(2 * math.pi * (x - x0) / per), 6) for x in range(x0, x1 + 1, 17)])
@@ -1836,11 +1377,12 @@ def aggressive_driver():
 def rules_and_safety():
     global MAIN; keep, MAIN = MAIN, '#0d6a54'
     flashing_lights(); painted_marks(); left_turn(); high_beams(); breakdown(); emergency()
-    MAIN = '#2a62a3'; taking_in(); drunk_driver(); aggressive_driver(); MAIN = keep
+    MAIN = '#2a62a3'; drunk_driver(); aggressive_driver(); MAIN = keep
 
 if __name__ == '__main__':
-    four_stroke(); four_stroke(diesel=True); two_stroke(); flywheel(); petrol_path(); diesel_path(); water_cooling(); oil_path(); car_systems();
-    camshaft(); piston_rings(); turbocharger(); carburettor(); air_filters(); radiator_cap(); air_cooling(); overheating(); dipstick()
+    four_stroke(); four_stroke(diesel=True); two_stroke(); flywheel(); car_systems()
+    piston_rings(); air_filters(); overheating()
     car_systems_more()
     car_systems_last(); rules_and_safety()
     both_lines(); crosswalk(); dashed(); solid(); one_way(); island(); vehicle_lights(); pedestrian_lights(); police_all()
+    import draw_cars; draw_cars.main()      # fuel, electricity and cooling water, inside a see-through car

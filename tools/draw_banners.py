@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Draw the course cover banners (anim/banner-<course>.svg). Each scene stands on the cover's road:
 the ground line is the bottom of the picture. Looping motion, still picture for print. Stdlib only."""
-from draw_anims import Anim, at, fade, f
+import math
+from draw_anims import Anim, at, fade, ramp, f
+import car3d as C, draw_cars as K               # the see-through car of the lessons, used by rules()
 
 W, H = 600, 420
 ASPHALT, AMBER, INK, RED, BLUE, GREEN = '#2a3037', '#f2b111', '#1b2026', '#e0222b', '#0a74c2', '#1f9d55'
@@ -40,14 +42,36 @@ def signs():
     return A
 
 def rules():
-    A = Anim('banner-rules', W, H, 10); A.add(SHADE + hills()); cloud(A, 60, 40, 1, 36)
-    A.add('<g fill="#fff" opacity=".2"><path d="M40 420V250H130V420ZM140 420V300H210V420Z"/></g>')
-    A.add(''.join(f'<rect x="{x}" y="398" width="20" height="22" fill="#fff"/>' for x in range(318, 470, 34)))
-    side_car(A, 40, AMBER, 1, 0)
-    light(A, 515, 120, lambda t: 0 if t < 6 else 2 if t < 9 else 1)
-    # a person crossing on the zebra while the drivers have red
-    A.move(f'<circle cy="-112" r="17" fill="#8a5a3c"/><path d="M-15-92H15L12-48H-12Z" fill="{BLUE}"/><path d="M-6-50-18-4M6-50 18-4M-13-86-28-60M13-86 28-62" stroke="{INK}" stroke-width="10" stroke-linecap="round" fill="none"/>',
-           lambda t: {'transform': at(320 + 140 * min(1, t / 5.6), H), 'opacity': f(fade(t, .1, 5.8, .5))}, {'transform': at(380, H), 'opacity': '1'})
+    """Red: the car waits behind the line and a person crosses. Green: the car drives on, and the next one stops at red.
+    Drawn twice as large and scaled down, so that the lines of the car stay fine."""
+    T = 12; A = Anim('banner-rules', W, H, T); A.add(SHADE); cloud(A, 60, 40, 1, 36); cloud(A, 420, 18, .8, -30)
+    C.DIST, C.FOC, C.TX, C.TZ, C.OX, C.OY = 17, 122 * 17, 1.35, .5, 612, 520; C.LINE, C.SOFT = '#59636c', '#a3802a'
+    x0, x1, n, g = -2.5, 5.0, 1.75, .22; top = lambda m: C.poly([(x0 - m, -n - m, 0), (x1 + m, -n - m, 0), (x1 + m, n + m, 0), (x0 - m, n + m, 0)])
+    side = C.poly([(x0 - g, -n - g, 0), (x0 - g, n + g, 0), (x1 + g, n + g, 0), (x1 + g, n + g, -.22), (x0 - g, n + g, -.22), (x0 - g, -n - g, -.22)])
+    A.add(f'<g transform="scale(.5)"><path d="{side}" fill="#8e99a3" stroke="#8e99a3" stroke-width="6" stroke-linejoin="round"/><path d="{top(g)}" fill="#dfe5e9" stroke="#dfe5e9" stroke-width="6" stroke-linejoin="round"/><path d="{top(0)}" fill="#353d46"/>')
+    bar = lambda a, b, c, d: f'<path d="{C.poly([(a, c, 0), (b, c, 0), (b, d, 0), (a, d, 0)])}" fill="#fff"/>'
+    A.add(''.join(bar(-1.95, -.75, -1.68 + .505 * k, -1.41 + .505 * k) for k in range(7)) + bar(-.42, -.28, -1.65, 1.65))
+    # the light on the far kerb, at the stop line
+    on = lambda t: 0 if t < 6 or t >= 10 else 2 if t < 9 else 1; p, q = C.P(-.35, -1.9, 0), C.P(-.35, -1.9, 2.3)
+    A.add(f'<path d="M{C.F(p)}L{C.F(q)}" stroke="#c9d0d6" stroke-width="15" stroke-linecap="round"/><rect x="{q[0] - 48:.0f}" y="{q[1] - 236:.0f}" width="96" height="246" rx="26" fill="{INK}" stroke="#fff" stroke-width="7"/>')
+    for i, col in enumerate((RED, AMBER, GREEN)):
+        cx, cy = q[0], q[1] - 190 + 77 * i; A.add(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="31" fill="#3a4149"/>')
+        A.move(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="54" fill="{col}" opacity=".35"/><circle cx="{cx:.0f}" cy="{cy:.0f}" r="31" fill="{col}"/><circle cx="{cx - 10:.0f}" cy="{cy - 10:.0f}" r="8" fill="#fff" opacity=".6"/>', lambda t, i=i: {'opacity': f(1 if on(t) == i else 0)}, {'opacity': '1' if i == 0 else '0'}, [0, 5.98, 6, 8.98, 9, 9.98, 10])
+    # the car waits, drives on at green, and the next one rolls up to the line
+    go = lambda t: 0 if t <= 6.5 else -3.4 * ((t - 6.5) / 2) ** 2 if t < 8.5 else -3.4 if t < 8.8 else 1.1 * (1 - ramp(t, 9, 11.2))
+    see = lambda t: 1 - ramp(t, 7.7, 8.4) + ramp(t, 8.9, 9.6); mv = [0, 6.5] + [6.5 + .2 * k for k in range(1, 11)] + [8.78, 8.8] + [9 + .2 * k for k in range(12)]
+    a, b = C.P(0, 0, 0), C.P(1, 0, 0); k0 = len(A.body); K.D.MAIN = '#0d6a54'
+    A.add(C.car().replace('#e6e9ec', 'rgba(0,0,0,.28)').replace('#fbfcfd', '#ffd65f').replace('#f1f3f6', '#f6b91c').replace('fill-opacity=".78"', ''))
+    for x in (C.FX, C.RX): K.rolling(A, x, lambda t: go(t) / .325 * 57.3, mv)
+    body = ''.join(A.body[k0:]); del A.body[k0:]
+    A.move(body, lambda t: {'transform': at((b[0] - a[0]) * go(t), (b[1] - a[1]) * go(t)), 'opacity': f(see(t))}, {'transform': at(0, 0), 'opacity': '1'}, mv + [7.7, 8.05, 8.4, 8.9, 9.25, 9.6])
+    # a person walks over the crossing while the car waits (nearer to us than the car, so drawn after it)
+    w0, w1 = C.P(-1.35, -1.95, 0), C.P(-1.35, 1.95, 0); walk = lambda t: max(0, min(1, (t - .3) / 4.9)); swing = lambda y, d: lambda t: {'transform': f'translate(0px,{y}px) rotate({f(d * math.sin(2 * math.pi * t))}deg)'}
+    leg = lambda d, c: K.spin(A, f'<path d="M0 0L3 52L2 104" fill="none" stroke="{c}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M-4 112H22" stroke="{INK}" stroke-width="16" stroke-linecap="round"/>', swing(-118, 24 * d), 1)
+    arm = lambda d, c: K.spin(A, f'<path d="M0 0L4 66" stroke="{c}" stroke-width="17" stroke-linecap="round"/><circle cx="5" cy="76" r="10" fill="#8a5a3c"/>', swing(-204, -26 * d), 1)
+    who = arm(-1, '#c9572f') + leg(-1, '#243447') + leg(1, '#2f4560') + f'<rect x="-25" y="-222" width="50" height="112" rx="22" fill="#e8743b"/><circle cy="-250" r="28" fill="#8a5a3c"/><path d="M-29 -250A29 29 0 0 1 29 -252Q8 -262 -8 -256Q-20 -252 -29 -250Z" fill="{INK}"/>' + arm(1, '#f08a52')
+    A.move(f'<ellipse rx="44" ry="15" fill="#000" opacity=".25"/>{who}', lambda t: {'transform': at(w0[0] + (w1[0] - w0[0]) * walk(t), w0[1] + (w1[1] - w0[1]) * walk(t)), 'opacity': f(ramp(t, 0, .5) * (1 - ramp(t, 5.0, 5.5)))}, {'transform': at((w0[0] + w1[0]) / 2, (w0[1] + w1[1]) / 2), 'opacity': '1'}, [0, .25, .3, .5, 5.0, 5.2, 5.5])
+    A.add('</g>')
     return A
 
 def safety():
