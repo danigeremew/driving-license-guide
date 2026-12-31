@@ -51,11 +51,9 @@ small { font-size: .8em; color: var(--muted); }
 .m-panel a, .m-panel span { display: block; padding: 8px 12px; border-radius: 8px; text-decoration: none; color: var(--ink); line-height: 1.4; }
 .m-panel a:hover { background: var(--brand-tint); }
 .m-panel { max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); overflow-y: auto; }
-.m-present p { margin: 0; padding: 6px 12px 2px; font-weight: 700; }
-.m-present b { color: var(--brand); margin-right: 4px; }
-.m-course summary { cursor: pointer; padding: 7px 12px; border-radius: 8px; }
-.m-course summary:hover { background: var(--brand-tint); }
-.m-course .m-deck { padding-left: 26px; font-size: 14px; }
+.m-panel a.m-whole { background: var(--brand); color: #fff; font-weight: 700; text-align: center; margin-bottom: 4px; }
+.m-panel a.m-whole:hover { background: var(--brand-dark); }
+.m-whole small { display: block; font-weight: 400; color: #fff; }
 .m-present + .lang-switch { border-top: 1px solid var(--rule); margin-top: 6px; padding-top: 6px; }
 .lang-switch span { font-weight: 700; color: var(--brand); }
 .lang-switch span::after { content: "✓"; float: right; }

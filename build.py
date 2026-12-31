@@ -14,8 +14,9 @@ Inputs:  content/<lang>/<course>/<lesson id>-<slug>.md   lesson text
 Output:  site/ (Amharic at the root, English under /en/). Deploy this folder.
 Only the Python standard library is used.
 """
-import html, math, re, shutil, sys
+import html, json, math, re, shutil, sys
 from pathlib import Path
+from slide_art import ART
 
 ROOT = Path(__file__).parent
 OUT = ROOT / 'site'
@@ -405,18 +406,12 @@ def lang_switch(lang, rel, up):
         else:
             target = rel if rel in PAGES[other] else 'index.html'
             out.append(f'<a href="{up}{PREFIX[other]}{target}" hreflang="{other}" lang="{other}">{T[other]["lang_name"]}</a>')
-    label = tr(lang, 'በስላይድ አሳይ', 'Present')
+    label = tr(lang, 'ስላይድ አሳይ', 'Present slide')
     here = [c for c in COURSES if rel == course_rel(c[0])] or (COURSES if rel == 'index.html' else [])
-    groups = []
-    for ck, cno, cam, cen, _, _ in here:
-        links = ''.join(f'<a class="m-deck" href="{up}{PREFIX[lang]}present/{l[1]}.html"><b>{l[1]}</b> {esc(tr(lang, l[3], l[4]))}</a>'
-                        for l in built_lessons(lang) if l[0] == ck)
-        if links: groups.append((cno, tr(lang, cam, cen), links))
-    if len(groups) > 1:            # home page: one fold per course
-        decks = ''.join(f'<details class="m-course"><summary>{no}. {esc(n)}</summary>{x}</details>' for no, n, x in groups)
-    else:
-        decks = ''.join(x for _, _, x in groups)
-    if decks: decks = f'<div class="m-present"><p>▶ {label}</p>{decks}</div>'
+    decks = ''.join(f'<a class="m-whole" href="{up}{PREFIX[lang]}present/{ck}.html">▶ {label}'
+                    f'<small>{T[lang]["course"]} {cno} · {esc(tr(lang, cam, cen))}</small></a>'
+                    for ck, cno, cam, cen, _, _ in here if any(l[0] == ck for l in built_lessons(lang)))
+    if decks: decks = f'<div class="m-present">{decks}</div>'
     return (f'<details class="menu"><summary aria-label="{T[lang]["menu"]}"><span></span></summary><div class="m-panel">{decks}'
             f'<nav class="lang-switch" aria-label="Language">{"".join(out)}</nav></div></details>')
 
@@ -583,25 +578,36 @@ def redirect(lang, rel, target):
 ''')
 
 # ── Slides (16:9) ────────────────────────────────────────────────────────────
-def build_deck(lang, ck, lid, slug, lam, len_):
+def build_deck(lang, ck):
+    """present/<course>.html: every lesson of the course, then all its practice questions."""
     t = T[lang]
-    rel = f'present/{lid}.html'
+    lessons = [l for l in built_lessons(lang) if l[0] == ck]
+    if not lessons: return
+    rel = f'present/{ck}.html'
     up = depth_up(lang, rel)
     _, cno, cam, cen, _, _ = course_of(ck)
-    name, cname = tr(lang, lam, len_), tr(lang, cam, cen)
-    _, body = read_md(lesson_file(lang, ck, lid, slug))
-    content, _ = render_blocks(body, {'up': up, 'lang': lang})
-    qs = lesson_questions(lang, ck, lid)
+    cname = tr(lang, cam, cen)
+    parts, used, names = [], set(), dict.fromkeys(['sl-quiz', 'sl-remember'])
+    for _, lid, slug, lam, len_, *_ in lessons:
+        for entry in ART.get(lid, {}).values(): names.update(dict.fromkeys(n.split('@')[0] for n in entry))
+        _, body = read_md(lesson_file(lang, ck, lid, slug))
+        content, _ = render_blocks(body, {'up': up, 'lang': lang}, used)
+        parts.append(f'<div data-lid="{lid}" data-title="{esc(tr(lang, lam, len_))}" data-art="{esc(json.dumps(ART.get(lid, {})))}">{content}</div>')
+    qs = [q for lid in [l[1] for l in lessons] + ['test'] for q in lesson_questions(lang, ck, lid)]
+    if qs: parts.append(f'<div data-lid="" data-title="{esc(t["quiz"])}" data-quiz>{questions_list(lang, qs)}</div>')
+    art = ''.join(f'<template data-art="{n}">{anim_svg(n, "")}</template>' for n in names)
     other = next(o for o in LANGS if o != lang)
     words = {'quiz': t['quiz'], 'answer': t['answer'], 'slides': tr(lang, 'ርዕሶች', 'Topics'),
              'full': tr(lang, 'ሙሉ ማያ', 'Full screen'), 'exit': tr(lang, 'ውጣ', 'Exit')}
     data = ''.join(f' data-{k}="{esc(v)}"' for k, v in words.items())
-    write(lang, rel, f'''{head_html(lang, f"{lid} {name} · {t['site']}", up)}
+    write(lang, rel, f'''{head_html(lang, f"{cname} · {t['site']}", up)}
 <link rel="stylesheet" href="{up}assets/present.css">
-<body class="present"{data} data-title="{esc(name)}" data-kicker="{esc(f"{t['course']} {cno} · {cname}")}" data-lid="{lid}"
- data-exit-to="{up}{PREFIX[lang]}{course_rel(ck)}#{anchor(lid)}" data-other="{up}{PREFIX[other]}{rel}" data-other-name="{T[other]['lang_name']}">
+<body class="present c-{ck}"{data} data-course="{esc(cname)}" data-kicker="{esc(f"{t['course']} {cno}")}"
+ data-exit-to="{up}{PREFIX[lang]}{course_rel(ck)}" data-other="{up}{PREFIX[other]}{rel}" data-other-name="{T[other]['lang_name']}">
 <div id="stage"></div>
-<template id="src">{content}{questions_list(lang, qs) if qs else ''}</template>
+<template data-art="banner">{anim_svg(f"banner-{ck}", "")}</template>
+<template id="src">{''.join(parts)}</template>
+{art}
 <script src="{up}assets/present.js" defer></script>
 </body>
 </html>
@@ -657,8 +663,7 @@ def main():
         build_home(lang)
         for ck, *_ in COURSES:
             build_course(lang, ck); build_test(lang, ck)
-        for ck, lid, slug, lam, len_, *_ in built_lessons(lang):
-            build_deck(lang, ck, lid, slug, lam, len_)
+        for ck, *_ in COURSES: build_deck(lang, ck)
         for ck, lid, slug, *_ in built_lessons(lang):
             redirect(lang, lesson_rel(ck, lid, slug), f'index.html#{anchor(lid)}')
             if lesson_questions(lang, ck, lid):
