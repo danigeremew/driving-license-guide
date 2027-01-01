@@ -182,6 +182,7 @@ var Place = (function () {
     if (flow.parentNode) flow.parentNode.removeChild(flow);   // keep ids unique once pages exist
     number();
     watchAnims();
+    document.dispatchEvent(new Event('paged'));
   }
 
   // Looping pictures play only while they are on screen.

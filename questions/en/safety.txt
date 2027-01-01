@@ -7,16 +7,19 @@
 ? What we call the science that studies the behavior drivers show while driving is driving psychology.
 - True
 - False
+= A
 src: beh 8 #1
 
 ? Driving psychology studies the driving task of drivers.
 - True
 - False
+= A
 src: beh 8 #2
 
 ? Ethics is a field of study that studies behavior.
 - True
 - False
+= A
 src: beh 8 #3
 
 ? Driving psychology is a science that studies the system of thinking.
@@ -27,31 +30,37 @@ src: beh 8 #4
 ? Driving psychology encourages keeping to the speed limit.
 - True
 - False
+= A
 src: beh 8 #5
 
 ? Driving without enough rest is not a behavioral problem.
 - True
 - False
+= B
 src: beh 8 #6
 
 ? Thinking of other road users is one basis of psychology.
 - True
 - False
+= A
 src: beh 8 #7
 
 ? Doing a journey according to a plan does not show behavioral motivation.
 - True
 - False
+= B
 src: beh 9 #8
 
 ? Good conduct is one aim of driving psychology.
 - True
 - False
+= A
 src: beh 9 #9
 
 ? Being ethical means doing to others what we would not want done to ourselves.
 - True
 - False
+= B
 src: beh 9 #10
 
 ? What can be known directly or indirectly?
@@ -59,6 +68,7 @@ src: beh 9 #10
 - Psychology
 - Driving behavior
 - No answer
+= A
 src: beh 9 #11
 
 ? What is the branch of psychology that studies the behavior a driver shows while driving called?
@@ -66,6 +76,7 @@ src: beh 9 #11
 - Driving psychology
 - Driver behavior
 - All are correct
+= B
 src: beh 9 #12
 
 ? Human behavior is the result of ……
@@ -73,11 +84,13 @@ src: beh 9 #12
 - environment
 - A and B
 - No answer
+= C
 src: beh 9 #14
 
 ? A driver with humility has little ability to prevent accidents?
 - True
 - False
+= B
 src: beh 9 #15
 
 ? Which branch scientifically studies behavior, the mind and thinking?
@@ -85,11 +98,13 @@ src: beh 9 #15
 - Psychology
 - Behavior
 - B and C
+= B
 src: beh 10 #16
 
 ? . Should drivers have enough driving skill to prevent accidents?
 - True
 - False
+= A
 src: beh 10 #17
 
 ? Which is the result of an action that shows a person's thinking?
@@ -97,6 +112,7 @@ src: beh 10 #17
 - Behavior
 - Humility
 - All
+= B
 src: beh 10 #18
 
 ? A field of study that studies the behavior of people and animals scientifically.
@@ -104,6 +120,7 @@ src: beh 10 #18
 - Behavior
 - Readiness
 - No answer
+= A
 src: beh 10 #19
 
 ? The field that concerns the principles and rules a professional follows in the profession they are engaged in is:
@@ -111,6 +128,7 @@ src: beh 10 #19
 - Professional ethics
 - Ethics
 - Psychology
+= B
 src: beh 10 #20
 
 ? Which of these is classed as correct driving behavior?
@@ -118,66 +136,79 @@ src: beh 10 #20
 - Anxiety
 - Self-confidence
 - All
+= C
 src: beh 10 #21
 
 ? One should follow and take revenge on a person with violent driving behavior.
 - True
 - False
+= B
 src: beh 11 #22
 
 ? It is proper to do another task with the other hand while driving with one hand.
 - True
 - False
+= B
 src: beh 11 #23
 
 ? Equal shared care for safety is expected from both the driver and the pedestrian.
 - True
 - False
+= A
 src: beh 11 #24
 
 ? The task of driving combines body movement and mental attitude in coordination.
 - True
 - False
+= A
 src: beh 11 #25
 
 ? Learning from driving mistakes is good for drivers.
 - True
 - False
+= A
 src: beh 11 #26
 
 ? Drivers we see doing wrong on the road should be scolded.
 - True
 - False
+= B
 src: beh 11 #26
 
 ? Not giving priority is a sign of aggression.
 - True
 - False
+= A
 src: beh 11 #27
 
 ? Running a traffic light is a sign of lack of patience.
 - True
 - False
+= A
 src: beh 11 #28
 
 ? Not respecting a traffic police officer's hand signal does not show lack of competence.
 - True
 - False
+= B
 src: beh 12 #29
 
 ? Not thinking of others is a problem of behavior, not of competence.
 - True
 - False
+= A
 src: beh 12 #30
 
 ? Not showing family values to other road users is a problem of ethics, not of psychology.
 - True
 - False
+= B
 src: beh 12 #31
 
 ? Not respecting the speed limit shows a lack of awareness.
 - True
 - False
+= A
 src: beh 12 #32
 
 ? What shows a driver with humility?
@@ -185,11 +216,13 @@ src: beh 12 #32
 - Has pity for others
 - Loves himself
 - A and B
+= D
 src: beh 12 #33
 
 ? Driving in a disturbed state of mind is the behavior of an aggressive driver.
 - True
 - False
+= A
 src: beh 12 #34
 
 ? The behavior drivers show while driving is called:
@@ -197,16 +230,19 @@ src: beh 12 #34
 - Ethics
 - Driving psychology
 - All
+= C
 src: beh 12 #35
 
 ? Ethics means behavior.
 - True
 - False
+= B
 src: beh 13 #36
 
 ? Behaviors we inherit from family affect attitude.
 - True
 - False
+= A
 src: beh 13 #37
 
 ? Behavior
@@ -214,11 +250,13 @@ src: beh 13 #37
 - studies the behavior process of people
 - studies the process of mental thinking
 - All
+= D
 src: beh 13 #38
 
 ? The final goal of the science of psychology is to improve behavior.
 - True
 - False
+= A
 src: beh 13 #39
 
 ? What is included in wrong driving behavior?
@@ -226,11 +264,13 @@ src: beh 13 #39
 - Being polite to passengers
 - Obeying the road rules
 - No answer
+= A
 src: beh 13 #40
 
 ? Driving psychology is a very useful result of thinking for drivers.
 - True
 - False
+= A
 src: beh 13 #41
 
 ? Which of these greatly disturbs driving behavior and causes accidents?
@@ -238,6 +278,7 @@ src: beh 13 #41
 - Tiredness
 - Sleep
 - All
+= D
 src: beh 13 #42
 
 ? Obeying the road rules is useful
@@ -245,6 +286,7 @@ src: beh 13 #42
 - to make the movement of traffic peaceful
 - A and B
 - No answer
+= C
 src: beh 14 #43
 
 ? Which is not included in the process of changing behavior?
@@ -252,6 +294,7 @@ src: beh 14 #43
 - Admitting "I have this negative driving behavior"
 - Trying to change negative driving behavior
 - No answer
+= D
 src: beh 14 #44
 
 ? We should respect the road rules:
@@ -259,11 +302,13 @@ src: beh 14 #44
 - because it is a sign of competence
 - to be saved from accidents
 - B and C
+= D
 src: beh 14 #45
 
 ? Improving behavior is not a goal of psychology.
 - True
 - False
+= B
 src: beh 14 #46
 
 ? Which is the cause of behavior?
@@ -271,6 +316,7 @@ src: beh 14 #46
 - Environment
 - A and B
 - No answer
+= C
 src: beh 14 #47
 
 ? What is not a matter of psychology?
@@ -283,6 +329,7 @@ src: beh 14 #48
 ? It is possible to learn about 80% to 90% of the surroundings and gather information about them by hearing.
 - True
 - False
+= B
 src: beh 23 #1
 
 ? Which of these is called matters of driving psychology?
@@ -290,6 +337,7 @@ src: beh 23 #1
 - Gathering information
 - Compassion
 - A and B
+= D
 src: beh 23 #2
 
 ? The process of sending 80-90% of the information from our surroundings through our senses is:
@@ -297,6 +345,7 @@ src: beh 23 #2
 - Attention
 - Understanding
 - All
+= A
 src: beh 23 #3
 
 ? Which is the joint result of maturity, skill, learning and motivation?
@@ -304,6 +353,7 @@ src: beh 23 #3
 - Carelessness
 - Readiness
 - A and B
+= C
 src: beh 23 #4
 
 ? The process that moves behavior within people towards a goal.
@@ -311,6 +361,7 @@ src: beh 23 #4
 - Motivation
 - Carelessness
 - All
+= B
 src: beh 23 #5
 
 ? Expressing inner desire, love and hatred shows:
@@ -318,6 +369,7 @@ src: beh 23 #5
 - Feeling behavior
 - Perceiving behavior
 - No answer
+= A
 src: beh 23 #6
 
 ? The way drivers carry out the process of gathering and interpreting information is by ……
@@ -325,6 +377,7 @@ src: beh 23 #6
 - attention
 - understanding
 - All
+= D
 src: beh 23 #7
 
 ? The function of the senses is:
@@ -332,6 +385,7 @@ src: beh 23 #7
 - understanding
 - A and B
 - No answer
+= A
 src: beh 24 #8
 
 ? Moving off without checking the vehicle is:
@@ -339,11 +393,13 @@ src: beh 24 #8
 - meeting a professional duty
 - A and B
 - No answer
+= A
 src: beh 24 #9
 
 ? Accidents caused by carelessness are very rare.
 - True
 - False
+= B
 src: beh 24 #10
 
 ? What does understanding mean?
@@ -351,6 +407,7 @@ src: beh 24 #10
 - Analysing the selected information
 - A and B
 - No answer
+= B
 src: beh 24 #11
 
 ? What is readiness?
@@ -358,6 +415,7 @@ src: beh 24 #11
 - Motivation
 - A and B
 - No answer
+= C
 src: beh 24 #12
 
 ? Regularly looking in the vehicle's rear-view mirror as needed is classed as …….
@@ -372,11 +430,13 @@ src: beh 24 #13
 - Perceiving
 - Attention
 - Understanding
+= C
 src: beh 25 #14
 
 ? Being careless in making driving decisions and reduced efficiency cause accidents.
 - True
 - False
+= A
 src: beh 25 #15
 
 ? A sign of a driver's readiness is ---------- .
@@ -384,6 +444,7 @@ src: beh 25 #15
 - inspiration
 - A and B
 - No answer
+= C
 src: beh 25 #15
 
 ? A driver who feels ill:
@@ -398,6 +459,7 @@ src: beh 25 #16
 - readiness
 - strengthening information
 - All
+= B
 src: beh 25 #17
 
 ? A driver's physical efficiency can fall because of ……
@@ -405,6 +467,7 @@ src: beh 25 #17
 - ill health
 - A and B
 - No answer
+= C
 src: beh 25 #8
 
 ? We focus by choosing what stands out from the information obtained through the senses, through …… .
@@ -412,6 +475,7 @@ src: beh 25 #8
 - ill health
 - attention
 - No answer
+= C
 src: beh 25 #19
 
 ? Which is the process of gathering and interpreting information?
@@ -419,6 +483,7 @@ src: beh 25 #19
 - Attention
 - Understanding
 - All
+= D
 src: beh 26 #20
 
 ? The way a driver knows there is an unusual sound near the vehicle's engine is:
@@ -426,6 +491,7 @@ src: beh 26 #20
 - Attention
 - Understanding
 - No answer
+= A
 src: beh 26 #21
 
 ? The process by which a driver guesses the cause of an unusual sound near the vehicle's engine is:
@@ -433,6 +499,7 @@ src: beh 26 #21
 - Attention
 - Understanding
 - No answer
+= C
 src: beh 26 #22
 
 ? The way a driver knows of a change in the vehicle or in the surroundings:
@@ -440,11 +507,13 @@ src: beh 26 #22
 - Attention
 - Understanding
 - No answer
+= A
 src: beh 26 #23
 
 ? A driver who makes no effort to learn about the road conditions before starting a journey cannot be called ready.
 - True
 - False
+= A
 src: beh 26 #24
 
 ? Readiness is the result of what?
@@ -452,11 +521,13 @@ src: beh 26 #24
 - Skill
 - Motivation
 - All
+= D
 src: beh 26 #25
 
 ? A driver uses seeing and hearing for up to 90% of understanding the surroundings.
 - True
 - False
+= A
 src: beh 26 #26
 
 ? Readiness means:
@@ -464,6 +535,7 @@ src: beh 26 #26
 - skill
 - motivation
 - All
+= D
 src: beh 27 #27
 
 ? Which is not a skill drivers should have while driving?
@@ -478,6 +550,7 @@ src: beh 27 #28
 - Envy
 - A and B
 - No answer
+= D
 src: beh 27 #29
 
 ? Which includes maturity, motivation and skill?
@@ -485,6 +558,7 @@ src: beh 27 #29
 - Motivation
 - Attention
 - All
+= A
 src: beh 27 #30
 
 ? What is not a matter of psychology?
@@ -492,21 +566,25 @@ src: beh 27 #30
 - Motivation
 - Gathering and interpreting information
 - No answer
+= D
 src: beh 27 #31
 
 ? Understanding means focusing on the selected information from the senses.
 - True
 - False
+= B
 src: beh 27 #32
 
 ? Attention means gathering information through the senses.
 - True
 - False
+= B
 src: beh 27 #33
 
 ? Understanding is the process of receiving information through the senses and sending it to our brain.
 - True
 - False
+= B
 src: beh 27 #34
 
 
@@ -515,86 +593,103 @@ src: beh 27 #34
 ? Respecting traffic signs is a failure of professional ethics.
 - True
 - False
+= B
 src: beh 35 #1
 
 ? Looking after only one's own interests is an unneeded behavior in drivers.
 - True
 - False
+= A
 src: beh 35 #2
 
 ? Lack of composure is an unneeded behavior for drivers.
 - True
 - False
+= A
 src: beh 35 #3
 
 ? Seeing oneself as lower is one of the unneeded behaviors.
 - True
 - False
+= A
 src: beh 35 #4
 
 ? A driver must prepare well before starting a journey.
 - True
 - False
+= A
 src: beh 35 #5
 
 ? The profession of driving is a field of work that makes it possible to give society the proper service, using the knowledge, skill and thinking gained through education and training.
 - True
 - False
+= A
 src: beh 35 #6
 
 ? Drivers are responsible for taking care in advance against accidents that may be caused through ignorance, carelessness, and undisciplined drivers and pedestrians.
 - True
 - False
+= A
 src: beh 35 #7
 
 ? Drivers should take something that wakes them up and keep driving when they feel sleepy.
 - True
 - False
+= B
 src: beh 35 #8
 
 ? Drivers may not drive after taking medicine unless a medical professional has allowed it.
 - True
 - False
+= A
 src: beh 35 #9
 
 ? Trying to attract attention is good behavior in a driver.
 - True
 - False
+= B
 src: beh 36 #10
 
 ? Behavior can be improved through training.
 - True
 - False
+= A
 src: beh 36 #11
 
 ? Respecting human dignity and being forgiving is a benefit of driving psychology.
 - True
 - False
+= A
 src: beh 36 #12
 
 ? Ignoring insults and rude gestures is the practical response of correct driving psychology.
 - True
 - False
+= A
 src: beh 36 #13
 
 ? Reduced motivation causes driving mistakes.
 - True
 - False
+= A
 src: beh 36 #14
 
 ? In driving, it is right to keep the mind alert in order to make the correct decision.
 - True
 - False
+= A
 src: beh 36 #15
 
 ? Wishing that a problem that happened to oneself would happen to others is the right driving behavior.
 - True
 - False
+= B
 src: beh 36 #16
 
 ? A driver with good ethics has no responsibility to protect other road users from exposure to accidents.
 - True
 - False
+= B
 src: beh 37 #17
 
 ? Which is the value of working together and living together?
@@ -602,6 +697,7 @@ src: beh 37 #17
 - Professional ethics
 - Ethics
 - All
+= C
 src: beh 37 #18
 
 ? Which is a skill gained through education and training?
@@ -609,21 +705,25 @@ src: beh 37 #18
 - Professional ethics
 - Ethics
 - No answer
+= A
 src: beh 37 #19
 
 ? Knowledge gained through education and training is called a skill.
 - True
 - False
+= B
 src: beh 37 #20
 
 ? The branch of psychology that makes it possible to tell good from bad is called a profession.
 - True
 - False
+= B
 src: beh 37 #21
 
 ? Desire and motivation are needed for driving.
 - True
 - False
+= A
 src: beh 37 #22
 
 ? Lack of composure is behavior lacking sincerity in driving.
@@ -634,21 +734,25 @@ src: beh 37 #23
 ? Driving while wavering with the steering wheel is a wrong driving process?
 - True
 - False
+= A
 src: beh 37 #24
 
 ? A driver whose physical efficiency has fallen has a chance of being exposed to accidents.
 - True
 - False
+= A
 src: beh 37 #25
 
 ? Respecting signs is a failure of professional ethics.
 - True
 - False
+= B
 src: beh 38 #26
 
 ? Protecting people and property from accidents is being ethical.
 - True
 - False
+= A
 src: beh 38 #27
 
 ? Which is not proper driving behavior?
@@ -656,21 +760,25 @@ src: beh 38 #27
 - Fear
 - Depression
 - All
+= D
 src: beh 38 #28
 
 ? Self-confidence means belittling other people's driving.
 - True
 - False
+= B
 src: beh 38 #29
 
 ? Drivers have a behavioral duty to learn from others' mistakes.
 - True
 - False
+= A
 src: beh 38 #30
 
 ? The professional duty of drivers is to think of oneself above other road users.
 - True
 - False
+= B
 src: beh 38 #31
 
 ? Starting the engine without putting the gear in neutral is a sign of what?
@@ -678,6 +786,7 @@ src: beh 38 #31
 - Lack of competence
 - Lack of safety
 - All
+= D
 src: beh 78 #1
 
 ? If a driver starts the engine without looking at the engine oil, it is a problem of what?
@@ -685,6 +794,7 @@ src: beh 78 #1
 - Readiness
 - A and B
 - No answer
+= C
 src: beh 78 #2
 
 ? We get happiness and satisfaction through ……
@@ -697,16 +807,19 @@ src: beh 78 #3
 ? Starting the engine without checking the engine oil is not a problem of readiness.
 - True
 - False
+= B
 src: beh 78 #4
 
 ? Making a journey plan is a professional responsibility expected of a driver.
 - True
 - False
+= A
 src: beh 78 #5
 
 ? A problem of lost attention is not a serious safety problem.
 - True
 - False
+= B
 src: beh 78 #6
 
 ? Respecting the road rules means driving according to the traffic situation.
@@ -717,6 +830,7 @@ src: beh 78 #7
 ? Preventing accidents caused by technical faults in the vehicle is the driver's responsibility.
 - True
 - False
+= A
 src: beh 78 #8
 
 ? Which is a cause of accidents?
@@ -724,11 +838,13 @@ src: beh 78 #8
 - Lack of competence
 - Lack of safety
 - All
+= D
 src: beh 79 #9
 
 ? A driver's attention should be only on himself.
 - True
 - False
+= B
 src: beh 79 #10
 
 ? Efficiency is a measure of driving.
@@ -736,6 +852,7 @@ src: beh 79 #10
 - Behavior
 - A and B
 - No answer
+= A
 src: beh 79 #11
 
 ? The ……  is a shared facility, not left to drivers only.
@@ -743,6 +860,7 @@ src: beh 79 #11
 - car
 - A and B
 - No answer
+= A
 src: beh 79 #12
 
 ? Which is a psychological value?
@@ -750,6 +868,7 @@ src: beh 79 #12
 - Safety
 - Responsibility
 - All
+= D
 src: beh 79 #13
 
 ? Which is a psychological value?
@@ -757,61 +876,73 @@ src: beh 79 #13
 - Safety
 - Competence
 - All are correct
+= D
 src: beh 79 #14
 
 ? Staying calm and withstanding pressure is correct driving behavior.
 - True
 - False
+= A
 src: beh 79 #15
 
 ? A driver should prevent accidents by keeping a distance when driving.
 - True
 - False
+= A
 src: beh 79 #16
 
 ? Responsibility is not included among the psychological values.
 - True
 - False
+= B
 src: beh 80 #17
 
 ? Safety is one of the psychological values.
 - True
 - False
+= A
 src: beh 80 #18
 
 ? Competence is one of the values that motivate reaching a psychological goal.
 - True
 - False
+= A
 src: beh 80 #19
 
 ? Can a competent driver identify in advance things that could cause an accident?
 - True
 - False
+= A
 src: beh 80 #20
 
 ? A driver who is in a good mood has little ability to prevent accidents to himself or to others?
 - True
 - False
+= B
 src: beh 80 #21
 
 ? Not obstructing the driving movement of other drivers is behavior showing responsibility.
 - True
 - False
+= A
 src: beh 80 #22
 
 ? Obeying rules and confidence are behaviors showing competence.
 - True
 - False
+= A
 src: beh 80 #23
 
 ? Knowing our feelings and thoughts well while driving is a behavior showing competence.
 - True
 - False
+= A
 src: beh 80 #24
 
 ? Slowing down only where traffic police are present, instead of driving at the speed limit the road allows, is a problem of both behavior and competence.
 - True
 - False
+= A
 src: beh 80 #25
 
 ? Which is a value that motivates careful driving?
@@ -819,6 +950,7 @@ src: beh 80 #25
 - Safety
 - Competence
 - All
+= D
 src: beh 81 #26
 
 ? Which is a value useful for carrying out a careful driving style?
@@ -826,6 +958,7 @@ src: beh 81 #26
 - Safety
 - Competence
 - All
+= D
 src: beh 81 #27
 
 ? Which value encourages obeying rules and self-confidence?
@@ -833,6 +966,7 @@ src: beh 81 #27
 - Competence
 - Safety
 - No answer
+= B
 src: beh 81 #28
 
 ? Which value encourages preparing oneself and balanced equality?
@@ -840,6 +974,7 @@ src: beh 81 #28
 - Safety
 - Competence
 - No answer
+= B
 src: beh 81 #29
 
 ? Which is not a psychological value?
@@ -847,6 +982,7 @@ src: beh 81 #29
 - Competence
 - Responsibility
 - Safety
+= A
 src: beh 81 #30
 
 ? Which includes behaviors carried out by body movement under the command of the mind?
@@ -854,6 +990,7 @@ src: beh 81 #30
 - Feeling behavior
 - Skill behavior
 - No answer
+= C
 src: beh 81 #31
 
 ? Which is a kind of responsibility found in driving behavior?
@@ -861,11 +998,13 @@ src: beh 81 #31
 - Skill responsibility
 - Mental responsibility
 - All
+= D
 src: beh 82 #32
 
 ? Driving is the result of mental and physical activity.
 - True
 - False
+= A
 src: beh 82 #33
 
 ? Which is a psychological value?
@@ -873,6 +1012,7 @@ src: beh 82 #33
 - Safety
 - Responsibility
 - All are correct
+= D
 src: beh 82 #34
 
 ? A wrong decision is an expression of what?
@@ -880,21 +1020,25 @@ src: beh 82 #34
 - A problem of ability
 - A problem of understanding
 - All
+= D
 src: beh 82 #35
 
 ? Seeing oneself as lower is a sign of a driver who feels skill responsibility.
 - True
 - False
+= B
 src: beh 82 #36
 
 ? Lack of strength and desire to drive is a sign of responsibility.
 - True
 - False
+= B
 src: beh 82 #37
 
 ? Lack of composure is a lack of skill responsibility.
 - True
 - False
+= B
 src: beh 82 #38
 
 ? Sincere driving behavior benefits:
@@ -902,16 +1046,19 @@ src: beh 82 #38
 - the pedestrian
 - A and B
 - No answer
+= C
 src: beh 82 #39
 
 ? The benefit of keeping to the speed limit is in terms of safety.
 - True
 - False
+= A
 src: beh 82 #40
 
 ? Turning without signalling is a problem of behavior, not of competence.
 - True
 - False
+= B
 src: beh 82 #41
 
 ? What does signalling before turning show?
@@ -919,6 +1066,7 @@ src: beh 82 #41
 - Competence
 - Safety
 - All
+= D
 src: beh 83 #42
 
 ? A driver is called competent
@@ -926,6 +1074,7 @@ src: beh 83 #42
 - by perceiving behavior
 - by responsible behavior
 - All
+= D
 src: beh 83 #43
 
 ? Lack of ability to decide is a sign of what?
@@ -933,16 +1082,19 @@ src: beh 83 #43
 - A problem of ability
 - A and B
 - No answer was given
+= C
 src: beh 83 #44
 
 ? Mental alertness improves safety care at work.
 - True
 - False
+= A
 src: beh 83 #45
 
 ? A driver who drives more than 4 hours without rest does not show a lack of safety care.
 - True
 - False
+= B
 src: beh 83 #46
 
 
@@ -951,51 +1103,61 @@ src: beh 83 #46
 ? Drinking and driving is the behavior of an aggressive driver.
 - True
 - False
+= A
 src: beh 51 #1
 
 ? Driving after drinking alcohol disturbs decision-making.
 - True
 - False
+= A
 src: beh 51 #2
 
 ? Driving in a depressed mood exposes you to accidents.
 - True
 - False
+= A
 src: beh 51 #3
 
 ? Slowing down and speeding up in an unbelievable way is the behavior of a driver who drives after drinking alcohol.
 - True
 - False
+= A
 src: beh 51 #4
 
 ? When you see drivers driving poisoned by alcohol, going close to them and stopping them is the better option.
 - True
 - False
+= B
 src: beh 51 #5
 
 ? A driver who has taken alcohol, without overdoing it, is allowed to drive.
 - True
 - False
+= B
 src: beh 51 #6
 
 ? Driving after chewing khat does not expose you to accidents as much as driving after taking alcohol.
 - True
 - False
+= B
 src: beh 51 #7
 
 ? Drinking low-alcohol drinks such as beer and then driving causes no problem.
 - True
 - False
+= B
 src: beh 51 #8
 
 ? Khat increases mental alertness, so it should be used while driving.
 - True
 - False
+= B
 src: beh 52 #9
 
 ? The harm of drinking and of driving sleepy is small.
 - True
 - False
+= B
 src: beh 52 #10
 
 ? What is not an effect of alcohol?
@@ -1003,6 +1165,7 @@ src: beh 52 #10
 - Feeling depressed
 - A and B
 - No answer
+= D
 src: beh 52 #11
 
 ? Hitting rather than colliding does not point to a problem of lack of skill.
@@ -1013,21 +1176,25 @@ src: beh 52 #12
 ? Driving after a moderate amount of drink is allowed.
 - True
 - False
+= B
 src: beh 52 #13
 
 ? Driving after drinking alcohol does not lead to accidents.
 - True
 - False
+= B
 src: beh 52 #14
 
 ? Driving after drinking alcohol creates no problem.
 - False
 - True
+= A
 src: beh 52 #15
 
 ? A driver who drinks alcohol has no chance of being exposed to accidents.
 - True
 - False
+= B
 src: beh 52 #16
 
 ? The depressed feeling caused by alcohol:
@@ -1035,16 +1202,19 @@ src: beh 52 #16
 - stops the body being efficient
 - disrupts mental performance
 - All
+= D
 src: beh 53 #17
 
 ? Alcohol leads to accidents by distorting the driver's ability to think, reason and make decisions.
 - True
 - False
+= A
 src: beh 53 #18
 
 ? Khat and drugs lead to accidents by affecting the normal ability to think and decide.
 - True
 - False
+= A
 src: beh 53 #19
 
 ? Which is not a cause that exposes you to an accident?
@@ -1052,6 +1222,7 @@ src: beh 53 #19
 - Drugs
 - Disturbance of health
 - No answer
+= D
 src: beh 53 #20
 
 ? Drinking alcohol has a ……  effect on the drinker.
@@ -1059,6 +1230,7 @@ src: beh 53 #20
 - depressing
 - stimulating
 - No answer
+= B
 src: beh 53 #21
 
 ? Which driving behavior does a driver who has taken alcohol show?
@@ -1066,11 +1238,13 @@ src: beh 53 #21
 - Driving at a suitable speed
 - Respecting the road rules
 - No answer
+= A
 src: beh 54 #22
 
 ? Running a traffic light is one of the behaviors shown by drivers who drive after taking alcohol.
 - True
 - False
+= A
 src: beh 54 #23
 
 ? Not holding the steering wheel properly:
@@ -1078,6 +1252,7 @@ src: beh 54 #23
 - shows competence
 - is correct driving behavior
 - No answer
+= A
 src: beh 54 #24
 
 ? Turning without switching on the indicator light is a sign of what?
@@ -1085,11 +1260,13 @@ src: beh 54 #24
 - Driving after drinking
 - A and B
 - No answer
+= C
 src: beh 54 #25
 
 ? Running stop signs is one description of the behavior of driving after drinking.
 - True
 - False
+= A
 src: beh 54 #26
 
 ? Which is the driving behavior shown by a driver who drives after drinking?
@@ -1097,6 +1274,7 @@ src: beh 54 #26
 - Driving very fast
 - A and B
 - No answer
+= C
 src: beh 54 #27
 
 ? What does driving without lights at the proper place and time show?
@@ -1104,41 +1282,49 @@ src: beh 54 #27
 - A sign of driving after taking drugs
 - A and B
 - No answer
+= C
 src: beh 55 #28
 
 ? Alcohol increases driving ability.
 - False
 - True
+= A
 src: beh 55 #29
 
 ? Some people are not affected even if they take a lot of alcohol.
 - True
 - False
+= B
 src: beh 55 #30
 
 ? Drinking alcohol after eating a lot of food saves you from drunkenness.
 - True
 - False
+= B
 src: beh 55 #31
 
 ? Drunkenness can be removed by taking coffee or a moderate amount of cool air.
 - True
 - False
+= B
 src: beh 55 #32
 
 ? Alcohol exposes driving to accidents by reducing the level of attention and alertness.
 - True
 - False
+= A
 src: beh 55 #33
 
 ? Alcohol has the power to affect anyone.
 - True
 - False
+= A
 src: beh 55 #34
 
 ? The feeling of drunkenness can wear off only over time.
 - True
 - False
+= A
 src: beh 55 #35
 
 ? When drivers have drunk alcohol, they:
@@ -1146,21 +1332,25 @@ src: beh 55 #35
 - must drive slowly
 - must not drive
 - All
+= C
 src: beh 56 #36
 
 ? Chewing khat increases physical efficiency.
 - True
 - False
+= B
 src: beh 56 #37
 
 ? Driving after drinking alcohol disturbs decision-making.
 - True
 - False
+= A
 src: beh 56 #38
 
 ? Alcohol has the property of stimulating a weakened body.
 - True
 - False
+= B
 src: beh 56 #39
 
 
@@ -1169,11 +1359,13 @@ src: beh 56 #39
 ? Aggressive driving is the result of driving in a bad state of mind.
 - True
 - False
+= A
 src: beh 63 #1
 
 ? Not showing the needed traffic signal to other drivers while driving shows impatience and not paying attention.
 - True
 - False
+= A
 src: beh 63 #2
 
 ? Which of these is a process of aggressive driving?
@@ -1181,6 +1373,7 @@ src: beh 63 #2
 - Paying attention
 - A and B
 - No answer was given
+= A
 src: beh 63 #3
 
 ? Driving while afraid and anxious is called:
@@ -1188,6 +1381,7 @@ src: beh 63 #3
 - wild driving
 - A and B
 - No answer was given
+= C
 src: beh 63 #4
 
 ? Which of these is an unneeded behavior of drivers?
@@ -1195,6 +1389,7 @@ src: beh 63 #4
 - Physical condition
 - Feeling behavior
 - A and B
+= A
 src: beh 63 #5
 
 ? Which is not driving behavior that leads to accidents?
@@ -1202,6 +1397,7 @@ src: beh 63 #5
 - Carelessness
 - Calmness
 - All
+= C
 src: beh 63 #6
 
 ? The behavior a driver shows when driving in a disturbed state of mind
@@ -1209,6 +1405,7 @@ src: beh 63 #6
 - Wildness
 - A and B
 - No answer
+= C
 src: beh 64 #7
 
 ? If the seat position is not adjusted
@@ -1216,6 +1413,7 @@ src: beh 64 #7
 - attention falls
 - there is no problem
 - A and C
+= A
 src: beh 64 #8
 
 ? Driving while listening to pleasant, soft music
@@ -1223,11 +1421,13 @@ src: beh 64 #8
 - calms anger
 - A and B
 - No answer
+= C
 src: beh 64 #9
 
 ? Driving while thinking about different matters does not expose you to accidents.
 - True
 - False
+= B
 src: beh 64 #10
 
 ? An unneeded driving behavior is
@@ -1235,6 +1435,7 @@ src: beh 64 #10
 - selfishness
 - lack of composure
 - All
+= D
 src: beh 64 #11
 
 ? Which is not classed among the behaviors that lead to dangerous harm?
@@ -1242,11 +1443,13 @@ src: beh 64 #11
 - Carelessness
 - Lack of composure
 - No answer
+= D
 src: beh 64 #12
 
 ? A roadside fight is classed as aggressiveness.
 - True
 - False
+= A
 src: beh 64 #13
 
 ? What is the response to give when you meet an aggressive driver?
@@ -1254,11 +1457,13 @@ src: beh 64 #13
 - Insulting
 - Avoiding eye contact
 - No answer
+= C
 src: beh 65 #13
 
 ? Eating while driving is proper.
 - True
 - False
+= B
 src: beh 65 #14
 
 ? Sounding the horn repeatedly
@@ -1266,6 +1471,7 @@ src: beh 65 #14
 - shows aggressiveness
 - A and B
 - No answer
+= B
 src: beh 65 #15
 
 ? Driving very close behind another vehicle is a sign of what?
@@ -1273,46 +1479,55 @@ src: beh 65 #15
 - Impatience
 - Being an influencer
 - All
+= D
 src: beh 65 #16
 
 ? Aggressiveness is the act of driving in a disturbed state of mind.
 - True
 - False
+= A
 src: beh 65 #17
 
 ? Driving in an attempt to attract attention is appropriate driving behavior.
 - True
 - False
+= B
 src: beh 65 #18
 
 ? Blocking crossing roads is illegal driving behavior.
 - True
 - False
+= A
 src: beh 65 #19
 
 ? Blocking the road so as not to let a vehicle pass shows aggressiveness.
 - True
 - False
+= A
 src: beh 66 #20
 
 ? Repeatedly sounding the car horn shows unsuitable behavior.
 - True
 - False
+= A
 src: beh 66 #21
 
 ? Braking suddenly is a sign of unsuitable driving behavior.
 - True
 - False
+= A
 src: beh 66 #22
 
 ? Driving while suffering severe illness does not cause aggressiveness.
 - True
 - False
+= B
 src: beh 66 #23
 
 ? Driving in an angry and irritated state of mind stops you carrying out your responsibility.
 - True
 - False
+= A
 src: beh 66 #24
 
 ? Driving while afraid
@@ -1320,46 +1535,55 @@ src: beh 66 #24
 - causes hasty driving
 - A and B
 - No answer
+= C
 src: beh 66 #25
 
 ? Driving while anxious helps you carry out your responsibility competently.
 - True
 - False
+= B
 src: beh 66 #26
 
 ? Turning your attention to something else while driving disrupts understanding.
 - True
 - False
+= A
 src: beh 66 #27
 
 ? Drugs do not cause aggressiveness.
 - True
 - False
+= B
 src: beh 66 #28
 
 ? Driving after taking strong medicine does not cause wildness.
 - True
 - False
+= B
 src: beh 66 #29
 
 ? Driving while sleepy and depressed is not recommended.
 - True
 - False
+= A
 src: beh 66 #30
 
 ? Any driver should chew khat only when the vehicle is stopped.
 - True
 - False
+= B
 src: beh 66 #31
 
 ? Having made a driving mistake without causing an accident, the habit of repeating mistakes is a natural event, so it cannot be controlled.
 - True
 - False
+= B
 src: beh 88 #1
 
 ? Drivers can change their negative behavior themselves, step by step.
 - True
 - False
+= A
 src: beh 88 #2
 
 ? Which is called an effective communication skill?
@@ -1367,6 +1591,7 @@ src: beh 88 #2
 - Tolerance
 - Motivation
 - All
+= B
 src: beh 88 #3
 
 ? Which is included among the skills used to create effective communication?
@@ -1374,6 +1599,7 @@ src: beh 88 #3
 - Negotiation
 - Being compassionate
 - All
+= D
 src: beh 88 #4
 
 ? The methods of correcting oneself are divided into how many?
@@ -1381,6 +1607,7 @@ src: beh 88 #4
 - 2
 - 3
 - 4
+= C
 src: beh 88 #5
 
 ? Which is not included in the stages of the process of changing behavior?
@@ -1388,11 +1615,13 @@ src: beh 88 #5
 - Admitting "I have this negative driving behavior"
 - Trying to change negative driving behavior
 - No answer
+= D
 src: beh 88 #6
 
 ? Age is an outer cause of accidents.
 - True
 - False
+= B
 src: beh 89 #7
 
 ? The reason accidents are more common among drivers in their youth:
@@ -1400,4 +1629,5 @@ src: beh 89 #7
 - emotional behavior
 - wrong decision-making
 - All
+= D
 src: beh 89 #8

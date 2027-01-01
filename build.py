@@ -104,6 +104,9 @@ T = {
         hero='ለመንጃ ፈቃድ ፈተና የሚያስፈልጉ ትምህርቶች በ5 ኮርሶች፣ በአጫጭር ትምህርቶችና በልምምድ ጥያቄዎች።',
         steps=['ኮርስ ይምረጡ', 'ኮርሱን ያንብቡ', 'ጥያቄዎቹን ይሞክሩ'],
         courses_label='ኮርሶች', course_hero='ትምህርቶቹን በቅደም ተከተል ያንብቡ፣ ከዚያም ጥያቄዎቹን ይሞክሩ።',
+        no_answer='የዚህ ጥያቄ መልስ ገና አልተረጋገጠም።',
+        mix='ፈተና', mix_line='ከሁሉም ኮርሶች በዘፈቀደ የተመረጡ 50 ጥያቄዎች', sq='የምልክቶች ፈተና', sq_line='ምልክቱን አይተው ትርጉሙን ይምረጡ', sq_q='ይህ ምልክት ምን ማለት ነው?',
+        score='ውጤት', time='ጊዜ', next_q='ቀጣይ ጥያቄ', finish='ውጤቱን አሳይ', again='አዲስ ፈተና', missed='የተሳሳቱትን እንደገና ይሞክሩ', result='ውጤትዎ', home='← መነሻ', and_='እና',
         footer='ህጎችና ቅጣቶች ሊለወጡ ስለሚችሉ ወቅታዊ መረጃ ያረጋግጡ።',
     ),
     'en': dict(
@@ -124,6 +127,9 @@ T = {
         hero='Everything you need for the driving license exam, in 5 courses of short lessons with practice questions.',
         steps=['Pick a course', 'Read it', 'Try the questions'],
         courses_label='Courses', course_hero='Read the lessons in order, then try the questions.',
+        no_answer='The answer to this question is not confirmed yet.',
+        mix='Quiz mode', mix_line='50 random questions from all the courses', sq='Road sign quiz', sq_line='See a sign and pick its meaning', sq_q='What does this sign mean?',
+        score='Score', time='Time', next_q='Next question', finish='See result', again='New quiz', missed='Retry the missed ones', result='Your score', home='← Home', and_='and',
         footer='Laws and fines can change. Check for current information.',
     ),
 }
@@ -343,6 +349,7 @@ def load_questions(lang, ck):
         if q is None: continue
         if ln.startswith('- '): q['opts'].append(ln[2:].strip())
         elif ln.startswith('= '): q['ans'] = ln[2:].strip()
+        elif ln.startswith('note: '): q['note'] = ln[6:].strip()
         elif not ln.strip(): flush()
     _qcache[(lang, ck)] = secs
     return secs
@@ -350,7 +357,12 @@ def load_questions(lang, ck):
 def lesson_questions(lang, ck, lid): return load_questions(lang, ck).get(lid, [])
 def course_q_total(lang, ck): return sum(len(v) for v in load_questions(lang, ck).values())
 
-def render_question(n, q, lang):
+def answer_index(q, lang):
+    k = T[lang]['letters'].find(q['ans']) if q['ans'] and len(q['ans']) == 1 else -1
+    return k if 0 <= k < len(q['opts']) else None
+
+def render_question(n, q, lang, qid=None):
+    """With qid (practice pages) the options can be clicked to check them (quiz.js); without it (slides) the answer is revealed."""
     t, opts = T[lang], q['opts']
     L = t['letters']
     tf = len(opts) == 2 and opts[0] == t['true']
@@ -359,13 +371,18 @@ def render_question(n, q, lang):
         body = f'<ol class="opts{" tf" if tf else ""}">' + ''.join(
             f'<li><span class="l">{L[k]}</span><span>{inline(o)}</span></li>' for k, o in enumerate(opts)) + '</ol>'
     ans = ''
-    if q['ans'] and q['ans'] in L:
-        k = L.index(q['ans'])
-        txt = opts[k] if k < len(opts) else ''
-        ans = f'<details><summary>{t["answer"]}</summary><p>{q["ans"]}. {inline(txt)}</p></details>'
-    return f'<li class="q"><span class="qn">{n}</span><div><p class="stem">{inline(q["q"])}</p>{body}</div>{ans}</li>'
+    k, attr, note = answer_index(q, lang), '', ''
+    if qid:
+        attr = f' data-q="{qid}"' + (f' data-a="{k}"' if k is not None else '')
+        if q.get('note'): note = f'<p class="q-note"{" hidden" if k is not None else ""}>{inline(q["note"])}</p>'
+        if k is None: note = f'<p class="q-none">{t["no_answer"]}</p>' + note
+    elif k is not None:
+        ans = f'<details><summary>{t["answer"]}</summary><p>{q["ans"]}. {inline(opts[k])}</p></details>'
+    return f'<li class="q"{attr}><span class="qn">{n}</span><div><p class="stem">{inline(q["q"])}</p>{body}{note}</div>{ans}</li>'
 
-def questions_list(lang, qs): return '<ol class="questions">' + ''.join(render_question(n + 1, q, lang) for n, q in enumerate(qs)) + '</ol>'
+def questions_list(lang, qs, lid=None):
+    return '<ol class="questions">' + ''.join(
+        render_question(n + 1, q, lang, f'{lid}-{n + 1}' if lid else None) for n, q in enumerate(qs)) + '</ol>'
 
 # ── Reading time ─────────────────────────────────────────────────────────────
 def lesson_minutes(ck, lid, slug):
@@ -477,7 +494,7 @@ def cover_sheet(lang, kicker, bigno, title, inside_label, inside, stats, tip, ar
 
 def stat(n, label, cls=''): return f'<div class="stat {cls}"><b>{n}</b><span>{label}</span></div>'
 
-def doc_page(lang, rel, ck, title, sidebar, cover, flow, head, foot, lesson_key=''):
+def doc_page(lang, rel, ck, title, sidebar, cover, flow, head, foot, lesson_key='', quiz=False):
     up = depth_up(lang, rel)
     t = T[lang]
     return f'''{head_html(lang, f"{title} · {t['site']}", up)}
@@ -490,6 +507,7 @@ def doc_page(lang, rel, ck, title, sidebar, cover, flow, head, foot, lesson_key=
 {flow}
 </div>
 </main>
+{f'<script src="{up}assets/quiz.js" defer></script>' if quiz else ''}
 <script src="{up}assets/reader.js" defer></script>
 </body>
 </html>
@@ -555,7 +573,7 @@ def build_test(lang, ck):
         num = lid if lid != 'test' else '★'
         toc.append((hid, num, name))
         badge = f'<span class="badge wide">{lid}</span>' if lid != 'test' else '<span class="badge">★</span>'
-        groups.append(f'<h2 class="sec" id="{hid}">{badge}<span>{esc(name)}</span></h2>{questions_list(lang, qs)}')
+        groups.append(f'<h2 class="sec" id="{hid}">{badge}<span>{esc(name)}</span></h2>{questions_list(lang, qs, lid)}')
     i = keys.index(ck)
     end = ''
     if i + 1 < len(COURSES):
@@ -566,7 +584,7 @@ def build_test(lang, ck):
     side = reader(lang, up, ck, f'{t["course"]} {cno}', t['quiz'], toc, practice=('index.html', t['read_course']))
     back = f'<p class="back"><a href="index.html">{t["read_course"]}</a></p>'
     write(lang, rel, doc_page(lang, rel, ck, f'{t["quiz"]} · {cname}', side, cover, back + ''.join(groups) + end,
-                              head=t['quiz'], foot=f'{t["course"]} {cno} · {cname}'))
+                              head=t['quiz'], foot=f'{t["course"]} {cno} · {cname}', quiz=True))
 
 # ── Redirects for the old per-lesson URLs ────────────────────────────────────
 def redirect(lang, rel, target):
@@ -613,6 +631,68 @@ def build_deck(lang, ck):
 </html>
 ''')
 
+# ── Quizzes ──────────────────────────────────────────────────────────────────
+QUIZ_SIZE, SIGN_QUIZ_SIZE = 50, 30
+PINNED = re.compile(r'(?i)^(all|all of the above|all are correct|none is correct|there is no answer|no answer( (was )?given)?)$')
+COMBO = re.compile(r'^"?([A-D])"? and "?([A-D])"?(?: are(?: both)? correct)?$')
+
+def quiz_pool(lang):
+    """Every question with a confirmed answer, once. An option naming other options ("A and B") is kept as
+    the positions it names, so quiz.js can write the right letters after shuffling."""
+    pool, seen = [], set()
+    for ck, *_ in COURSES:
+        en = load_questions('en', ck)
+        for sec, qs in load_questions(lang, ck).items():
+            for i, q in enumerate(qs):
+                k = answer_index(q, lang)
+                key = (q['q'], tuple(q['opts']))
+                if k is None or key in seen: continue
+                seen.add(key)
+                opts = []
+                for j, text in enumerate(q['opts']):
+                    ref = en[sec][i]['opts'][j]
+                    m = COMBO.match(ref)
+                    if m: opts.append({'r': ['ABCD'.index(m[1]), 'ABCD'.index(m[2])]})
+                    elif PINNED.match(ref): opts.append({'t': text, 'p': 1})
+                    else: opts.append({'t': text})
+                item = {'q': q['q'], 'o': opts, 'a': k}
+                if q.get('note'): item['n'] = q['note']
+                pool.append(item)
+    return pool
+
+def sign_pool(lang):
+    """Signs with a sure meaning. g = category: wrong choices are drawn from the same one."""
+    pool, seen = [], set()
+    for cat, items in load_signs(lang).items():
+        for num, img, desc, note in items:
+            if desc and not note and (img, cat) not in seen and img not in {p['i'] for p in pool if p['g'] == 'prohibitory' and cat == 'prohibitory'}:
+                seen.add((img, cat)); pool.append({'i': img, 't': desc, 'g': cat})
+    return pool
+
+def build_quiz(lang, kind):
+    t = T[lang]
+    rel = 'quiz.html' if kind == 'mix' else 'sign-quiz.html'
+    up = depth_up(lang, rel)
+    data = {'kind': kind, 'pool': quiz_pool(lang) if kind == 'mix' else sign_pool(lang),
+            'size': QUIZ_SIZE if kind == 'mix' else SIGN_QUIZ_SIZE, 'letters': t['letters'], 'img': f'{up}assets/img/signs/',
+            'words': {k: t[k] for k in ('score', 'time', 'next_q', 'finish', 'again', 'missed', 'result', 'and_', 'sq_q', 'sign')}}
+    blob = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
+    title = t['mix' if kind == 'mix' else 'sq']
+    write(lang, rel, f"""{head_html(lang, f"{title} · {t['site']}", up)}
+<body class="quiz-layout">
+{lang_switch(lang, rel, up)}
+<main class="quiz">
+<p class="quiz-home"><a href="index.html">{t['home']}</a></p>
+<h1>{title}</h1>
+<div id="quiz"><noscript>JavaScript</noscript></div>
+</main>
+<script type="application/json" id="quiz-data">{blob}</script>
+<script src="{up}assets/quiz.js" defer></script>
+<script src="{up}assets/reader.js" defer></script>
+</body>
+</html>
+""")
+
 # ── Home page (course picker) ────────────────────────────────────────────────
 def build_home(lang):
     t = T[lang]
@@ -637,6 +717,10 @@ def build_home(lang):
 <header class="hero home-hero"><div class="hero-in"><h1>{t["site"]}</h1><p>{t["hero"]}</p>{steps}</div><div class="road"></div></header>
 <main class="home">
 <h2 class="list-title sr">{t["courses_label"]}</h2>
+<div class="quiz-cards">
+<a class="quiz-card" href="quiz.html"><strong>{t["mix"]}</strong><span>{t["mix_line"]}</span></a>
+<a class="quiz-card signs" href="sign-quiz.html"><strong>{t["sq"]}</strong><span>{t["sq_line"]}</span></a>
+</div>
 <ol class="course-cards">{"".join(cards)}</ol>
 <p class="home-foot">{t["footer"]}</p>
 </main>
@@ -647,7 +731,7 @@ def build_home(lang):
     write(lang, rel, body)
 
 def plan_pages(lang):
-    pages = {'index.html'}
+    pages = {'index.html', 'quiz.html', 'sign-quiz.html'}
     for ck, *_ in COURSES:
         pages.add(course_rel(ck))
         if course_q_total(lang, ck): pages.add(test_rel(ck))
@@ -661,6 +745,7 @@ def main():
     for lang in LANGS: PAGES[lang] = plan_pages(lang)
     for lang in LANGS:
         build_home(lang)
+        build_quiz(lang, 'mix'); build_quiz(lang, 'signs')
         for ck, *_ in COURSES:
             build_course(lang, ck); build_test(lang, ck)
         for ck, *_ in COURSES: build_deck(lang, ck)
