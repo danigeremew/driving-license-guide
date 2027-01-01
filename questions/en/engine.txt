@@ -436,6 +436,7 @@ src: tech 73 #5
 ? A reason for the radiator water overheating is not enough water in the expansion tank.
 - True
 - False
+= A
 src: tech 73 #6
 
 ? When the engine cools, some water from the radiator leaves as vapour towards the expansion tank.
@@ -563,6 +564,7 @@ src: tech 76 #24
 ? Thermostats are mostly used in cold areas to control the engine temperature.
 - True
 - False
+= B
 src: tech 76 #25
 
 ? The thermostat controls the engine's temperature level by measuring the temperature of the water entering the engine.
@@ -574,6 +576,7 @@ src: tech 76 #26
 ? If the water in the radiator is dirty, it shows the inside of the engine is dirty, so the engine must be serviced.
 - True
 - False
+= A
 src: tech 76 #27
 
 ? When filling radiator water, it should not be filled to the brim.
@@ -596,9 +599,10 @@ src: tech 86 #1
 = B
 src: tech 86 #2
 
-? Oil leaks are tested by one part petrol and two parts oil.
+? To flush out engine oil, we use one part petrol and two parts oil.
 - True
 - False
+= B
 src: tech 86 #3
 
 ? When drivers check the health of the vehicle, they must make sure that nothing is leaking, not only from above but also by bending down and looking underneath.

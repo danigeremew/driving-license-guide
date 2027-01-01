@@ -379,6 +379,7 @@ src: law 84 #6
 - The total weight of the vehicle
 - The number of seats in the vehicle
 - All of the above
+= B
 src: law 86 #12
 
 ? Under our country's rules of the road, a vehicle may be overtaken only on the …… side.
@@ -429,6 +430,7 @@ src: law 100 #6
 - 6 hours
 - 10 hours
 - 4 hours
+= B
 note: Older notes say 6 hours. Under Regulation 557/2024 the limit in town is 3 hours for heavy and 2 hours for light and medium vehicles.
 src: law 101 #7
 
@@ -441,10 +443,11 @@ src: law 101 #7
 src: law 101 #8
 
 ? What can be a reason to drive a vehicle slowly?
-- On a narrow bridge
+- On a narrow bridge, at a junction and at a pedestrian crossing
 - On a winding road
 - When the driver's eyesight is reduced
-- At a junction and a pedestrian crossing
+- All of the above
+= D
 src: law 101 #9
 
 ? When a driver wants to stop a vehicle briefly or for a long time, how far from the edge of the road, parallel to it, must the vehicle be?
@@ -571,6 +574,7 @@ src: law 104 #26
 ? A driver who crosses a junction to turn left must get ready 15 metres before.
 - True
 - False
+= A
 src: law 105 #27
 
 ? The distance within which no vehicle may follow closely behind emergency vehicles:

@@ -105,7 +105,7 @@ T = {
         steps=['ኮርስ ይምረጡ', 'ኮርሱን ያንብቡ', 'ጥያቄዎቹን ይሞክሩ'],
         courses_label='ኮርሶች', course_hero='ትምህርቶቹን በቅደም ተከተል ያንብቡ፣ ከዚያም ጥያቄዎቹን ይሞክሩ።',
         no_answer='የዚህ ጥያቄ መልስ ገና አልተረጋገጠም።',
-        mix='ፈተና', mix_line='ከሁሉም ኮርሶች በዘፈቀደ የተመረጡ 50 ጥያቄዎች', sq='የምልክቶች ፈተና', sq_line='ምልክቱን አይተው ትርጉሙን ይምረጡ', sq_q='ይህ ምልክት ምን ማለት ነው?',
+        mix='ፈተና', mix_go='ፈተና ይጀምሩ', mix_line='ከሁሉም ኮርሶች በዘፈቀደ የተመረጡ 50 ጥያቄዎች', sq='የምልክቶች ፈተና', sq_line='ምልክቱን አይተው ትርጉሙን ይምረጡ', sq_q='ይህ ምልክት ምን ማለት ነው?',
         score='ውጤት', time='ጊዜ', next_q='ቀጣይ ጥያቄ', finish='ውጤቱን አሳይ', again='አዲስ ፈተና', missed='የተሳሳቱትን እንደገና ይሞክሩ', result='ውጤትዎ', home='← መነሻ', and_='እና',
         footer='ህጎችና ቅጣቶች ሊለወጡ ስለሚችሉ ወቅታዊ መረጃ ያረጋግጡ።',
     ),
@@ -128,7 +128,7 @@ T = {
         steps=['Pick a course', 'Read it', 'Try the questions'],
         courses_label='Courses', course_hero='Read the lessons in order, then try the questions.',
         no_answer='The answer to this question is not confirmed yet.',
-        mix='Quiz mode', mix_line='50 random questions from all the courses', sq='Road sign quiz', sq_line='See a sign and pick its meaning', sq_q='What does this sign mean?',
+        mix='Quiz mode', mix_go='Start the quiz', mix_line='50 random questions from all the courses', sq='Road sign quiz', sq_line='See a sign and pick its meaning', sq_q='What does this sign mean?',
         score='Score', time='Time', next_q='Next question', finish='See result', again='New quiz', missed='Retry the missed ones', result='Your score', home='← Home', and_='and',
         footer='Laws and fines can change. Check for current information.',
     ),
@@ -437,7 +437,7 @@ def depth_up(lang, rel): return '../' * (PREFIX[lang] + rel).count('/')
 def write(lang, rel, content):
     p = OUT / (PREFIX[lang] + rel); p.parent.mkdir(parents=True, exist_ok=True); p.write_text(content)
 
-def reader(lang, up, ck, kicker, title, toc, practice=None):
+def reader(lang, up, ck, kicker, title, toc, practice=None, extra=None):
     """Left sidebar on course and practice pages. toc rows: (anchor, number, label)."""
     t = T[lang]
     home = up + PREFIX[lang]
@@ -447,7 +447,7 @@ def reader(lang, up, ck, kicker, title, toc, practice=None):
     rows = ''.join(
         f'<li><a{" class=\'on\'" if key == ck else ""} href="{home}{course_rel(key)}"><span class="n">{no}</span><span>{esc(tr(lang, am, en))}</span></a></li>'
         for key, no, am, en, _, _ in COURSES)
-    practice_html = f'<a class="r-practice" href="{practice[0]}"><span>{practice[1]}</span><span>→</span></a>' if practice else ''
+    practice_html = ''.join(f'<a class="r-practice" href="{x[0]}"><span>{x[1]}</span><span>→</span></a>' for x in (practice, extra) if x)
     keys = [c[0] for c in COURSES]
     i = keys.index(ck)
     def turn(k, cls, label):
@@ -546,9 +546,11 @@ def build_course(lang, ck):
                         # the course's own picture, drawn by tools/draw_banners.py
                         f'<div class="banner" aria-hidden="true">{anim_svg(f"banner-{ck}", "")}</div>')
     end = cta('test.html', t['try_q'], t['try_q_line'].format(n=total)) if total else ''
+    if ck == 'signs': end = '<div class="next-row">' + end + cta(f'{up}{PREFIX[lang]}sign-quiz.html', t['sq'], t['sq_line'], 'sign-quiz') + '</div>'
     src = f'<p class="source">{t["source"]}: {esc(" · ".join(sources))}</p>' if DRAFT else ''
     side = reader(lang, up, ck, f'{t["course"]} {cno}', esc(cname), toc,
-                  practice=('test.html', f'{t["quiz"]} ({total})') if total else None)
+                  practice=('test.html', f'{t["quiz"]} ({total})') if total else None,
+                  extra=(f'{up}{PREFIX[lang]}sign-quiz.html', t['sq']) if ck == 'signs' else None)
     write(lang, rel, doc_page(lang, rel, ck, cname, side, cover, ''.join(parts) + end + src,
                               head=cname, foot=f'{t["course"]} {cno} · {cname}', lesson_key=f'{ck}/all'))
 
@@ -682,7 +684,7 @@ def build_quiz(lang, kind):
 <body class="quiz-layout">
 {lang_switch(lang, rel, up)}
 <main class="quiz">
-<p class="quiz-home"><a href="index.html">{t['home']}</a></p>
+<p class="quiz-home"><a href="{'index.html' if kind == 'mix' else course_rel('signs')}">{t['home'] if kind == 'mix' else '← ' + tr(lang, *course_of('signs')[2:4])}</a></p>
 <h1>{title}</h1>
 <div id="quiz"><noscript>JavaScript</noscript></div>
 </main>
@@ -714,13 +716,10 @@ def build_home(lang):
     body = f'''{head_html(lang, t["site"], up)}
 <body>
 {lang_switch(lang, rel, up)}
-<header class="hero home-hero"><div class="hero-in"><h1>{t["site"]}</h1><p>{t["hero"]}</p>{steps}</div><div class="road"></div></header>
+<header class="hero home-hero"><div class="hero-in"><h1>{t["site"]}</h1><p>{t["hero"]}</p>{steps}
+<p class="quiz-go"><a href="quiz.html">{t["mix_go"]} <i aria-hidden="true">→</i></a><span>{t["mix_line"]}</span></p></div><div class="road"></div></header>
 <main class="home">
 <h2 class="list-title sr">{t["courses_label"]}</h2>
-<div class="quiz-cards">
-<a class="quiz-card" href="quiz.html"><strong>{t["mix"]}</strong><span>{t["mix_line"]}</span></a>
-<a class="quiz-card signs" href="sign-quiz.html"><strong>{t["sq"]}</strong><span>{t["sq_line"]}</span></a>
-</div>
 <ol class="course-cards">{"".join(cards)}</ol>
 <p class="home-foot">{t["footer"]}</p>
 </main>

@@ -246,7 +246,7 @@
       var ul = s.body.appendChild(el('ul', 'signs n' + take));
       items.slice(at, at + take).forEach(function (x) { x.appendChild(el('i', 'ask', '?')); ul.appendChild(x); });
       at += take; s.count = 1;
-      fitText(s.body, 14, 24);
+      if (fitText(s.body, 14, 24) < 18) { ul.classList.add('long'); fitText(s.body, 14, 24); }
     }
   }
   function police(u) {

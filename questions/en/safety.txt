@@ -25,6 +25,7 @@ src: beh 8 #3
 ? Driving psychology is a science that studies the system of thinking.
 - True
 - False
+= A
 src: beh 8 #4
 
 ? Driving psychology encourages keeping to the speed limit.
@@ -324,6 +325,7 @@ src: beh 14 #47
 - Driving carefully
 - Driving after drinking
 - All
+= C
 src: beh 14 #48
 
 ? It is possible to learn about 80% to 90% of the surroundings and gather information about them by hearing.
@@ -423,6 +425,7 @@ src: beh 24 #12
 - carefulness
 - wisdom
 - All are correct
+= D
 src: beh 24 #13
 
 ? The process of choosing information that came through our senses.
@@ -452,6 +455,7 @@ src: beh 25 #15
 - has reduced ability to decide
 - A and B
 - No answer
+= C
 src: beh 25 #16
 
 ? A driver who feels ill lacks:
@@ -543,6 +547,7 @@ src: beh 27 #27
 - Perceiving
 - Motivation
 - No answer
+= D
 src: beh 27 #28
 
 ? Which is a needed behavior of drivers?
@@ -729,6 +734,7 @@ src: beh 37 #22
 ? Lack of composure is behavior lacking sincerity in driving.
 - True
 - False
+= A
 src: beh 37 #23
 
 ? Driving while wavering with the steering wheel is a wrong driving process?
@@ -802,6 +808,7 @@ src: beh 78 #2
 - our actions
 - A and B
 - No answer
+= C
 src: beh 78 #3
 
 ? Starting the engine without checking the engine oil is not a problem of readiness.
@@ -825,6 +832,7 @@ src: beh 78 #6
 ? Respecting the road rules means driving according to the traffic situation.
 - True
 - False
+= A
 src: beh 78 #7
 
 ? Preventing accidents caused by technical faults in the vehicle is the driver's responsibility.
@@ -1171,6 +1179,7 @@ src: beh 52 #11
 ? Hitting rather than colliding does not point to a problem of lack of skill.
 - True
 - False
+= B
 src: beh 52 #12
 
 ? Driving after a moderate amount of drink is allowed.

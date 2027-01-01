@@ -1,7 +1,8 @@
 /* Slides: a 1280×720 stage, scaled to the screen. Sizes inside a slide body are in em, so the script can
    make the letters as large as the space allows. */
 body.present { background: #10181a; overflow: hidden; height: 100dvh; }
-#stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; overflow: hidden; background: var(--brand-tint); }
+/* fixed, so the unscaled 1280px never widens the page on phones (which made the slide too big and cut it off) */
+#stage { position: fixed; left: 50%; top: 50%; width: 1280px; height: 720px; overflow: hidden; background: var(--brand-tint); }
 #stage * { box-sizing: border-box; }
 #stage svg { display: block; }
 .slide { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 26px 48px 58px; }
@@ -39,8 +40,8 @@ body.present { background: #10181a; overflow: hidden; height: 100dvh; }
 .with-art .s-body .groups > li > b { margin: 0; grid-row: span 2; }
 .with-art .s-body .groups span { margin: 0; grid-column: 2; }
 .s-body .facts { display: grid; grid-template-columns: 1fr; gap: .4em; margin: 0; }
-.s-body .fact { display: grid; grid-template-columns: 8.2em 1fr; margin: 0; padding: 0; background: #fff; border: 0; border-radius: .5em; overflow: hidden; box-shadow: 0 1px 0 rgba(20,30,40,.09); }
-.s-body .fact span { padding: .5em .8em; background: var(--brand); color: #fff; font-size: .92em; font-weight: 700; letter-spacing: 0; text-transform: none; line-height: 1.35; display: flex; align-items: center; }
+.s-body .fact { display: grid; align-items: stretch; gap: 0; grid-template-columns: 8.2em 1fr; margin: 0; padding: 0; background: #fff; border: 0; border-radius: .5em; overflow: hidden; box-shadow: 0 1px 0 rgba(20,30,40,.09); }
+#stage .s-body .fact span { padding: .5em .8em; background: var(--brand); color: #fff; font-size: .92em; font-weight: 700; letter-spacing: 0; text-transform: none; line-height: 1.35; display: flex; align-items: center; }
 .with-art .s-body .fact { grid-template-columns: 6.6em 1fr; }
 .s-body .fact:has(b:empty) { grid-template-columns: 1fr; background: var(--brand); }
 .s-body .fact b:empty { display: none; }
@@ -101,6 +102,8 @@ body.present { background: #10181a; overflow: hidden; height: 100dvh; }
 .told .ask { opacity: 0; transform: scale(.4); }
 .s-body ul.signs .told p { opacity: 1; transform: none; }
 
+/* long sign texts: a smaller picture leaves room for bigger letters */
+.s-body ul.signs.long li { grid-template-columns: 128px 1fr; gap: 12px; padding: 10px 12px; }
 /* traffic police */
 .s-body ul.police { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; height: 100%; margin: 0; }
 .s-body ul.police li { display: grid; grid-template-columns: 1fr 200px; gap: 16px; align-items: center; padding: 12px 18px 12px 12px; background: #fff; border: 0; border-radius: 20px; min-height: 0; }
@@ -177,3 +180,10 @@ body.present { background: #10181a; overflow: hidden; height: 100dvh; }
 }
 .s-body > ul.signs, .s-body > ul.police { flex: 1; min-height: 0; }
 .slide.anim .s-body > * { min-height: 0; }
+
+/* phones and small windows: tiny controls in one line, as small beside the slide as on a large screen */
+@media (max-width: 900px), (max-height: 500px) {
+  .bar { gap: 3px; padding: 3px; font-size: 9px; }
+  .bar button, .bar a, .bar select, .bar .count { font-size: 9px; line-height: 1.2; padding: 3px 6px; border-radius: 5px; white-space: nowrap; }
+  .bar select { max-width: 30vw; height: 19px; padding: 1px 3px; }
+}
