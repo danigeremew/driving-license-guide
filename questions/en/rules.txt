@@ -407,8 +407,7 @@ src: law 100 #3
 ? No driver may change lane within 30 metres of a junction or a railway crossing.
 - True
 - False
-= A
-note: This is the rule as given in the older training notes.
+note: Historical wording, not graded. Regulation 557/2024, Article 29(3)(a) sets no 30 metre rule for changing lane: signal first, and change only when it is safe.
 src: law 100 #4
 
 ? When a broken-down vehicle is towed by another vehicle, the distance between them may not be more than …… metres.
@@ -425,13 +424,13 @@ src: law 100 #5
 = A
 src: law 100 #6
 
-? A vehicle may not stay broken down on the road in town for more than …… hours.
-- 5 hours
-- 6 hours
-- 10 hours
-- 4 hours
+? In a municipal area, a vehicle with a minor defect may be repaired at the edge of the road if it does not obstruct others. What is the longest it may stay on the road to be moved or removed?
+- Heavy vehicle 2 hours; light and medium vehicle 3 hours
+- Heavy vehicle 3 hours; light and medium vehicle 2 hours
+- 6 hours for every vehicle
+- 24 hours for every vehicle
 = B
-note: Older notes say 6 hours. Under Regulation 557/2024 the limit in town is 3 hours for heavy and 2 hours for light and medium vehicles.
+note: Regulation 557/2024, Article 24(2)(b). These are maximum limits for minor defects only, not permission to obstruct traffic. Older notes say 6 hours.
 src: law 101 #7
 
 ? What sign must a vehicle show when driving in the dark with a load projecting beyond the vehicle's body?
@@ -594,16 +593,16 @@ src: law 105 #29
 ? Any driver may change lane within 30 metres of a junction or a railway crossing.
 - True
 - False
-= B
+note: Historical wording, not graded. Regulation 557/2024, Article 29(3)(a) sets no 30 metre rule for changing lane: signal first, and change only when it is safe.
 src: law 105 #30
 
-? The place where drivers are forbidden to turn left within 30 metres:
+? The place where drivers are forbidden to turn left within 50 metres:
 - A junction or railway crossing
 - A hilly area or a tunnel
 - A school and a hospital
 - A church and a children's play area
 = A
-note: This is the older rule. Under Regulation 557/2024 the distance is 50 metres.
+note: Regulation 557/2024, Article 29(1)(c). Older notes say 30 metres.
 src: law 105 #31
 
 ? On which road is any driver not allowed to turn left (to turn back)?
@@ -614,22 +613,25 @@ src: law 105 #31
 = D
 src: law 105 #32
 
-? Unless the road is no wider than 12 metres, no driver may stop their vehicle, briefly or for a long time, opposite a bus stop.
+? If the road is less than 12 metres wide, no driver may stop or park within 30 metres of a bus stop on the opposite side of the road.
 - True
 - False
 = A
+note: Regulation 557/2024, Article 42(13).
 src: law 106 #33
 
-? Unless the road is no wider than 22 metres, no driver may stop their vehicle, briefly or for a long time, opposite a bus stop.
+? The ban on stopping opposite a bus stop applies to every road less than 22 metres wide.
 - True
 - False
 = B
+note: Regulation 557/2024, Article 42(13). The width is 12 metres.
 src: law 106 #34
 
-? If any vehicle breaks down on the road, the driver must place a red board 30 metres in front of and behind the vehicle, clearly visible to other traffic.
+? If any vehicle breaks down on the road, the driver must place a triangular reflector at least 30 metres in front of and behind the vehicle, clearly visible to other traffic.
 - True
 - False
 = A
+note: Regulation 557/2024, Article 24(5). Older notes mention a red board.
 src: law 106 #35
 
 ? A public-transport vehicle carrying passengers may be filled, or have fuel filled, with fuel.
