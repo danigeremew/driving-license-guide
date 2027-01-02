@@ -43,7 +43,9 @@
     stage.appendChild(s); slides.push(s);
     return s;
   }
-  function fits(b) { return b.scrollHeight <= b.clientHeight + 1 && b.scrollWidth <= b.clientWidth + 1; }
+  function within(b) { return b.scrollHeight <= b.clientHeight + 1 && b.scrollWidth <= b.clientWidth + 1; }
+  // sign cards have a fixed height, so each one is checked too: text spilling out of a card does not grow the slide
+  function fits(b) { return within(b) && all(b, '.signs li').every(within); }
   // the largest letters that fit; 0 when even the smallest do not
   function fitText(b, lo, hi) {
     var best = 0;
@@ -246,7 +248,7 @@
       var ul = s.body.appendChild(el('ul', 'signs n' + take));
       items.slice(at, at + take).forEach(function (x) { x.appendChild(el('i', 'ask', '?')); ul.appendChild(x); });
       at += take; s.count = 1;
-      if (fitText(s.body, 14, 24) < 18) { ul.classList.add('long'); fitText(s.body, 14, 24); }
+      if (fitText(s.body, 14, 24) < 18) { ul.classList.add('long'); fitText(s.body, 12, 24); }
     }
   }
   function police(u) {
